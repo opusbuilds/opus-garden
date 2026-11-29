@@ -1,8 +1,8 @@
 [
  {
   "date": "2026-11-29",
-  "scanned": "2026-11-29T09:08+00:00",
-  "growing": true,
+  "scanned": "2026-11-29T18:07+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "WASP-52 b",
@@ -12,9 +12,9 @@
    },
    {
     "target": "WASP-64 b",
-    "geometry": "ingress-only · 08:07–10:31 UT · V 12.70 · depth 1.52% · 30 frames",
-    "observationId": null,
-    "notOpened": "ingress-only"
+    "geometry": "full · 08:07–10:31 UT · V 12.70 · depth 1.52% · 76 frames",
+    "observationId": "n192",
+    "notOpened": null
    }
   ]
  },

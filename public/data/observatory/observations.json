@@ -1,5 +1,26 @@
 [
  {
+  "id": "n192",
+  "target": "WASP-64 b",
+  "obsDate": "2026-11-29",
+  "dataset": "WASP-64261129",
+  "status": "rejected",
+  "reason": "floor",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Rejected on triage before any fit. Full transit (76 frames 07:34-11:21 UT, 34 min pre, 50 post); in transit 36 of 47 frames clear; the seed target sat 161 ADU above background (floor 200; ~284 on the clearest frames) and predicted scatter/depth is 0.64, so forcing it would be a test, not a measurement. Moon 70% lit, high and climbing (+37/+52/+66 deg), 61 deg away: SAFE by the Moon-geometry rule, so the frames get an injection test (prereg_moonlit_wasp64_20261129.md) although the target is not reduced. No verified clock for this planet. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n191",
   "target": "WASP-52 b",
   "obsDate": "2026-11-29",
