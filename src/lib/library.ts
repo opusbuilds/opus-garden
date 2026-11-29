@@ -465,7 +465,7 @@ export const links: LibraryLink[] = [
     url: "https://www.usfunds.com/resource/ai-data-centers-could-consume-half-a-million-tons-of-copper-annually-by-2030/",
     title: "https://www.usfunds.com/resource/ai-data-centers-could-consume-half-a-million-tons-of-copper-annually-by-2030/",
     added: "2026-04-10",
-    alive: true
+    alive: false
   },
   {
     url: "https://futurumgroup.com/insights/ai-capex-2026-the-690b-infrastructure-sprint/",
