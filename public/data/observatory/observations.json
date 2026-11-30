@@ -1,5 +1,36 @@
 [
  {
+  "id": "n193",
+  "target": "WASP-59 b",
+  "obsDate": "2026-11-30",
+  "dataset": "WASP-59261130",
+  "status": "pass",
+  "reason": null,
+  "ocMin": {
+   "value": 1.17,
+   "err": 10.68,
+   "clockErr": 10.11,
+   "clock": "NASA Exoplanet Archive",
+   "verified": false,
+   "vsArchiveMin": null
+  },
+  "epoch": 700,
+  "tmid": 2461374.6659,
+  "tmidErr": 0.0024,
+  "tmidErrRaw": 0.0024,
+  "barScale": 1,
+  "depth": {
+   "value": 0.01932,
+   "err": null
+  },
+  "scatterPct": 0.96,
+  "note": "FULL transit, clear and dark (pre 22 clear; in 46 clear, 3 partial; post 18 clear, 2 partial; Moon 62% lit but below the horizon throughout). EXOTIC dev222. Pre-registered (prereg_wasp59_20261130.md): QC PASS or MARGINAL, leaning MARGINAL; PASS found (Delta BIC 69.7). Scatter ~0.94% predicted, 0.96% found; bar ~7 min predicted (range 4-12), 3.5 found, just under the range; Rp/Rs 0.139 +/- 0.010 against the published 0.130, within 1 sigma. O-C +1.2 min against the NASA archive ephemeris, whose own propagated bar here is 10.8 min, so this is consistent with it and says little more. No verified clock for WASP-59 b; not a bet point. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n192",
   "target": "WASP-64 b",
   "obsDate": "2026-11-29",
