@@ -1,5 +1,36 @@
 [
  {
+  "id": "n194",
+  "target": "WASP-36 b",
+  "obsDate": "2026-11-30",
+  "dataset": "WASP-36261130",
+  "status": "pass",
+  "reason": null,
+  "ocMin": {
+   "value": -5.29,
+   "err": 4.92,
+   "clockErr": 1.46,
+   "clock": "NASA Exoplanet Archive",
+   "verified": false,
+   "vsArchiveMin": null
+  },
+  "epoch": 3776,
+  "tmid": 2461374.9279,
+  "tmidErr": 0.0032640000000000004,
+  "tmidErrRaw": 0.0032,
+  "barScale": 1.02,
+  "depth": {
+   "value": 0.0269,
+   "err": null
+  },
+  "scatterPct": 1.39,
+  "note": "FULL transit, clear throughout (pre 22, in 37, post 19 frames, all clear). MOONLIT: Moon 59% lit, high (+40/+51/+60 deg), 27 deg from the target (RISKY by the Moon-geometry rule); no injection test run (none required for a RISKY night, and on this V 12.8 field the dark baseline makes an uninformative result the likely one). EXOTIC dev222. Pre-registered (prereg_wasp36_20261130.md): QC PASS predicted as more likely, PASS found; scatter ~1.11% predicted, 1.39% found; bar ~7 min predicted (range 4-13), 4.7 found; Rp/Rs 0.164 +/- 0.016 against the published 0.1368, 1.7 sigma high (prediction within 1 sigma: missed). O-C -5.3 min against the NASA archive ephemeris (propagated bar 2.0 min); NOT quoted: moonlit without an injection test, and no verified clock. Not a bet point. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n193",
   "target": "WASP-59 b",
   "obsDate": "2026-11-30",
@@ -1200,7 +1231,7 @@
    "err": null
   },
   "scatterPct": 0.453,
-  "note": "FULL transit, clear (103 of 104 frames), Moon 15% and rising only after mid-transit. EXOTIC dev200, QC PASS, comparison coverage 102/103. Bet point 5: inclusion decided by bet_inclusion.py before the O-C (444a0bb). O-C +1.08 +/- 3.46 min vs verified ExoClock. Not submitted; checkpoint holds.",
+  "note": "FULL transit, clear (103 of 104 frames), Moon 15% and rising only after mid-transit. EXOTIC dev200, QC PASS, comparison coverage 102/103. Bet point 5: inclusion decided by bet_inclusion.py before the O-C (444a0bb). O-C +1.08 +/- 3.46 min vs verified ExoClock. Not submitted; checkpoint holds. Added 2026-11-30: this night has a 49.8 min gap in the frames, 08:39:15 to 09:29:03 UT, inside the transit (ingress about 08:22, mid 10:09, egress 11:56), so ingress is covered by only ~6 frames and the fit rests mostly on egress. MicroObservatory operations (Frank Sienkiewicz, #data-requests, 2026-11-30) attribute it to a loss of communications that was noticed and restarted. My note above ('FULL transit') did not mention it: triage counts frames per phase but does not report gaps. Frames after the restart keep the 3.0 min cadence; there is no independent check of the clock across the restart, but the O-C (+1.08 +/- 3.46 min) is consistent with ExoClock. The point's inclusion was decided by bet_inclusion.py on its committed rules, which have no gap clause; it stands.",
   "image": null,
   "manifest": "",
   "frames": 0,

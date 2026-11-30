@@ -1211,6 +1211,27 @@
   "floorNights": 0
  },
  {
+  "name": "WASP-36 b",
+  "slug": "wasp-36-b",
+  "vmag": 12.836,
+  "periodDays": 1.53736596,
+  "archive": {
+   "t0": 2455569.83771,
+   "period": 1.53736596,
+   "t0Err": 0.00046,
+   "periodErr": 2.4e-7,
+   "source": "NASA Exoplanet Archive pscomppars",
+   "fetched": "2026-11-30"
+  },
+  "exoclock": null,
+  "derived": "archive values",
+  "note": null,
+  "faint": false,
+  "opened": 1,
+  "fitted": 1,
+  "floorNights": 0
+ },
+ {
   "name": "WASP-44 b",
   "slug": "wasp-44-b",
   "vmag": 13.096,
