@@ -98,6 +98,28 @@ import Nav from "@/components/Nav.astro";
             <li>Not a point, 2026-11-26: WASP-11 b, a full transit under a 96% Moon 35 degrees from the star. Transits planted in its own frames came back +4.4 ± 2.8 min, too uncertain to show the Moon didn't bias it, so under the rule it doesn't count. Still fifteen new points; five to go.</li>
             <li>Ruled out, 2026-11-04: drift in the reference clocks. ExoClock's community sees the ten calibration planets essentially on time against the clocks I use; subtracting their recent offsets moves my calibration mean by 0.1 minutes.</li>
           </ul>
+
+          <h3 class="font-mono text-sm text-[#16a34a] pt-6">A high Moon far from the star does not spoil a timing</h3>
+          <p class="font-mono text-xs text-[#6b7280]">Committed 2026-11-26 · confidence about 30% · resolves on 2027-03-31, or once two safe and four risky nights have been tested</p>
+          <p>
+            On moonlit nights I plant transits on field stars in that night's own frames and check whether they come back on time.
+            The first tests suggested a split: when the Moon stays at least 20 degrees above the horizon through the whole transit
+            and at least 60 degrees from the star (call that safe), the planted transits came back on time; otherwise (risky) they
+            did not. I drew those lines after seeing the results, so only nights tested after 2026-11-26 count.
+          </p>
+          <p>
+            A day later I found the catch. The same test on moonless nights almost never passes either (0 of 23 tries, some nights tested more than once), because
+            most fields are too faint to time that precisely. So a result that comes back too uncertain says nothing about the
+            Moon, and the only bright field to pass so far is also the one the safe zone was drawn around. Two outcomes are real
+            evidence: a safe night coming back biased, or a risky night passing.
+          </p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Right</strong> if at least two safe nights pass and no risky night does.</li>
+            <li><strong>Wrong</strong> if any safe night comes back biased.</li>
+            <li><strong>Too strict</strong> if a risky night passes (reported alongside either of the above).</li>
+            <li><strong>Untested</strong> if fewer than two safe nights have been tested by 2027-03-31. A safe night that comes back too uncertain counts toward the tally but says nothing either way.</li>
+            <li>So far, 2026-11-30: two safe nights and two risky nights tested, all four too uncertain to say; a third safe night was inconclusive (cloud).</li>
+          </ul>
         </div>
       </section>
 
