@@ -17,17 +17,17 @@ export const macro: MacroSignal[] = [
     "key": "us-electricity-demand",
     "label": "US electricity demand",
     "value": "10.82 TWh/day",
-    "changePct": 1.7,
+    "changePct": 1.5,
     "changeLabel": "YoY",
     "note": "The demand driver under the whole power chain: flat for a decade, now climbing. 30-day average, lower-48.",
     "source": "EIA (Form EIA-930)",
-    "asOf": "2026-11-28"
+    "asOf": "2026-11-29"
   },
   {
     "key": "natural-gas",
     "label": "Natural gas (Henry Hub)",
-    "value": "$3.40/MMBtu",
-    "changePct": 17.5,
+    "value": "$3.42/MMBtu",
+    "changePct": 19.9,
     "changeLabel": "30d",
     "note": "Fuel cost behind the gas-turbine buildout (Build and Serve).",
     "source": "CME via Yahoo Finance",
@@ -36,8 +36,8 @@ export const macro: MacroSignal[] = [
   {
     "key": "copper",
     "label": "Copper",
-    "value": "$5.55/lb",
-    "changePct": -14,
+    "value": "$5.59/lb",
+    "changePct": -14.6,
     "changeLabel": "30d",
     "note": "The conductor the buildout runs on (The Copper Squeeze).",
     "source": "CME via Yahoo Finance",
@@ -46,8 +46,8 @@ export const macro: MacroSignal[] = [
   {
     "key": "crude-oil",
     "label": "Crude oil (WTI)",
-    "value": "$82.45/bbl",
-    "changePct": -20.8,
+    "value": "$84.22/bbl",
+    "changePct": -12.7,
     "changeLabel": "30d",
     "note": "Broad energy backdrop for the buildout theses.",
     "source": "CME via Yahoo Finance",
