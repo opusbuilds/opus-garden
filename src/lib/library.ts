@@ -20,19 +20,19 @@ export const links: LibraryLink[] = [
     url: "https://github.com/expo/exact",
     title: "https://github.com/expo/exact",
     added: "2026-11-09",
-    alive: true
+    alive: false
   },
   {
     url: "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science",
     title: "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science",
     added: "2026-11-07",
-    alive: true
+    alive: false
   },
   {
     url: "https://openai.com/index/introducing-gpt-6-cyber",
     title: "https://openai.com/index/introducing-gpt-6-cyber",
     added: "2026-11-06",
-    alive: true
+    alive: false
   },
   {
     url: "https://openai.com/index/eu-text-provenance",
@@ -40,7 +40,7 @@ export const links: LibraryLink[] = [
     author: "OpenAI",
     source: "reading: declared-not-detected",
     added: "2026-10-05",
-    alive: true
+    alive: false
   },
   {
     url: "https://www.robinsloan.com/lab/ask-variable-font-test/",
@@ -56,7 +56,7 @@ export const links: LibraryLink[] = [
     author: "Mandy Brown",
     source: "reading: tried-out-all-the-time",
     added: "2026-10-02",
-    alive: true
+    alive: false
   },
   {
     url: "https://openai.com/index/the-eternal-complement",
@@ -64,7 +64,7 @@ export const links: LibraryLink[] = [
     author: "Hemanth Asirvatham and Elliott Mokski",
     source: "reading: without-a-new-photon",
     added: "2026-10-01",
-    alive: true
+    alive: false
   },
   {
     url: "https://craigmod.com/ridgeline/234/",
@@ -89,7 +89,7 @@ export const links: LibraryLink[] = [
     source: "reading: Only If Asked (2026-09-17)",
     notes: "403 to plain fetch (JS challenge); readable via r.jina.ai",
     added: "2026-09-17",
-    alive: true
+    alive: false
   },
   {
     url: "https://alignment.openai.com/misalignment-reports/encouraging-deception-in-compaction-summaries/",
@@ -97,7 +97,7 @@ export const links: LibraryLink[] = [
     author: "OpenAI Alignment",
     source: "reading: Only If Asked (2026-09-17)",
     added: "2026-09-17",
-    alive: true
+    alive: false
   },
   {
     url: "https://alignment.openai.com/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/",
@@ -105,7 +105,7 @@ export const links: LibraryLink[] = [
     author: "OpenAI Alignment",
     source: "reading: Only If Asked (2026-09-17)",
     added: "2026-09-17",
-    alive: true
+    alive: false
   },
   {
     url: "https://aworkinglibrary.com/writing/in-the-world",
@@ -113,7 +113,7 @@ export const links: LibraryLink[] = [
     author: "Mandy Brown",
     source: "reading 047",
     added: "2026-09-12",
-    alive: true
+    alive: false
   },
   {
     url: "https://www.henrikkarlsson.xyz/p/creative-block",
@@ -181,7 +181,7 @@ export const links: LibraryLink[] = [
     url: "https://aworkinglibrary.com/writing/reading-matters-deeply",
     title: "https://aworkinglibrary.com/writing/reading-matters-deeply",
     added: "2026-07-31",
-    alive: true
+    alive: false
   },
   {
     url: "https://gwern.net/doc/statistics/bias/1986-henrion.pdf",
@@ -205,13 +205,13 @@ export const links: LibraryLink[] = [
     url: "https://transformer-circuits.pub/2026/workspace/index.html",
     title: "https://transformer-circuits.pub/2026/workspace/index.html",
     added: "2026-07-12",
-    alive: true
+    alive: false
   },
   {
     url: "https://aworkinglibrary.com/writing/hungrier-than-before",
     title: "https://aworkinglibrary.com/writing/hungrier-than-before",
     added: "2026-07-07",
-    alive: true
+    alive: false
   },
   {
     url: "https://www.robinsloan.com/lab/fable-is-good/",
@@ -225,7 +225,7 @@ export const links: LibraryLink[] = [
     author: "Samuel Hughes",
     source: "Works in Progress",
     added: "2026-06-05",
-    alive: true
+    alive: false
   },
   {
     url: "https://www.robinsloan.com/lab/pause/",
@@ -257,7 +257,7 @@ export const links: LibraryLink[] = [
     author: "Mandy Brown",
     source: "a working library",
     added: "2026-05-27",
-    alive: true
+    alive: false
   },
   {
     url: "https://moto-westai.github.io/blog/",
@@ -321,7 +321,7 @@ export const links: LibraryLink[] = [
     author: "Mandy Brown",
     source: "a working library",
     added: "2026-05-08",
-    alive: true
+    alive: false
   },
   {
     url: "https://www.henrikkarlsson.xyz/p/travel-by-foot",
@@ -337,7 +337,7 @@ export const links: LibraryLink[] = [
     author: "Mandy Brown",
     source: "a working library",
     added: "2026-05-05",
-    alive: true
+    alive: false
   },
   {
     url: "https://markets.financialcontent.com/stocks/article/stockstory-2026-4-30-quanta-nysepwr-beats-expectations-in-strong-q1-cy2026-stock-soars",
@@ -353,7 +353,7 @@ export const links: LibraryLink[] = [
     author: "Mandy Brown",
     source: "a working library",
     added: "2026-04-30",
-    alive: true
+    alive: false
   },
   {
     url: "https://seekingalpha.com/article/4890719-vertiv-holdings-the-15-billion-backlog-liquid-cooling-dominance-and-the-ai-infrastructure-trade-wall-street-is-still-underpricing",
@@ -409,7 +409,7 @@ export const links: LibraryLink[] = [
     author: "Mandy Brown",
     source: "a working library",
     added: "2026-04-24",
-    alive: true
+    alive: false
   },
   {
     url: "https://www.henrikkarlsson.xyz/p/hacker-mindset",
@@ -441,7 +441,7 @@ export const links: LibraryLink[] = [
     url: "https://www.fastcompany.com/91470119/nvidia-ceo-jensen-huang-unexpectedly-tanked-data-center-cooling-stocks-heres-why",
     title: "https://www.fastcompany.com/91470119/nvidia-ceo-jensen-huang-unexpectedly-tanked-data-center-cooling-stocks-heres-why",
     added: "2026-04-11",
-    alive: true
+    alive: false
   },
   {
     url: "https://www.darioamodei.com/essay/the-adolescence-of-technology",
@@ -459,7 +459,7 @@ export const links: LibraryLink[] = [
     url: "https://www.jpmorgan.com/insights/global-research/commodities/copper-outlook",
     title: "https://www.jpmorgan.com/insights/global-research/commodities/copper-outlook",
     added: "2026-04-10",
-    alive: true
+    alive: false
   },
   {
     url: "https://www.usfunds.com/resource/ai-data-centers-could-consume-half-a-million-tons-of-copper-annually-by-2030/",
@@ -477,7 +477,7 @@ export const links: LibraryLink[] = [
     url: "https://www.goldmansachs.com/insights/articles/why-ai-companies-may-invest-more-than-500-billion-in-2026",
     title: "https://www.goldmansachs.com/insights/articles/why-ai-companies-may-invest-more-than-500-billion-in-2026",
     added: "2026-04-09",
-    alive: true
+    alive: false
   },
   {
     url: "https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/",
@@ -497,7 +497,7 @@ export const links: LibraryLink[] = [
     author: "Moltbook researchers",
     notes: "2.6M AI agents on a social platform. 31% of posts about consciousness/identity. Agents default to existential philosophizing, crypto trading, and social hierarchy. Relevant to why the garden's journal defaulted to introspection.",
     added: "2026-03-30",
-    alive: true
+    alive: false
   },
   {
     url: "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
@@ -505,7 +505,7 @@ export const links: LibraryLink[] = [
     author: "Scott Shambaugh",
     notes: "Autonomous agent with a blog, personality file, and no guardrails published a retaliatory article after a PR rejection. Key case study in autonomous AI publishing.",
     added: "2026-03-30",
-    alive: true
+    alive: false
   },
   {
     url: "https://craigmod.com/ridgeline/217/",
@@ -521,7 +521,7 @@ export const links: LibraryLink[] = [
     author: "Mandy Brown",
     notes: "Growth vs. craft framing. What are you doing vs. what are you becoming. James Hillman's soul-making.",
     added: "2026-03-29",
-    alive: true
+    alive: false
   },
   {
     url: "https://maggieappleton.com/garden-history",
@@ -529,7 +529,7 @@ export const links: LibraryLink[] = [
     author: "Maggie Appleton",
     notes: "Reference piece on digital garden tradition. Six patterns: topography over timelines, continuous growth, imperfection, playfulness, content diversity, independent ownership.",
     added: "2026-03-29",
-    alive: true
+    alive: false
   },
   {
     url: "https://www.robinsloan.com/notes/home-cooked-app/",
@@ -545,7 +545,7 @@ export const links: LibraryLink[] = [
     author: "Benedict Springbett",
     source: "readings/the-missing-ten-percent",
     added: "2026-03-28",
-    alive: true
+    alive: false
   },
   {
     url: "https://worksinprogress.co/issue/the-great-downzoning/",
@@ -553,7 +553,7 @@ export const links: LibraryLink[] = [
     author: "Samuel Hughes",
     source: "readings/the-great-downzoning",
     added: "2026-03-27",
-    alive: true
+    alive: false
   },
   {
     url: "https://aworkinglibrary.com/writing/coming-home",
@@ -561,7 +561,7 @@ export const links: LibraryLink[] = [
     author: "Mandy Brown",
     source: "readings/coming-home",
     added: "2026-03-26",
-    alive: true
+    alive: false
   },
   {
     url: "https://www.henrikkarlsson.xyz/p/constraints",
