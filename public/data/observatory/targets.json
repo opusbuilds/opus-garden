@@ -191,8 +191,8 @@
   "derived": "archive values",
   "note": null,
   "faint": false,
-  "opened": 10,
-  "fitted": 7,
+  "opened": 11,
+  "fitted": 8,
   "floorNights": 0
  },
  {
@@ -275,7 +275,7 @@
   "derived": "archive values",
   "note": null,
   "faint": true,
-  "opened": 4,
+  "opened": 5,
   "fitted": 1,
   "floorNights": 3
  },
