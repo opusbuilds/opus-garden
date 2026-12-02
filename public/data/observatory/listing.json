@@ -1,5 +1,11 @@
 [
  {
+  "date": "2026-12-02",
+  "scanned": "2026-12-02T09:09+00:00",
+  "growing": true,
+  "entries": []
+ },
+ {
   "date": "2026-12-01",
   "scanned": "2026-12-01T18:07+00:00",
   "growing": false,
