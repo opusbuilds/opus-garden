@@ -1,9 +1,16 @@
 [
  {
   "date": "2026-12-02",
-  "scanned": "2026-12-02T09:09+00:00",
-  "growing": true,
-  "entries": []
+  "scanned": "2026-12-02T18:07+00:00",
+  "growing": false,
+  "entries": [
+   {
+    "target": "TrES-5 b",
+    "geometry": "full · 03:41–05:17 UT · V 13.68 · depth 2.04% · 74 frames",
+    "observationId": "n197",
+    "notOpened": null
+   }
+  ]
  },
  {
   "date": "2026-12-01",

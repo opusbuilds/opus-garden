@@ -1,5 +1,26 @@
 [
  {
+  "id": "n197",
+  "target": "TrES-5 b",
+  "obsDate": "2026-12-02",
+  "dataset": "TRES-5261202",
+  "status": "rejected",
+  "reason": "floor",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Rejected on triage before any fit. Full transit by the listing (74 frames 02:40-06:16 UT), but the seed target sat 25 ADU above background (floor 200; ~90 on the clearest frames, V 13.7) and the night was cloudy: pre 3 clear of 22, in 13 clear of 32, post 0 of 20; 30 of 74 frames below the alignment vote threshold. No verified clock for this planet. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n196",
   "target": "HAT-P-32 b",
   "obsDate": "2026-12-01",
