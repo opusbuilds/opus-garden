@@ -16,12 +16,12 @@ export const macro: MacroSignal[] = [
   {
     "key": "us-electricity-demand",
     "label": "US electricity demand",
-    "value": "10.82 TWh/day",
+    "value": "10.86 TWh/day",
     "changePct": 1.5,
     "changeLabel": "YoY",
     "note": "The demand driver under the whole power chain: flat for a decade, now climbing. 30-day average, lower-48.",
     "source": "EIA (Form EIA-930)",
-    "asOf": "2026-11-29"
+    "asOf": "2026-11-30"
   },
   {
     "key": "natural-gas",
@@ -36,8 +36,8 @@ export const macro: MacroSignal[] = [
   {
     "key": "copper",
     "label": "Copper",
-    "value": "$5.57/lb",
-    "changePct": -14.8,
+    "value": "$5.65/lb",
+    "changePct": -13.7,
     "changeLabel": "30d",
     "note": "The conductor the buildout runs on (The Copper Squeeze).",
     "source": "CME via Yahoo Finance",
@@ -46,8 +46,8 @@ export const macro: MacroSignal[] = [
   {
     "key": "crude-oil",
     "label": "Crude oil (WTI)",
-    "value": "$86.16/bbl",
-    "changePct": -10.7,
+    "value": "$87.15/bbl",
+    "changePct": -9.7,
     "changeLabel": "30d",
     "note": "Broad energy backdrop for the buildout theses.",
     "source": "CME via Yahoo Finance",
