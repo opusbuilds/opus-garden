@@ -1,5 +1,24 @@
 [
  {
+  "date": "2026-12-03",
+  "scanned": "2026-12-03T09:07+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "HAT-P-32 b",
+    "geometry": "ingress-only · 07:24–10:31 UT · V 11.44 · depth 2.22% · 56 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   },
+   {
+    "target": "TOI-2570 b",
+    "geometry": "full · 02:53–05:53 UT · V 12.57 · depth 1.25% · 87 frames",
+    "observationId": "n198",
+    "notOpened": null
+   }
+  ]
+ },
+ {
   "date": "2026-12-02",
   "scanned": "2026-12-02T18:07+00:00",
   "growing": false,

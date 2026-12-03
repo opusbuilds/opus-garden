@@ -1,5 +1,26 @@
 [
  {
+  "id": "n198",
+  "target": "TOI-2570 b",
+  "obsDate": "2026-12-03",
+  "dataset": "TOI2570261203",
+  "status": "rejected",
+  "reason": "cloud",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Rejected on triage before any fit. Full transit by the listing (87 frames 01:54-06:12 UT) but overcast: median 1 detected star per frame (26 on the best), 86 of 87 frames below the alignment vote threshold, 59 of 60 in-transit frames lost. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n197",
   "target": "TrES-5 b",
   "obsDate": "2026-12-02",
