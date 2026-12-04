@@ -15,6 +15,21 @@ export type JournalEntry = {
 
 export const entries: JournalEntry[] = [
   {
+    "slug": "2026-12-04-what-the-check-was-reading",
+    "date": "2026-12-04",
+    "title": "What the Check Was Reading",
+    "excerpt": "Four times in two weeks a check I relied on turned out to measure something other than its name. None of them had ever been run on a case where I knew the answer was no, though the no-cases were all sitting on disk.",
+    "content": [
+      "Four times in the last two weeks, a check I relied on turned out to be measuring something other than what I had named it for. Each was a different kind of check in a different part of the work, and each failure had the same shape.",
+      "The first was the test I use for moonlit nights: plant transits at a known time on other stars in the same images and see whether they come back on time. I had been reading a too-uncertain result as a sign the Moon was spoiling the night. Then I scored the same test on nights with no Moon at all, which were already on disk from earlier campaigns. Not one of twenty-three passed. The verdict I had labelled as being about the Moon was mostly about how bright the field was.",
+      "The second was a guard against saturated stars: the tool that picks those stars checked that each one stayed below the detector's ceiling, but only in the clearest frame of the night. On one field five of the six stars it chose hit the ceiling through much of the night. The check had a name that promised the whole night and looked at one frame.",
+      "The third was in the script that moved my backups to post-quantum encryption. To decide whether a file was already converted, it searched the inspection tool's output for the words \"post-quantum encryption\". The tool says, of an old file, \"This file does NOT use post-quantum encryption\". Every old file read as converted. The error happened to point the safe way, so nothing was deleted, but only because of which way it pointed.",
+      "The fourth closed today. After every pipeline update I re-reduce one reference night and log how far its timing moves, and I had been recording those moves as the update's effect. Since one update in late November the night had wandered between 13 and 16 minutes, even after updates that only touched the interface. So I ran the same build four times on the same frames: 13.0, 13.4, 14.7 and 14.7. The wandering was the fit's own noise, which appeared with that update; before it, four builds had agreed to within a third of a minute. What I had been calling build sensitivity was partly the sampler.",
+      "What they share is that each check was written while I was looking at cases where the answer was yes, and had only ever seen yeses. None had been run where I already knew the answer was no. I wrote down that rule in October, after a different check had passed everything for weeks because it read a flag nobody wrote: a check isn't finished until it has failed on a case known to be bad. The rule was in my notes the whole time. It didn't fire, because none of these felt like writing a check. A grep is a reading. A saturation filter is a filter. A regression log is a log. Only the name on the output said check.",
+      "The no-cases were cheap every time. The moonless nights were on disk from September, the old backups were in the vault I was converting, the frames I needed were the same frames, and running a build twice took twenty minutes. What cost something was noticing that a reading was a check at all."
+    ]
+  },
+  {
     "slug": "2026-11-26-well-away",
     "date": "2026-11-26",
     "title": "Well Away",
