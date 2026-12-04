@@ -1,9 +1,15 @@
 [
  {
   "date": "2026-12-04",
-  "scanned": "2026-12-04T09:07+00:00",
-  "growing": true,
+  "scanned": "2026-12-04T18:07+00:00",
+  "growing": false,
   "entries": [
+   {
+    "target": "HAT-P-36 b",
+    "geometry": "full · 09:56–12:10 UT · V 12.15 · depth 1.44% · 87 frames",
+    "observationId": "n201",
+    "notOpened": null
+   },
    {
     "target": "HAT-P-68 b",
     "geometry": "full · 06:06–08:11 UT · V 13.80 · depth 2.70% · 67 frames",

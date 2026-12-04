@@ -196,6 +196,27 @@
   "floorNights": 0
  },
  {
+  "name": "HAT-P-36 b",
+  "slug": "hat-p-36-b",
+  "vmag": 12.146,
+  "periodDays": 1.32734683,
+  "archive": {
+   "t0": 2457885.383994,
+   "period": 1.32734683,
+   "t0Err": 0.000094,
+   "periodErr": 4.8e-7,
+   "source": "NASA Exoplanet Archive pscomppars",
+   "fetched": "2026-12-04"
+  },
+  "exoclock": null,
+  "derived": "archive values",
+  "note": null,
+  "faint": false,
+  "opened": 1,
+  "fitted": 0,
+  "floorNights": 0
+ },
+ {
   "name": "HAT-P-37 b",
   "slug": "hat-p-37-b",
   "vmag": 13.427,

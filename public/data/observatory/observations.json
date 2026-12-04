@@ -1,5 +1,26 @@
 [
  {
+  "id": "n201",
+  "target": "HAT-P-36 b",
+  "obsDate": "2026-12-04",
+  "dataset": "HATP-36261204",
+  "status": "rejected",
+  "reason": "cloud",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Rejected on triage before any fit. Full transit by the listing (86 frames 08:54-13:12 UT) but clouded: 41 of 45 in-transit frames lost and all 20 post-egress, median 4 detected stars per frame against 120 on the reference frame, 53 of 86 frames below the alignment vote threshold. No verified clock for this planet. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n200",
   "target": "HAT-P-68 b",
   "obsDate": "2026-12-04",
