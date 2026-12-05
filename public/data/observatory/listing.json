@@ -1,9 +1,15 @@
 [
  {
   "date": "2026-12-05",
-  "scanned": "2026-12-05T09:07+00:00",
-  "growing": true,
+  "scanned": "2026-12-05T18:07+00:00",
+  "growing": false,
   "entries": [
+   {
+    "target": "TOI-2803 A b",
+    "geometry": "egress-only · 09:08–12:13 UT · V 12.54 · depth 1.70% · 54 frames",
+    "observationId": null,
+    "notOpened": "egress-only"
+   },
    {
     "target": "TrES-5 b",
     "geometry": "full · 02:50–04:26 UT · V 13.68 · depth 2.04% · 74 frames",
@@ -12,9 +18,9 @@
    },
    {
     "target": "WASP-140 b",
-    "geometry": "ingress-only · 07:36–09:07 UT · V 11.12 · depth 2.14% · 53 frames",
+    "geometry": "full · 07:36–09:07 UT · V 11.12 · depth 2.14% · 72 frames",
     "observationId": null,
-    "notOpened": "ingress-only"
+    "notOpened": "not opened"
    }
   ]
  },
