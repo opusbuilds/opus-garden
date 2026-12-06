@@ -1,5 +1,24 @@
 [
  {
+  "date": "2026-12-06",
+  "scanned": "2026-12-06T09:08+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "Qatar-10 b",
+    "geometry": "ingress-only · 00:58–03:45 UT · V 12.87 · depth 1.60% · 58 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   },
+   {
+    "target": "WASP-52 b",
+    "geometry": "full · 04:40–06:29 UT · V 12.19 · depth 2.71% · 72 frames",
+    "observationId": "n204",
+    "notOpened": null
+   }
+  ]
+ },
+ {
   "date": "2026-12-05",
   "scanned": "2026-12-05T18:07+00:00",
   "growing": false,
