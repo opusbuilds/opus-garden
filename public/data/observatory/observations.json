@@ -1,5 +1,26 @@
 [
  {
+  "id": "n203",
+  "target": "WASP-140 b",
+  "obsDate": "2026-12-05",
+  "dataset": "WASP-140261205",
+  "status": "rejected",
+  "reason": "cloud",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Rejected on triage before any fit. Full transit by the listing (72 frames 06:28-10:00 UT, verified clock) but clouded: 21 of 30 in-transit frames lost, 12 of 18 after egress; 26 of 72 frames below the alignment vote threshold. Not a bet point. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n202",
   "target": "TrES-5 b",
   "obsDate": "2026-12-05",
