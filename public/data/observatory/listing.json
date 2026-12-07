@@ -1,8 +1,8 @@
 [
  {
   "date": "2026-12-07",
-  "scanned": "2026-12-07T09:07+00:00",
-  "growing": true,
+  "scanned": "2026-12-07T15:10+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "Qatar-1 b",
@@ -12,9 +12,15 @@
    },
    {
     "target": "TOI-2803 A b",
-    "geometry": "ingress-only · 08:13–11:19 UT · V 12.54 · depth 1.70% · 40 frames",
+    "geometry": "ingress-only · 08:13–11:19 UT · V 12.54 · depth 1.70% · 65 frames",
     "observationId": null,
     "notOpened": "ingress-only"
+   },
+   {
+    "target": "TOI-4145 A b",
+    "geometry": "full · 11:16–13:22 UT · V 12.08 · depth 1.93% · 70 frames",
+    "observationId": null,
+    "notOpened": "not opened"
    },
    {
     "target": "WASP-53 b",
