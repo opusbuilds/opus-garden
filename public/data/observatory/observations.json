@@ -1,5 +1,36 @@
 [
  {
+  "id": "n205",
+  "target": "Qatar-1 b",
+  "obsDate": "2026-12-07",
+  "dataset": "Qatar-1261207",
+  "status": "pass",
+  "reason": null,
+  "ocMin": {
+   "value": -5.24,
+   "err": 3.46,
+   "clockErr": 0.12,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": -4.09
+  },
+  "epoch": 2395,
+  "tmid": 2461381.6881,
+  "tmidErr": 0.002401,
+  "tmidErrRaw": 0.00245,
+  "barScale": 0.98,
+  "depth": {
+   "value": 0.0231,
+   "err": null
+  },
+  "scatterPct": 1.23,
+  "note": "FULL transit, dark (Moon 3% lit, below the horizon throughout), clear: 75 of 75 frames, longest gap 3.0 min; the comparison kept 74 of 75. EXOTIC dev232 (150a492). Pre-registered (prereg_qatar1_20261207.md): QC PASS more likely than MARGINAL expected, MARGINAL found (duration 0.72x expected, flatness 0.35); scatter ~0.97% predicted, 1.23% found; bar ~6 min predicted (range 3-10), 3.5 found; Rp/Rs 0.152 +/- 0.010 vs 0.1463, within 1 sigma. Bet point 17: inclusion decided by bet_inclusion.py before the O-C (895ac04). Not submitted; checkpoint holds. O-C -5.24 +/- 3.46 min vs verified ExoClock (Tmid 2461381.6881 vs 2461381.69174, bar x0.98), computed after the inclusion commit.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n204",
   "target": "WASP-52 b",
   "obsDate": "2026-12-06",

@@ -1,5 +1,30 @@
 [
  {
+  "date": "2026-12-07",
+  "scanned": "2026-12-07T09:07+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "Qatar-1 b",
+    "geometry": "full · 03:46–05:25 UT · V 12.69 · depth 2.14% · 75 frames",
+    "observationId": "n205",
+    "notOpened": null
+   },
+   {
+    "target": "TOI-2803 A b",
+    "geometry": "ingress-only · 08:13–11:19 UT · V 12.54 · depth 1.70% · 40 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   },
+   {
+    "target": "WASP-53 b",
+    "geometry": "ingress-only · 02:12–04:28 UT · V 12.59 · depth 1.83% · 32 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   }
+  ]
+ },
+ {
   "date": "2026-12-06",
   "scanned": "2026-12-06T18:07+00:00",
   "growing": false,
