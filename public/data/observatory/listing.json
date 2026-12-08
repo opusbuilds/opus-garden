@@ -1,14 +1,20 @@
 [
  {
   "date": "2026-12-08",
-  "scanned": "2026-12-08T09:07+00:00",
-  "growing": true,
+  "scanned": "2026-12-08T15:06+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "HATS-4 b",
-    "geometry": "ingress-only · 08:13–10:45 UT · V 13.52 · depth 1.28% · 21 frames",
+    "geometry": "full · 08:13–10:45 UT · V 13.52 · depth 1.28% · 60 frames",
     "observationId": null,
-    "notOpened": "ingress-only"
+    "notOpened": "under the floor by magnitude"
+   },
+   {
+    "target": "HATS-52 b",
+    "geometry": "egress-only · 09:55–12:00 UT · V 13.84 · depth 1.83% · 43 frames",
+    "observationId": null,
+    "notOpened": "egress-only"
    },
    {
     "target": "TOI-1516 b",
