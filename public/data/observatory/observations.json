@@ -1,5 +1,26 @@
 [
  {
+  "id": "n206",
+  "target": "WASP-12 b",
+  "obsDate": "2026-12-08",
+  "dataset": "WASP-12261208",
+  "status": "rejected",
+  "reason": "qc fail",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "FULL window, dark (Moon 1%, below the horizon), but clouded: pre-ingress 22 of 24 frames lost, in-transit 43 of 60 clear. EXOTIC dev234 (202e5a3; 3 px minimum aperture, chose 3.57). Transit QC FAIL (KTMF 2.98/5.00, threshold 3.00); post_run_check partial-coverage WARN (73/89 frames on the selected comparison, 15 frames lost frame-wide). Pre-registered (prereg_wasp12_20261208.md): MARGINAL more likely, FAIL plausible. No timing claimed. Not a bet point (TTV-flagged planet). Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n205",
   "target": "Qatar-1 b",
   "obsDate": "2026-12-07",
