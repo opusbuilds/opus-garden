@@ -1,5 +1,24 @@
 [
  {
+  "date": "2026-12-09",
+  "scanned": "2026-12-09T09:08+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "TOI-2570 b",
+    "geometry": "ingress-only · 02:20–05:21 UT · V 12.57 · depth 1.25% · 73 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   },
+   {
+    "target": "WASP-12 b",
+    "geometry": "ingress-only · 06:23–09:23 UT · V 11.57 · depth 1.37% · 80 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   }
+  ]
+ },
+ {
   "date": "2026-12-08",
   "scanned": "2026-12-08T15:06+00:00",
   "growing": false,
