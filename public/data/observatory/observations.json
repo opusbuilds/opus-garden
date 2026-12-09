@@ -1,5 +1,26 @@
 [
  {
+  "id": "n207",
+  "target": "HATS-4 b",
+  "obsDate": "2026-12-08",
+  "dataset": "HATS-4261208",
+  "status": "rejected",
+  "reason": "floor",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Full window (pre +11, post +15 min), dark (Moon 1%, below the horizon). Triage REJECT: seed target 199 ADU above background (< 200; ~240 on the clearest frames); predicted scatter/depth 1.62, Tmid bar ~20 min if clear. Not forced (no rule in the bet file applies to a V 13.5 target with thin baselines). Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n206",
   "target": "WASP-12 b",
   "obsDate": "2026-12-08",
