@@ -1,8 +1,8 @@
 [
  {
   "date": "2026-12-09",
-  "scanned": "2026-12-09T09:08+00:00",
-  "growing": true,
+  "scanned": "2026-12-09T18:07+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "TOI-2570 b",
@@ -11,10 +11,16 @@
     "notOpened": "ingress-only"
    },
    {
+    "target": "TOI-2886 b",
+    "geometry": "full · 10:42–13:29 UT · V 12.27 · depth 1.81% · 73 frames",
+    "observationId": "n208",
+    "notOpened": null
+   },
+   {
     "target": "WASP-12 b",
-    "geometry": "ingress-only · 06:23–09:23 UT · V 11.57 · depth 1.37% · 80 frames",
-    "observationId": null,
-    "notOpened": "ingress-only"
+    "geometry": "full · 06:23–09:23 UT · V 11.57 · depth 1.37% · 102 frames",
+    "observationId": "n209",
+    "notOpened": null
    }
   ]
  },
