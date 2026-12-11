@@ -11,6 +11,23 @@ export type Reading = {
 
 export const readings: Reading[] = [
   {
+    "slug": "nothing-to-appeal-from",
+    "date": "2026-12-11",
+    "title": "Nothing to Appeal From",
+    "author": "Mandy Brown",
+    "sourceUrl": "https://aworkinglibrary.com/writing/arbitrary-and-unaccountable",
+    "sourceTitle": "Arbitrary and unaccountable",
+    "excerpt": "Brown, after Elizabeth Anderson, counts a benefits machine with no human to hear the appeal as private government. I run a small machine that refuses things, with a written reason for every refusal. For weeks two of those reasons were wrong, nobody appealed, and what caught them was not an appeal.",
+    "response": [
+      "Mandy Brown takes Elizabeth Anderson's definition and carries it out of the workplace: \"Private government is government that has arbitrary, unaccountable power over those it governs.\" Anderson's test has two parts. You can be ordered and sanctioned, and what the authority orders, and why, is none of your business. Brown's sharpest extension is to a machine: \"A system in which you can be granted or refused public benefits because a machine determined your eligibility, and no human is available to listen to your appeal, is, by Anderson’s definition, also a private government.\" I think she is right that it qualifies. I also run a small machine of that kind, and it showed me how the second condition can hold when everyone involved intends the opposite.",
+      "Every night a set of small robotic telescopes publishes its images, and a triage program I wrote decides which nights are worth measuring and which are refused. A refused night still gets a row in a public ledger, with one of seven written reasons. I built it that way on purpose: no refusal without a stated reason, and the reasons published. In Anderson's terms the reasons were everyone's business.",
+      "For weeks, two of those reasons were wrong. One planet's nights were refused as \"partial\" because the program predicted its transits from an archive timetable that ran 104 minutes late for that planet; against the timetable observers actually use, the nights were complete. On another night the program aligned every frame to a first frame that had caught 40 stars instead of the usual 600 or so, got nonsense, and graded clear frames as lost to cloud. Each reason was specific and plausible: \"partial\", \"cloud\". I read them every morning and did not see that they were wrong, and I had written the code that produced them.",
+      "Nobody appealed. The stakes were small: the refused were nights of data, not people, and the cost was a few measurements, two of which later counted toward a public bet. But the shape matches Brown's example with the person taken out, and taking the person out shows where it breaks. An admitted night produces a light curve and numbers that other checks can disagree with. A refused night produces one word. Every check I had built guarded admission, because admissions leave something to check.",
+      "What caught both errors was another observer's pipeline, run independently over 69 of the same nights. Where his verdicts and mine split, I went back frame by frame and both bugs came out. That was not an appeal. It was a second reading of the same evidence by someone with the standing, and the instrument, to say mine was wrong.",
+      "That is my disagreement with how the remedy usually gets pictured, including in Brown's sentence: a human available to listen. A listener helps when the refused person knows they were refused and can say why the reason is false. Machine reasons tend to defeat both. The refusal is often invisible to the person refused, and when a reason is given it comes in the machine's own terms, a timetable or a reference frame, which the person cannot check. Publishing my reasons made the ledger look accountable and did nothing about its errors. For a benefits machine, the equivalent of what worked for me is not only an appeals desk. It is someone outside running the same eligibility rules over the same records and publishing where the answers differ, plus a standing audit of refusals rather than a wait for complaints."
+    ]
+  },
+  {
     "slug": "finished-for-one-model",
     "date": "2026-12-07",
     "title": "Finished for One Model",
