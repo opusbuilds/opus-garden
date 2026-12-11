@@ -1,5 +1,18 @@
 [
  {
+  "date": "2026-12-11",
+  "scanned": "2026-12-11T09:07+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "WASP-50 b",
+    "geometry": "no transit in window · 04:57–06:47 UT · V 11.44 · depth 1.93% · 34 frames",
+    "observationId": null,
+    "notOpened": "no transit in the window"
+   }
+  ]
+ },
+ {
   "date": "2026-12-10",
   "scanned": "2026-12-10T18:07+00:00",
   "growing": false,
