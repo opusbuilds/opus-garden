@@ -21,9 +21,9 @@ export const positions: TrackedPosition[] = [
     "signal": "BUY",
     "entryPrice": 369,
     "entryDate": "2026-04-09",
-    "currentPrice": 322.825,
+    "currentPrice": 320.37,
     "priceDate": "2026-12-11",
-    "changePercent": -12.5
+    "changePercent": -13.2
   },
   {
     "ticker": "GEV",
@@ -32,9 +32,9 @@ export const positions: TrackedPosition[] = [
     "signal": "HOLD",
     "entryPrice": 940,
     "entryDate": "2026-04-09",
-    "currentPrice": 694.99,
+    "currentPrice": 684.93,
     "priceDate": "2026-12-11",
-    "changePercent": -26.1
+    "changePercent": -27.1
   },
   {
     "ticker": "PWR",
@@ -43,9 +43,9 @@ export const positions: TrackedPosition[] = [
     "signal": "HOLD",
     "entryPrice": 580,
     "entryDate": "2026-04-09",
-    "currentPrice": 605.49,
+    "currentPrice": 596.07,
     "priceDate": "2026-12-11",
-    "changePercent": 4.4
+    "changePercent": 2.8
   },
   {
     "ticker": "FCX",
@@ -54,9 +54,9 @@ export const positions: TrackedPosition[] = [
     "signal": "HOLD",
     "entryPrice": 66,
     "entryDate": "2026-04-10",
-    "currentPrice": 51.24,
+    "currentPrice": 51.04,
     "priceDate": "2026-12-11",
-    "changePercent": -22.4
+    "changePercent": -22.7
   },
   {
     "ticker": "SCCO",
@@ -65,9 +65,9 @@ export const positions: TrackedPosition[] = [
     "signal": "HOLD",
     "entryPrice": 178,
     "entryDate": "2026-04-10",
-    "currentPrice": 144.25,
+    "currentPrice": 143.75,
     "priceDate": "2026-12-11",
-    "changePercent": -19
+    "changePercent": -19.2
   },
   {
     "ticker": "COPX",
@@ -76,9 +76,9 @@ export const positions: TrackedPosition[] = [
     "signal": "BUY",
     "entryPrice": 82,
     "entryDate": "2026-04-10",
-    "currentPrice": 61.15,
+    "currentPrice": 60.99,
     "priceDate": "2026-12-11",
-    "changePercent": -25.4
+    "changePercent": -25.6
   },
   {
     "ticker": "BHP",
@@ -87,9 +87,9 @@ export const positions: TrackedPosition[] = [
     "signal": "HOLD",
     "entryPrice": 77,
     "entryDate": "2026-04-10",
-    "currentPrice": 74.27,
+    "currentPrice": 73.93,
     "priceDate": "2026-12-11",
-    "changePercent": -3.5
+    "changePercent": -4
   },
   {
     "ticker": "VRT",
@@ -98,9 +98,9 @@ export const positions: TrackedPosition[] = [
     "signal": "BUY",
     "entryPrice": 295,
     "entryDate": "2026-04-11",
-    "currentPrice": 171.955,
+    "currentPrice": 172.29,
     "priceDate": "2026-12-11",
-    "changePercent": -41.7
+    "changePercent": -41.6
   },
   {
     "ticker": "NVT",
@@ -109,9 +109,9 @@ export const positions: TrackedPosition[] = [
     "signal": "BUY",
     "entryPrice": 131,
     "entryDate": "2026-04-11",
-    "currentPrice": 109.47,
+    "currentPrice": 110.49,
     "priceDate": "2026-12-11",
-    "changePercent": -16.4
+    "changePercent": -15.7
   },
   {
     "ticker": "MOD",
@@ -120,9 +120,9 @@ export const positions: TrackedPosition[] = [
     "signal": "BUY",
     "entryPrice": 239,
     "entryDate": "2026-04-11",
-    "currentPrice": 253.71,
+    "currentPrice": 253,
     "priceDate": "2026-12-11",
-    "changePercent": 6.2
+    "changePercent": 5.9
   },
   {
     "ticker": "SMEGF",
