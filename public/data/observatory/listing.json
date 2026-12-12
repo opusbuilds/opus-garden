@@ -1,12 +1,43 @@
 [
  {
-  "date": "2026-12-11",
-  "scanned": "2026-12-11T09:07+00:00",
+  "date": "2026-12-12",
+  "scanned": "2026-12-12T09:07+00:00",
   "growing": true,
+  "entries": [
+   {
+    "target": "Gaia-1 b",
+    "geometry": "ingress-only · 08:25–10:41 UT · V 13.24 · depth 1.68% · 28 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   },
+   {
+    "target": "HATS-57 b",
+    "geometry": "ingress-only · 03:24–05:54 UT · V 12.33 · depth 1.48% · 31 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   },
+   {
+    "target": "WASP-50 b",
+    "geometry": "full · 04:57–06:47 UT · V 11.44 · depth 1.93% · 79 frames",
+    "observationId": "n210",
+    "notOpened": null
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "scanned": "2026-12-12T09:07+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "WASP-50 b",
     "geometry": "no transit in window · 04:57–06:47 UT · V 11.44 · depth 1.93% · 34 frames",
+    "observationId": null,
+    "notOpened": "no transit in the window"
+   },
+   {
+    "target": "WASP-64 b",
+    "geometry": "no transit in window · 22:12–00:36 UT · V 12.70 · depth 1.52% · 58 frames",
     "observationId": null,
     "notOpened": "no transit in the window"
    }

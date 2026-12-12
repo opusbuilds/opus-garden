@@ -1,5 +1,36 @@
 [
  {
+  "id": "n210",
+  "target": "WASP-50 b",
+  "obsDate": "2026-12-12",
+  "dataset": "WASP-50261212",
+  "status": "pass",
+  "reason": null,
+  "ocMin": {
+   "value": -7.05,
+   "err": 3.22,
+   "clockErr": 0.32,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": -22.92
+  },
+  "epoch": 1382,
+  "tmid": 2461386.7397,
+  "tmidErr": 0.002222,
+  "tmidErrRaw": 0.0022,
+  "barScale": 1.01,
+  "depth": {
+   "value": 0.01774,
+   "err": 0.00264
+  },
+  "scatterPct": 0.753,
+  "note": "Dark (Moon 9%, below the horizon), 79/79 frames clear, full window (23 pre / 37 in / 19 post). EXOTIC dev234 (202e5a3), optimal aperture 3.57, comparison #6 on 79/79 frames. QC PASS (Delta BIC 60). post_run_check clean: chi2/dof 1.01, beta 0.87; bar -0.0020/+0.0024 d is the posterior summary. Rp/R* 0.1332 +/- 0.0099 vs published 0.1390. Pre-registered (prereg_wasp50_20261212.md): PASS predicted. Bet point 18 (bet_inclusion COUNTS, committed 57718f3 before any O-C). Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n209",
   "target": "WASP-12 b",
   "obsDate": "2026-12-09",
