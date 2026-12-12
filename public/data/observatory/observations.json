@@ -1,5 +1,36 @@
 [
  {
+  "id": "n211",
+  "target": "Gaia-1 b",
+  "obsDate": "2026-12-12",
+  "dataset": "Gaia-1261212",
+  "status": "marginal",
+  "reason": null,
+  "ocMin": {
+   "value": 45.18,
+   "err": 11.09,
+   "clockErr": 1.28,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": 53.02
+  },
+  "epoch": 556,
+  "tmid": 2461386.935,
+  "tmidErr": 0.00765,
+  "tmidErrRaw": 0.0075,
+  "barScale": 1.02,
+  "depth": {
+   "value": 0.02924,
+   "err": 0.00718
+  },
+  "scatterPct": 1.532,
+  "note": "Dark (Moon 10%, below the horizon), 75/76 frames clear, full window by the ExoClock prediction (41 min pre, 46 min post). EXOTIC dev234 (202e5a3), optimal aperture 3.46, comparison #3 on 75/76. QC MARGINAL (Delta BIC 4.0, weak). post_run_check clean: chi2/dof 1.04, beta 0.98; bar -0.0080/+0.0070 d. Reported Rp/R* 0.171 +/- 0.021 (bet_inclusion read 0.139 +/- 0.014 from another block; both within 3 sigma of 0.1297). Verified ExoClock clock added before the fit. Bet point 19 (COUNTS, 4dca304, before any O-C). The O-C is about 4 sigma late with a weak detection whose fitted egress falls near the end of the frames; an injection test on these frames is the next step, and it does not change the committed inclusion. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n210",
   "target": "WASP-50 b",
   "obsDate": "2026-12-12",

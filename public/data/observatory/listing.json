@@ -1,12 +1,18 @@
 [
  {
   "date": "2026-12-12",
-  "scanned": "2026-12-12T09:07+00:00",
-  "growing": true,
+  "scanned": "2026-12-12T18:07+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "Gaia-1 b",
-    "geometry": "ingress-only · 08:25–10:41 UT · V 13.24 · depth 1.68% · 28 frames",
+    "geometry": "full · 08:25–10:41 UT · V 13.24 · depth 1.68% · 76 frames",
+    "observationId": "n211",
+    "notOpened": null
+   },
+   {
+    "target": "HATS-52 b",
+    "geometry": "ingress-only · 12:19–14:24 UT · V 13.84 · depth 1.83% · 46 frames",
     "observationId": null,
     "notOpened": "ingress-only"
    },

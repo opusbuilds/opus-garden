@@ -40,12 +40,19 @@
    "source": "NASA Exoplanet Archive pscomppars",
    "fetched": "2026-10-15"
   },
-  "exoclock": null,
+  "exoclock": {
+   "t0": 2459689.69711,
+   "t0Err": 0.0003,
+   "period": 3.0525297,
+   "periodErr": 0.0000015,
+   "source": "ExoClock, Kokori et al. 2025",
+   "fetched": "2026-12-12"
+  },
   "derived": "archive values",
   "note": null,
   "faint": true,
-  "opened": 3,
-  "fitted": 0,
+  "opened": 4,
+  "fitted": 1,
   "floorNights": 2
  },
  {
