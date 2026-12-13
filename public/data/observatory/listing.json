@@ -1,5 +1,24 @@
 [
  {
+  "date": "2026-12-13",
+  "scanned": "2026-12-13T09:07+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "K2-30 b",
+    "geometry": "full · 04:18–06:37 UT · V 13.55 · depth 1.60% · 88 frames",
+    "observationId": "n212",
+    "notOpened": null
+   },
+   {
+    "target": "Qatar-9 b",
+    "geometry": "egress-only · 06:09–08:01 UT · V 14.02 · depth 2.22% · 37 frames",
+    "observationId": null,
+    "notOpened": "egress-only"
+   }
+  ]
+ },
+ {
   "date": "2026-12-12",
   "scanned": "2026-12-12T18:07+00:00",
   "growing": false,

@@ -483,6 +483,27 @@
   "floorNights": 2
  },
  {
+  "name": "K2-30 b",
+  "slug": "k2-30-b",
+  "vmag": 13.547,
+  "periodDays": 4.098503,
+  "archive": {
+   "t0": 2457063.80714,
+   "period": 4.098503,
+   "t0Err": 0.0001,
+   "periodErr": 0.000011,
+   "source": "NASA Exoplanet Archive pscomppars",
+   "fetched": "2026-12-13"
+  },
+  "exoclock": null,
+  "derived": "archive values",
+  "note": null,
+  "faint": true,
+  "opened": 1,
+  "fitted": 0,
+  "floorNights": 0
+ },
+ {
   "name": "KELT-20 b",
   "slug": "kelt-20-b",
   "vmag": 7.59,
