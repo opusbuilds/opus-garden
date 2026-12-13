@@ -1,5 +1,26 @@
 [
  {
+  "id": "n213",
+  "target": "HAT-P-68 b",
+  "obsDate": "2026-12-13",
+  "dataset": "HATP-68261213",
+  "status": "rejected",
+  "reason": "floor",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Dark (Moon 17%, far below the horizon). Full window by the verified ExoClock clock added before triage (6f3bbea): ingress 10:47, egress 12:52 UT, 10 trailing twilight frames set aside. Triage REJECT on the seed floor: target 29 ADU above background on the seed frame and ~147 on the clearest frames (< 200; V 13.80); predicted scatter ~2.70% against a 2.70% depth, Tmid bar ~12 min if clear. Also no pre-ingress baseline: all 9 pre-ingress frames lost (in-transit 33 clear, 3 partial, 6 lost; post 8 clear). Not forced: the target, not only the seed frame, is under the floor, so the bet's force rule (bb991e0) does not apply. Third floor rejection of this target from MObs (rows 53, 200). Zero fits run. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n212",
   "target": "K2-30 b",
   "obsDate": "2026-12-13",

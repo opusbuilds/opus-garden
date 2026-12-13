@@ -221,12 +221,12 @@
   "tmid": 2461302.9545,
   "tmidErr": 0.0048,
   "ocMin": {
-   "value": 5.34,
-   "err": 7.08,
-   "clockErr": 1.54,
-   "clock": "NASA Exoplanet Archive",
-   "verified": false,
-   "vsArchiveMin": null
+   "value": 3.84,
+   "err": 6.92,
+   "clockErr": 0.26,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": 5.34
   },
   "depth": 0.0345,
   "depthErr": 0.0075,
@@ -239,12 +239,12 @@
   "tmid": 2461302.948,
   "tmidErr": 0.02,
   "ocMin": {
-   "value": -4.02,
-   "err": 28.84,
-   "clockErr": 1.54,
-   "clock": "NASA Exoplanet Archive",
-   "verified": false,
-   "vsArchiveMin": null
+   "value": -5.52,
+   "err": 28.8,
+   "clockErr": 0.26,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": -4.02
   },
   "depth": 0.047,
   "depthErr": 0.025,

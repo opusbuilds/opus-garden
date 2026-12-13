@@ -7,8 +7,8 @@
    {
     "target": "HAT-P-68 b",
     "geometry": "full · 10:45–12:50 UT · V 13.80 · depth 2.70% · 69 frames",
-    "observationId": null,
-    "notOpened": "under the floor by magnitude"
+    "observationId": "n213",
+    "notOpened": null
    },
    {
     "target": "K2-30 b",
