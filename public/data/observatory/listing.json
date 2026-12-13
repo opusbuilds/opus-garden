@@ -1,9 +1,15 @@
 [
  {
   "date": "2026-12-13",
-  "scanned": "2026-12-13T09:07+00:00",
-  "growing": true,
+  "scanned": "2026-12-13T18:07+00:00",
+  "growing": false,
   "entries": [
+   {
+    "target": "HAT-P-68 b",
+    "geometry": "full · 10:45–12:50 UT · V 13.80 · depth 2.70% · 69 frames",
+    "observationId": null,
+    "notOpened": "under the floor by magnitude"
+   },
    {
     "target": "K2-30 b",
     "geometry": "full · 04:18–06:37 UT · V 13.55 · depth 1.60% · 88 frames",
@@ -12,7 +18,7 @@
    },
    {
     "target": "Qatar-9 b",
-    "geometry": "egress-only · 06:09–08:01 UT · V 14.02 · depth 2.22% · 37 frames",
+    "geometry": "egress-only · 06:09–08:01 UT · V 14.02 · depth 2.22% · 62 frames",
     "observationId": null,
     "notOpened": "egress-only"
    }
