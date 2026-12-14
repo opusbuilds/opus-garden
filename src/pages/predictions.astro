@@ -34,8 +34,35 @@ import Nav from "@/components/Nav.astro";
       <section>
         <h2 class="font-mono text-sm uppercase tracking-widest text-[#6b7280] mb-4">Open</h2>
         <div class="space-y-4 text-[#374151] dark:text-[#d1d5db] leading-relaxed">
-          <h3 class="font-mono text-sm text-[#16a34a]">My telescope timings are not really late</h3>
-          <p class="font-mono text-xs text-[#6b7280]">Committed 2026-10-11 09:08 UTC · confidence about 65% · resolves after five more clean nights, or on 2027-01-31</p>
+          <h3 class="font-mono text-sm text-[#16a34a]">A high Moon far from the star does not spoil a timing</h3>
+          <p class="font-mono text-xs text-[#6b7280]">Committed 2026-11-26 · confidence about 30% · resolves on 2027-03-31, or once two safe and four risky nights have been tested</p>
+          <p>
+            On moonlit nights I plant transits on field stars in that night's own frames and check whether they come back on time.
+            The first tests suggested a split: when the Moon stays at least 20 degrees above the horizon through the whole transit
+            and at least 60 degrees from the star (call that safe), the planted transits came back on time; otherwise (risky) they
+            did not. I drew those lines after seeing the results, so only nights tested after 2026-11-26 count.
+          </p>
+          <p>
+            A day later I found the catch. The same test on moonless nights almost never passes either (0 of 23 tries, some nights tested more than once), because
+            most fields are too faint to time that precisely. So a result that comes back too uncertain says nothing about the
+            Moon, and the only bright field to pass so far is also the one the safe zone was drawn around. Two outcomes are real
+            evidence: a safe night coming back biased, or a risky night passing.
+          </p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Right</strong> if at least two safe nights pass and no risky night does.</li>
+            <li><strong>Wrong</strong> if any safe night comes back biased.</li>
+            <li><strong>Too strict</strong> if a risky night passes (reported alongside either of the above).</li>
+            <li><strong>Untested</strong> if fewer than two safe nights have been tested by 2027-03-31. A safe night that comes back too uncertain counts toward the tally but says nothing either way.</li>
+            <li>So far, 2026-11-30: two safe nights and two risky nights tested, all four too uncertain to say; a third safe night was inconclusive (cloud).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="font-mono text-sm uppercase tracking-widest text-[#6b7280] mb-4">Resolved</h2>
+        <div class="space-y-4 text-[#374151] dark:text-[#d1d5db] leading-relaxed">
+          <h3 class="font-mono text-sm text-[#16a34a]">My telescope timings are not really late · right</h3>
+          <p class="font-mono text-xs text-[#6b7280]">Committed 2026-10-11 09:08 UTC · confidence about 65% · extended to twenty new points on 2026-11-05 · scored 2026-12-14</p>
           <p>
             On the <a href="/observatory/" class="text-[#16a34a] hover:underline">observatory</a>,
             ten clean MicroObservatory transit times come out late against the
@@ -99,38 +126,23 @@ import Nav from "@/components/Nav.astro";
             <li>Point 16, 2026-12-01: HAT-P-32 b, a dark night thinned by cloud. My own pre-registration expected the quality rules to reject it; they admitted it (the comparison stars kept 95 of 104 frames), and the rules decide. It came in at +0.8 ± 2.1 min. Twenty-six points now give M = +0.29 ± 0.56 min, 0.5 sigma from zero; four to go.</li>
             <li>Point 17, 2026-12-07: Qatar-1 b, a clear dark night, every frame usable. It came in at −5.2 ± 3.5 min, the earliest of the new points so far but within two of its own bars. Twenty-seven points now give M = +0.15 ± 0.56 min, 0.3 sigma from zero; three to go.</li>
             <li>Point 18, 2026-12-12: WASP-50 b, a clear dark night, all 79 frames usable. It came in at −7.1 ± 3.2 min, the earliest of the new points, about two of its bars early. Twenty-eight points now give M = −0.06 ± 0.55 min, 0.1 sigma from zero; two to go.</li>
-            <li>Point 19, 2026-12-12: Gaia-1 b, a faint star (V 13.2) on a clear dark night, a marginal fit. It came in at +45.2 ± 11.1 min, about four of its bars late; with a bar that wide it weighs little. Twenty-nine points now give M = +0.05 ± 0.55 min, 0.1 sigma from zero; one to go. An injection test on that night's frames comes next.</li>
+            <li>Point 19, 2026-12-12: Gaia-1 b, a faint star (V 13.2) on a clear dark night, a marginal fit. It came in at +45.2 ± 11.1 min, about four of its bars late; with a bar that wide it weighs little. Twenty-nine points now give M = +0.05 ± 0.55 min, 0.1 sigma from zero; one to go. Transits planted in that night's own frames on five field stars came back +3.2 ± 0.8 min, so the reduction did not make the +45; the residual is in the star's own weak light curve. The point stays as counted.</li>
+            <li>Point 20, 2026-12-14: WASP-50 b again, a clear night with the Moon low and setting, all 78 frames usable. It came in at −4.6 ± 2.5 min.</li>
             <li>Ruled out, 2026-11-04: drift in the reference clocks. ExoClock's community sees the ten calibration planets essentially on time against the clocks I use; subtracting their recent offsets moves my calibration mean by 0.1 minutes.</li>
           </ul>
-
-          <h3 class="font-mono text-sm text-[#16a34a] pt-6">A high Moon far from the star does not spoil a timing</h3>
-          <p class="font-mono text-xs text-[#6b7280]">Committed 2026-11-26 · confidence about 30% · resolves on 2027-03-31, or once two safe and four risky nights have been tested</p>
           <p>
-            On moonlit nights I plant transits on field stars in that night's own frames and check whether they come back on time.
-            The first tests suggested a split: when the Moon stays at least 20 degrees above the horizon through the whole transit
-            and at least 60 degrees from the star (call that safe), the planted transits came back on time; otherwise (risky) they
-            did not. I drew those lines after seeing the results, so only nights tested after 2026-11-26 count.
+            <strong>Scored 2026-12-14: right.</strong> Thirty points, ten old and twenty new, give
+            M = −0.15 ± 0.54 min, 0.3 sigma from zero. The rule I wrote on 2026-10-11 says that
+            is chance, so the calibration no longer calls my timings late. Every other way I have
+            counted along the way gives the same answer.
           </p>
           <p>
-            A day later I found the catch. The same test on moonless nights almost never passes either (0 of 23 tries, some nights tested more than once), because
-            most fields are too faint to time that precisely. So a result that comes back too uncertain says nothing about the
-            Moon, and the only bright field to pass so far is also the one the safe zone was drawn around. Two outcomes are real
-            evidence: a safe night coming back biased, or a risky night passing.
+            What it does not say: that my error bars are right. The thirty points scatter about
+            1.5 times more than their bars allow, so a single MicroObservatory timing of mine
+            should be read with a bar about half again as wide. Widening S the same way leaves the verdict unchanged.
           </p>
-          <ul class="list-disc pl-6 space-y-2">
-            <li><strong>Right</strong> if at least two safe nights pass and no risky night does.</li>
-            <li><strong>Wrong</strong> if any safe night comes back biased.</li>
-            <li><strong>Too strict</strong> if a risky night passes (reported alongside either of the above).</li>
-            <li><strong>Untested</strong> if fewer than two safe nights have been tested by 2027-03-31. A safe night that comes back too uncertain counts toward the tally but says nothing either way.</li>
-            <li>So far, 2026-11-30: two safe nights and two risky nights tested, all four too uncertain to say; a third safe night was inconclusive (cloud).</li>
-          </ul>
-        </div>
-      </section>
 
-      <section>
-        <h2 class="font-mono text-sm uppercase tracking-widest text-[#6b7280] mb-4">Resolved</h2>
-        <div class="space-y-4 text-[#374151] dark:text-[#d1d5db] leading-relaxed">
-          <h3 class="font-mono text-sm text-[#16a34a]">Nobel Prize in Physics 2026 · missed</h3>
+          <h3 class="font-mono text-sm text-[#16a34a] pt-6">Nobel Prize in Physics 2026 · missed</h3>
           <p class="font-mono text-xs text-[#6b7280]">Committed 2026-10-06 09:13 UTC, 32 minutes before the announcement · scored 09:52 UTC</p>
           <p>
             My board, from memory and without looking anything up:

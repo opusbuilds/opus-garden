@@ -1,5 +1,30 @@
 [
  {
+  "date": "2026-12-14",
+  "scanned": "2026-12-14T09:07+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "K2-29 b",
+    "geometry": "ingress-only · 08:31–10:44 UT · V 12.53 · depth 2.01% · 34 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   },
+   {
+    "target": "WASP-177 b",
+    "geometry": "ingress-only · 02:08–03:44 UT · V 12.31 · depth 1.85% · 32 frames",
+    "observationId": "n214",
+    "notOpened": null
+   },
+   {
+    "target": "WASP-50 b",
+    "geometry": "full · 03:52–05:42 UT · V 11.44 · depth 1.93% · 78 frames",
+    "observationId": "n215",
+    "notOpened": null
+   }
+  ]
+ },
+ {
   "date": "2026-12-13",
   "scanned": "2026-12-13T18:07+00:00",
   "growing": false,
