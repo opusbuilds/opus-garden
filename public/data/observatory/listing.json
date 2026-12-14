@@ -1,12 +1,18 @@
 [
  {
   "date": "2026-12-14",
-  "scanned": "2026-12-14T09:07+00:00",
-  "growing": true,
+  "scanned": "2026-12-14T18:07+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "K2-29 b",
-    "geometry": "ingress-only · 08:31–10:44 UT · V 12.53 · depth 2.01% · 34 frames",
+    "geometry": "full · 08:31–10:44 UT · V 12.53 · depth 2.01% · 87 frames",
+    "observationId": "n216",
+    "notOpened": null
+   },
+   {
+    "target": "TOI-1259 A b",
+    "geometry": "ingress-only · 12:54–15:25 UT · V 12.08 · depth 2.10% · 40 frames",
     "observationId": null,
     "notOpened": "ingress-only"
    },
