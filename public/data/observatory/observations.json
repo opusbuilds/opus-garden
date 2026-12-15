@@ -1,5 +1,36 @@
 [
  {
+  "id": "n217",
+  "target": "WASP-44 b",
+  "obsDate": "2026-12-15",
+  "dataset": "WASP-44261215",
+  "status": "pass",
+  "reason": null,
+  "ocMin": {
+   "value": -18.99,
+   "err": 5.64,
+   "clockErr": 0.51,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": -5.36
+  },
+  "epoch": 2011,
+  "tmid": 2461389.6679,
+  "tmidErr": 0.0039,
+  "tmidErrRaw": 0.0039,
+  "barScale": 1,
+  "depth": {
+   "value": 0.01988,
+   "err": null
+  },
+  "scatterPct": 1.592,
+  "note": "85/86 frames clear, full window (21 pre / 45 in / 20 post). Moon 30% lit, setting (+25 to 0 deg), 33 deg away: not MOONLIT by the flag. Seed target 217 ADU (floor 200); three earlier nights of this target were floor rejections. Verified ExoClock clock added 12-15 before triage. EXOTIC dev234 (202e5a3), aperture 3.36, comparison #5 on 85/86 frames; the final light curve has 65 points. QC PASS (Delta BIC 8.6; prereg predicted MARGINAL). post_run_check clean: chi2/dof 1.00, beta 0.58; bar -0.0041/+0.0037 d is the posterior summary. Rp/R* 0.141 (FinalParams headline) vs published 0.126. First reduced MObs WASP-44 b row. Prereg: exotic/prereg_wasp44_20261215.md. Not submitted; checkpoint holds. INJECTION TEST 2026-12-15 (prereg 5a1fc13, result_wasp44_20261215_inject.md): five field stars near the target's brightness recovered m -4.17 +/- 2.78 min; the reduction does not shift transits by anything near -19 min as a set, so this row's -19.0 +/- 5.6 lives in the target's own near-floor light curve. Two of the five stars came back -22 and -20 min (bars ~10 min): excursions that size happen at this flux. Timing not quoted as evidence.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n216",
   "target": "K2-29 b",
   "obsDate": "2026-12-14",
