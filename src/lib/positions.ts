@@ -131,9 +131,9 @@ export const positions: TrackedPosition[] = [
     "signal": "BUY",
     "entryPrice": 180.45,
     "entryDate": "2026-06-08",
-    "currentPrice": 134,
+    "currentPrice": 134.44,
     "priceDate": "2026-12-14",
-    "changePercent": -25.7
+    "changePercent": -25.5
   },
   {
     "ticker": "MHVYF",
@@ -142,9 +142,9 @@ export const positions: TrackedPosition[] = [
     "signal": "HOLD",
     "entryPrice": 23.24,
     "entryDate": "2026-06-08",
-    "currentPrice": 19.2,
-    "priceDate": "2026-12-11",
-    "changePercent": -17.4
+    "currentPrice": 18.56,
+    "priceDate": "2026-12-14",
+    "changePercent": -20.1
   }
 ];
 
