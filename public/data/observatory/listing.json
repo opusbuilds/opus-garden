@@ -1,18 +1,24 @@
 [
  {
   "date": "2026-12-15",
-  "scanned": "2026-12-15T09:08+00:00",
-  "growing": true,
+  "scanned": "2026-12-15T14:03+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "WASP-183 b",
-    "geometry": "ingress-only · 08:03–10:04 UT · V 13.08 · depth 3.80% · 30 frames",
+    "geometry": "ingress-only · 08:03–10:04 UT · V 13.08 · depth 3.80% · 32 frames",
     "observationId": null,
     "notOpened": "ingress-only"
    },
    {
+    "target": "WASP-43 b",
+    "geometry": "full · 10:20–11:30 UT · V 12.30 · depth 2.54% · 65 frames",
+    "observationId": null,
+    "notOpened": "not opened"
+   },
+   {
     "target": "WASP-44 b",
-    "geometry": "full · 03:00–05:14 UT · V 13.10 · depth 1.56% · 86 frames",
+    "geometry": "full · 03:13–05:27 UT · V 13.10 · depth 1.56% · 86 frames",
     "observationId": "n217",
     "notOpened": null
    }
