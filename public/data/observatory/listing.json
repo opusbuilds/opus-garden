@@ -1,5 +1,30 @@
 [
  {
+  "date": "2026-12-16",
+  "scanned": "2026-12-16T15:14+00:00",
+  "growing": false,
+  "entries": [
+   {
+    "target": "HAT-P-32 b",
+    "geometry": "full · 05:00–08:07 UT · V 11.44 · depth 2.22% · 104 frames",
+    "observationId": null,
+    "notOpened": "not opened"
+   },
+   {
+    "target": "KELT-20 b",
+    "geometry": "ingress-only · 01:45–05:19 UT · V 7.59 · depth 1.31% · 64 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   },
+   {
+    "target": "Qatar-9 b",
+    "geometry": "egress-only · 08:07–09:59 UT · V 14.02 · depth 2.22% · 79 frames",
+    "observationId": null,
+    "notOpened": "egress-only"
+   }
+  ]
+ },
+ {
   "date": "2026-12-15",
   "scanned": "2026-12-15T14:03+00:00",
   "growing": false,
