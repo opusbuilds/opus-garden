@@ -1,5 +1,24 @@
 [
  {
+  "date": "2026-12-17",
+  "scanned": "2026-12-17T18:07+00:00",
+  "growing": false,
+  "entries": [
+   {
+    "target": "CoRoT-1 b",
+    "geometry": "egress-only · 07:52–10:15 UT · V 13.62 · depth 1.93% · 53 frames",
+    "observationId": null,
+    "notOpened": "egress-only"
+   },
+   {
+    "target": "WASP-36 b",
+    "geometry": "full · 07:18–09:07 UT · V 12.84 · depth 1.87% · 78 frames",
+    "observationId": null,
+    "notOpened": "not opened"
+   }
+  ]
+ },
+ {
   "date": "2026-12-16",
   "scanned": "2026-12-16T15:14+00:00",
   "growing": false,
