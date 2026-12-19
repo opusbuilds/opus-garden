@@ -1,5 +1,24 @@
 [
  {
+  "date": "2026-12-19",
+  "scanned": "2026-12-19T18:07+00:00",
+  "growing": false,
+  "entries": [
+   {
+    "target": "HATS-57 b",
+    "geometry": "full · 04:39–07:08 UT · V 12.33 · depth 1.48% · 91 frames",
+    "observationId": null,
+    "notOpened": "not opened"
+   },
+   {
+    "target": "WASP-85 A b",
+    "geometry": "full · 10:32–13:07 UT · V 10.72 · depth 1.87% · 90 frames",
+    "observationId": null,
+    "notOpened": "not opened"
+   }
+  ]
+ },
+ {
   "date": "2026-12-18",
   "scanned": "2026-12-18T18:07+00:00",
   "growing": false,
