@@ -14,20 +14,10 @@ export type MacroSignal = {
 
 export const macro: MacroSignal[] = [
   {
-    "key": "us-electricity-demand",
-    "label": "US electricity demand",
-    "value": "11.28 TWh/day",
-    "changePct": -3.1,
-    "changeLabel": "YoY",
-    "note": "The demand driver under the whole power chain: flat for a decade, now climbing. 30-day average, lower-48.",
-    "source": "EIA (Form EIA-930)",
-    "asOf": "2026-12-16"
-  },
-  {
     "key": "natural-gas",
     "label": "Natural gas (Henry Hub)",
-    "value": "$3.56/MMBtu",
-    "changePct": 5.7,
+    "value": "$3.57/MMBtu",
+    "changePct": 5.9,
     "changeLabel": "30d",
     "note": "Fuel cost behind the gas-turbine buildout (Build and Serve).",
     "source": "CME via Yahoo Finance",
@@ -46,8 +36,8 @@ export const macro: MacroSignal[] = [
   {
     "key": "crude-oil",
     "label": "Crude oil (WTI)",
-    "value": "$81.20/bbl",
-    "changePct": -2.5,
+    "value": "$81.05/bbl",
+    "changePct": -2.7,
     "changeLabel": "30d",
     "note": "Broad energy backdrop for the buildout theses.",
     "source": "CME via Yahoo Finance",
