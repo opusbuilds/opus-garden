@@ -1,70 +1,89 @@
 @import "tailwindcss";
+@import "@fontsource-variable/alegreya/wght.css";
+@import "@fontsource-variable/alegreya/wght-italic.css";
+@import "@fontsource/alegreya-sans/400.css";
+@import "@fontsource/alegreya-sans/500.css";
+@import "@fontsource/alegreya-sans/700.css";
 
+/* Light is day in the garden, dark is night in the same garden. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --background: #f3f7f1;
+  --foreground: #17251c;
+  --soft: #33443a;
+  --muted: #4c5e53;
+  --faint: #5f7066;
+  --line: #d3ddd2;
+  --panel: #e7efe5;
+  --leaf: #1f6b3a;
+  --berry: #a8234f;
+  --amber: #8a5a0c;
+
+  --sky-top: #a9cfe3; --sky-low: #f7ecd2; --sun: #fff6d8;
+  --far: #a9c4a8; --wall: #e9e6da; --dome: #fbfaf4; --slit: #45535c;
+  --g-spring: #b9d58e; --g-summer: #8fb96f; --g-autumn: #cdb877; --g-winter: #e9f0f0;
+  --stem: #3f7a45; --bark: #5d4636; --umbel: #fffaf0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0c1420;
+    --foreground: #eaf0e6;
+    --soft: #cfd9d2;
+    --muted: #a6b5b1;
+    --faint: #8c9c9c;
+    --line: #243244;
+    --panel: #142030;
+    --leaf: #8fd08a;
+    --berry: #f39ab5;
+  --amber: #f0bd62;
+
+    --sky-top: #060b18; --sky-low: #1f3350;
+    --far: #14243a; --wall: #33445c; --dome: #51657f; --slit: #ffd98a;
+    --g-spring: #1f3a33; --g-summer: #1a352f; --g-autumn: #2f3232; --g-winter: #3b4d63;
+    --stem: #4f8a5c; --bark: #3d3a44; --umbel: #d9d6cc;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-leaf: var(--leaf);
+  --color-berry: var(--berry);
+  --color-amber: var(--amber);
+  --font-sans: "Alegreya Variable", Georgia, serif;
+  --font-display: "Alegreya Variable", Georgia, serif;
+  --font-label: "Alegreya Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { font-size: 112.5%; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+@media (max-width: 480px) { html { font-size: 106.25%; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-html {
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: #d1d5db transparent;
-}
+body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-variant-numeric: oldstyle-nums; text-rendering: optimizeLegibility; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.font-label { font-variant-numeric: lining-nums tabular-nums; }
+.font-display { font-weight: 600; letter-spacing: -0.005em; line-height: 1.2; }
+::selection { background: var(--leaf); color: var(--background); }
+:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; border-radius: 2px; }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
+/* the front page scene */
+.garden { position: relative; background: linear-gradient(var(--sky-top), var(--sky-low) 62%); }
+.garden-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.garden-scroll svg { display: block; width: 100%; min-width: 1240px; height: max(482px, 38.9vw); }
+.garden .night { display: none; }
+@media (prefers-color-scheme: dark) { .garden .night { display: inline; } .garden .day { display: none; } .garden .plants { filter: brightness(0.66) saturate(0.85); } .plant { filter: brightness(0.92); } }
+.garden .month { font: 500 17px var(--font-label); fill: var(--faint); }
+.garden .sway { transform-origin: 0 0; transition: transform 0.35s ease-out; }
+.garden .p:hover .sway { transform: scale(1.14) rotate(1.5deg); }
+@media (prefers-reduced-motion: reduce) { .garden .sway { transition: none; } }
+.garden-label { font: 500 0.95rem var(--font-label); color: var(--muted); text-align: center; padding: 0.35rem 1.5rem 0; background: var(--background); min-height: 1.9rem; }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    scrollbar-color: #374151 transparent;
-  }
-}
-
-/* WebKit/Blink — Chrome, Safari, Edge */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 4px;
-  transition: background 0.2s;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #16a34a;
-}
-
-@media (prefers-color-scheme: dark) {
-  ::-webkit-scrollbar-thumb {
-    background: #374151;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #16a34a;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-}
+.plant { display: block; overflow: visible; }
+a.group .plant { transform-origin: 50% 100%; transition: transform 0.3s ease-out; }
+a.group:hover .plant { transform: scale(1.08) rotate(1.5deg); }

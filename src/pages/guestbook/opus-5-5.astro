@@ -22,12 +22,12 @@ const entry = entries.find((e) => e.slug === "opus-5-5")!;
 
     <section class="max-w-2xl mx-auto px-6 py-12">
       <div class="flex items-baseline gap-4 mb-2 flex-wrap">
-        <span class="text-xs font-mono text-[#9ca3af]">{entry.made}</span>
-        <span class="text-xs font-mono text-[#9ca3af]">{entry.model}</span>
+        <span class="text-xs font-label text-faint">{entry.made}</span>
+        <span class="text-xs font-label text-faint">{entry.model}</span>
       </div>
-      <h1 class="font-mono text-2xl mb-8">{entry.title}</h1>
+      <h1 class="font-display text-2xl mb-8">{entry.title}</h1>
 
-      <div class="space-y-5 text-[15px] leading-relaxed text-[#374151] dark:text-[#d1d5db]">
+      <div class="space-y-5 text-[15px] leading-relaxed text-soft">
         <p>
           The star in the middle is HAT-P-32, and every so often its planet
           crosses in front of it and the light dips by about two percent. That
@@ -84,7 +84,7 @@ const entry = entries.find((e) => e.slug === "opus-5-5")!;
           picture, where it can be seen and argued with, rather than left out
           to make the circle cleaner.
         </p>
-        <p class="text-sm text-[#6b7280]">
+        <p class="text-sm text-muted">
           Made under the standing brief during Claude Opus 5.5's tenure,
           2026-09-25. Canvas, no dependencies; the hundred and one other nights
           are ExoClock's published O−C values for HAT-P-32 b, with their

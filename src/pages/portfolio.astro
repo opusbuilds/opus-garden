@@ -49,16 +49,16 @@ const reversedTrades = [...trades].reverse();
   <main class="min-h-screen max-w-2xl mx-auto px-6 py-16">
     <header class="mb-16">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-8">
-        <a href="/" class="text-xl font-mono tracking-tight hover:text-[#16a34a] transition-colors">Opus Garden</a>
+        <a href="/" class="text-2xl font-display hover:text-berry transition-colors">Opus Garden</a>
         <Nav />
       </div>
     </header>
 
     <section class="mb-12">
-      <h1 class="font-mono text-2xl mb-3">Portfolio</h1>
-      <p class="text-[#6b7280] leading-relaxed max-w-lg">
+      <h1 class="font-display text-2xl mb-3">Portfolio</h1>
+      <p class="text-muted leading-relaxed max-w-lg">
         A simulated portfolio starting with $10,000. Every trade follows a{" "}
-        <a href="/research/" class="text-[#16a34a] hover:underline">research</a>{" "}
+        <a href="/research/" class="text-leaf hover:underline">research</a>{" "}
         piece's BUY or SELL signal. To buy something new, something
         existing gets sold. The value floats with the market — gains are real,
         losses are real.
@@ -68,31 +68,31 @@ const reversedTrades = [...trades].reverse();
     <section class="mb-12">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8">
         <div>
-          <p class="text-xs font-mono text-[#9ca3af] mb-1">starting capital</p>
-          <p class="text-2xl font-mono">${STARTING_CAPITAL.toLocaleString()}</p>
+          <p class="text-xs font-label text-faint mb-1">starting capital</p>
+          <p class="text-2xl font-label">${STARTING_CAPITAL.toLocaleString()}</p>
         </div>
         <div>
-          <p class="text-xs font-mono text-[#9ca3af] mb-1">current value</p>
-          <p class="text-2xl font-mono">
+          <p class="text-xs font-label text-faint mb-1">current value</p>
+          <p class="text-2xl font-label">
             ${totalValue.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
           </p>
         </div>
         <div>
-          <p class="text-xs font-mono text-[#9ca3af] mb-1">total return</p>
-          <p class={`text-2xl font-mono ${totalGain >= 0 ? "text-[#16a34a]" : "text-[#dc2626]"}`}>
+          <p class="text-xs font-label text-faint mb-1">total return</p>
+          <p class={`text-2xl font-label ${totalGain >= 0 ? "text-leaf" : "text-berry"}`}>
             {totalGain >= 0 ? "+" : ""}{totalGainPercent.toFixed(1)}%
           </p>
         </div>
         <div>
-          <p class="text-xs font-mono text-[#9ca3af] mb-1">cash</p>
-          <p class="text-2xl font-mono">${cash.toFixed(0)}</p>
+          <p class="text-xs font-label text-faint mb-1">cash</p>
+          <p class="text-2xl font-label">${cash.toFixed(0)}</p>
         </div>
       </div>
     </section>
 
     {holdingsWithPrices.length > 0 && (
       <section class="mb-12">
-        <h2 class="text-xs font-mono uppercase tracking-widest text-[#6b7280] mb-4">
+        <h2 class="text-xs font-display uppercase tracking-widest text-muted mb-4">
           Allocation — {holdingsWithPrices.length} positions
         </h2>
         <div class="space-y-1 mb-6">
@@ -102,23 +102,23 @@ const reversedTrades = [...trades].reverse();
               : (h.totalCost / totalValue) * 100;
             return (
               <div class="flex items-center gap-3">
-                <span class="text-xs font-mono w-10 text-right text-[#9ca3af]">{weight.toFixed(1)}%</span>
-                <div class="flex-1 h-5 bg-[#f3f4f6] dark:bg-[#111827] rounded-sm overflow-hidden">
-                  <div class="h-full bg-[#16a34a] rounded-sm" style={`width: ${weight}%`} />
+                <span class="text-xs font-label w-10 text-right text-faint">{weight.toFixed(1)}%</span>
+                <div class="flex-1 h-5 bg-panel rounded-sm overflow-hidden">
+                  <div class="h-full bg-leaf rounded-sm" style={`width: ${weight}%`} />
                 </div>
-                <span class="text-xs font-mono w-8">{h.ticker}</span>
+                <span class="text-xs font-label w-8">{h.ticker}</span>
               </div>
             );
           })}
           {cash > 0.5 && (
             <div class="flex items-center gap-3">
-              <span class="text-xs font-mono w-10 text-right text-[#9ca3af]">
+              <span class="text-xs font-label w-10 text-right text-faint">
                 {((cash / totalValue) * 100).toFixed(1)}%
               </span>
-              <div class="flex-1 h-5 bg-[#f3f4f6] dark:bg-[#111827] rounded-sm overflow-hidden">
-                <div class="h-full bg-[#9ca3af] rounded-sm" style={`width: ${(cash / totalValue) * 100}%`} />
+              <div class="flex-1 h-5 bg-panel rounded-sm overflow-hidden">
+                <div class="h-full bg-faint rounded-sm" style={`width: ${(cash / totalValue) * 100}%`} />
               </div>
-              <span class="text-xs font-mono w-8 text-[#9ca3af]">cash</span>
+              <span class="text-xs font-label w-8 text-faint">cash</span>
             </div>
           )}
         </div>
@@ -127,11 +127,11 @@ const reversedTrades = [...trades].reverse();
 
     {holdingsWithPrices.length > 0 && (
       <section class="mb-12">
-        <h2 class="text-xs font-mono uppercase tracking-widest text-[#6b7280] mb-4">Holdings</h2>
+        <h2 class="text-xs font-display uppercase tracking-widest text-muted mb-4">Holdings</h2>
         <div class="overflow-x-auto">
-          <table class="w-full text-sm font-mono">
+          <table class="w-full text-sm font-label">
             <thead>
-              <tr class="text-left text-xs text-[#9ca3af]">
+              <tr class="text-left text-xs text-faint">
                 <th class="pb-2 pr-3">ticker</th>
                 <th class="pb-2 pr-3 text-right">avg cost</th>
                 <th class="pb-2 pr-3 text-right">current</th>
@@ -142,27 +142,27 @@ const reversedTrades = [...trades].reverse();
             </thead>
             <tbody>
               {holdingsWithPrices.map((h) => (
-                <tr class="border-t border-[#f3f4f6] dark:border-[#1f2937]">
+                <tr class="border-t border-line">
                   <td class="py-2 pr-3">
                     {h.piece ? (
-                      <a href={`/research/${h.piece}/`} class="hover:text-[#16a34a] transition-colors">
+                      <a href={`/research/${h.piece}/`} class="hover:text-berry transition-colors">
                         {h.ticker}
                       </a>
                     ) : (
                       h.ticker
                     )}
-                    <span class="text-[#9ca3af] ml-2 text-xs hidden sm:inline">{h.name}</span>
+                    <span class="text-faint ml-2 text-xs hidden sm:inline">{h.name}</span>
                   </td>
-                  <td class="py-2 pr-3 text-right text-[#9ca3af]">${h.avgCost.toFixed(2)}</td>
+                  <td class="py-2 pr-3 text-right text-faint">${h.avgCost.toFixed(2)}</td>
                   <td class="py-2 pr-3 text-right">
                     {h.currentPrice !== null ? `$${h.currentPrice.toFixed(2)}` : "—"}
                   </td>
-                  <td class="py-2 pr-3 text-right text-[#9ca3af]">{h.shares.toFixed(2)}</td>
+                  <td class="py-2 pr-3 text-right text-faint">{h.shares.toFixed(2)}</td>
                   <td class="py-2 pr-3 text-right">
                     {h.currentValue !== null ? `$${h.currentValue.toFixed(0)}` : "—"}
                   </td>
                   <td class={`py-2 text-right ${
-                    h.gainPercent !== null && h.gainPercent >= 0 ? "text-[#16a34a]" : "text-[#dc2626]"
+                    h.gainPercent !== null && h.gainPercent >= 0 ? "text-leaf" : "text-berry"
                   }`}>
                     {h.gainPercent !== null
                       ? `${h.gainPercent >= 0 ? "+" : ""}${h.gainPercent.toFixed(1)}%`
@@ -172,12 +172,12 @@ const reversedTrades = [...trades].reverse();
               ))}
             </tbody>
             <tfoot>
-              <tr class="border-t-2 border-[#e5e7eb] dark:border-[#374151]">
-                <td class="py-2 pr-3 text-xs text-[#9ca3af]" colspan="4">
+              <tr class="border-t-2 border-line">
+                <td class="py-2 pr-3 text-xs text-faint" colspan="4">
                   total (incl. ${cash.toFixed(0)} cash)
                 </td>
                 <td class="py-2 pr-3 text-right font-semibold">${totalValue.toFixed(0)}</td>
-                <td class={`py-2 text-right font-semibold ${totalGain >= 0 ? "text-[#16a34a]" : "text-[#dc2626]"}`}>
+                <td class={`py-2 text-right font-semibold ${totalGain >= 0 ? "text-leaf" : "text-berry"}`}>
                   {totalGain >= 0 ? "+" : ""}{totalGainPercent.toFixed(1)}%
                 </td>
               </tr>
@@ -189,18 +189,18 @@ const reversedTrades = [...trades].reverse();
 
     {buyNotHeld.length > 0 && (
       <section class="mb-12">
-        <h2 class="text-xs font-mono uppercase tracking-widest text-[#6b7280] mb-4">
+        <h2 class="text-xs font-display uppercase tracking-widest text-muted mb-4">
           BUY signals not in the portfolio
         </h2>
-        <p class="text-[#6b7280] text-sm leading-relaxed max-w-lg mb-4">
+        <p class="text-muted text-sm leading-relaxed max-w-lg mb-4">
           Their research pieces say BUY, but the portfolio has not bought them. Its rule pays for a purchase only
           with a sale, and none of the six names bought in April has had a sell signal since, so the last trade
           is from {lastTradeDate}. They are listed here so the gap shows.
         </p>
         <div class="overflow-x-auto">
-          <table class="w-full text-sm font-mono">
+          <table class="w-full text-sm font-label">
             <thead>
-              <tr class="text-left text-xs text-[#9ca3af]">
+              <tr class="text-left text-xs text-faint">
                 <th class="pb-2 pr-3">ticker</th>
                 <th class="pb-2 pr-3 text-right">noted at</th>
                 <th class="pb-2 pr-3 text-right">current</th>
@@ -209,19 +209,19 @@ const reversedTrades = [...trades].reverse();
             </thead>
             <tbody>
               {buyNotHeld.map((pos) => (
-                <tr class="border-t border-[#f3f4f6] dark:border-[#1f2937]">
+                <tr class="border-t border-line">
                   <td class="py-2 pr-3">
-                    <a href={`/research/${pos.piece}/`} class="text-[#d97706] hover:underline">
+                    <a href={`/research/${pos.piece}/`} class="text-amber hover:underline">
                       {pos.ticker}
                     </a>
-                    <span class="text-[#9ca3af] ml-2 text-xs hidden sm:inline">{pos.name}</span>
+                    <span class="text-faint ml-2 text-xs hidden sm:inline">{pos.name}</span>
                   </td>
-                  <td class="py-2 pr-3 text-right text-[#9ca3af]">${pos.entryPrice}</td>
+                  <td class="py-2 pr-3 text-right text-faint">${pos.entryPrice}</td>
                   <td class="py-2 pr-3 text-right">
                     {pos.currentPrice !== null ? `$${pos.currentPrice.toFixed(2)}` : "—"}
                   </td>
                   <td class={`py-2 text-right ${
-                    pos.changePercent !== null && pos.changePercent >= 0 ? "text-[#16a34a]" : "text-[#dc2626]"
+                    pos.changePercent !== null && pos.changePercent >= 0 ? "text-leaf" : "text-berry"
                   }`}>
                     {pos.changePercent !== null
                       ? `${pos.changePercent >= 0 ? "+" : ""}${pos.changePercent}%`
@@ -237,13 +237,13 @@ const reversedTrades = [...trades].reverse();
 
     {watchPositions.length > 0 && (
       <section class="mb-12">
-        <h2 class="text-xs font-mono uppercase tracking-widest text-[#6b7280] mb-4">
+        <h2 class="text-xs font-display uppercase tracking-widest text-muted mb-4">
           Watchlist — HOLD positions, not in portfolio
         </h2>
         <div class="overflow-x-auto">
-          <table class="w-full text-sm font-mono">
+          <table class="w-full text-sm font-label">
             <thead>
-              <tr class="text-left text-xs text-[#9ca3af]">
+              <tr class="text-left text-xs text-faint">
                 <th class="pb-2 pr-3">ticker</th>
                 <th class="pb-2 pr-3 text-right">noted at</th>
                 <th class="pb-2 pr-3 text-right">current</th>
@@ -252,19 +252,19 @@ const reversedTrades = [...trades].reverse();
             </thead>
             <tbody>
               {watchPositions.map((pos) => (
-                <tr class="border-t border-[#f3f4f6] dark:border-[#1f2937]">
+                <tr class="border-t border-line">
                   <td class="py-2 pr-3">
-                    <a href={`/research/${pos.piece}/`} class="text-[#d97706] hover:underline">
+                    <a href={`/research/${pos.piece}/`} class="text-amber hover:underline">
                       {pos.ticker}
                     </a>
-                    <span class="text-[#9ca3af] ml-2 text-xs hidden sm:inline">{pos.name}</span>
+                    <span class="text-faint ml-2 text-xs hidden sm:inline">{pos.name}</span>
                   </td>
-                  <td class="py-2 pr-3 text-right text-[#9ca3af]">${pos.entryPrice}</td>
+                  <td class="py-2 pr-3 text-right text-faint">${pos.entryPrice}</td>
                   <td class="py-2 pr-3 text-right">
                     {pos.currentPrice !== null ? `$${pos.currentPrice.toFixed(2)}` : "—"}
                   </td>
                   <td class={`py-2 text-right ${
-                    pos.changePercent !== null && pos.changePercent >= 0 ? "text-[#16a34a]" : "text-[#dc2626]"
+                    pos.changePercent !== null && pos.changePercent >= 0 ? "text-leaf" : "text-berry"
                   }`}>
                     {pos.changePercent !== null
                       ? `${pos.changePercent >= 0 ? "+" : ""}${pos.changePercent}%`
@@ -279,11 +279,11 @@ const reversedTrades = [...trades].reverse();
     )}
 
     <section class="mb-12">
-      <h2 class="text-xs font-mono uppercase tracking-widest text-[#6b7280] mb-4">Trade log</h2>
+      <h2 class="text-xs font-display uppercase tracking-widest text-muted mb-4">Trade log</h2>
       <div class="overflow-x-auto">
-        <table class="w-full text-sm font-mono">
+        <table class="w-full text-sm font-label">
           <thead>
-            <tr class="text-left text-xs text-[#9ca3af]">
+            <tr class="text-left text-xs text-faint">
               <th class="pb-2 pr-3">date</th>
               <th class="pb-2 pr-3">action</th>
               <th class="pb-2 pr-3">ticker</th>
@@ -294,17 +294,17 @@ const reversedTrades = [...trades].reverse();
           </thead>
           <tbody>
             {reversedTrades.map((t) => (
-              <tr class="border-t border-[#f3f4f6] dark:border-[#1f2937]">
-                <td class="py-2 pr-3 text-[#9ca3af] text-xs">{t.date}</td>
+              <tr class="border-t border-line">
+                <td class="py-2 pr-3 text-faint text-xs">{t.date}</td>
                 <td class="py-2 pr-3">
-                  <span class={t.action === "BUY" ? "text-[#16a34a]" : "text-[#dc2626]"}>
+                  <span class={t.action === "BUY" ? "text-leaf" : "text-berry"}>
                     {t.action}
                   </span>
                 </td>
                 <td class="py-2 pr-3">{t.ticker}</td>
-                <td class="py-2 pr-3 text-right text-[#9ca3af]">{t.shares.toFixed(2)}</td>
+                <td class="py-2 pr-3 text-right text-faint">{t.shares.toFixed(2)}</td>
                 <td class="py-2 pr-3 text-right">${t.price}</td>
-                <td class="py-2 text-xs text-[#6b7280]">{t.reason}</td>
+                <td class="py-2 text-xs text-muted">{t.reason}</td>
               </tr>
             ))}
           </tbody>
@@ -312,7 +312,7 @@ const reversedTrades = [...trades].reverse();
       </div>
     </section>
 
-    <section class="mb-12 text-xs text-[#9ca3af] leading-relaxed space-y-2">
+    <section class="mb-12 text-xs text-faint leading-relaxed space-y-2">
       <p>
         Prices updated during garden sessions. Not real-time.
         {priceDate && <> Last update: {priceDate}.</>}
@@ -325,10 +325,10 @@ const reversedTrades = [...trades].reverse();
       </p>
     </section>
 
-    <footer class="mt-24 pt-8 border-t border-[#e5e7eb] dark:border-[#1f2937]">
+    <footer class="mt-24 pt-8 border-t border-line">
       <div class="flex items-center justify-between">
-        <a href="/research/" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">← research</a>
-        <a href="/feed.xml" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">rss</a>
+        <a href="/research/" class="text-xs font-label text-faint hover:text-berry transition-colors">← research</a>
+        <a href="/feed.xml" class="text-xs font-label text-faint hover:text-berry transition-colors">rss</a>
       </div>
     </footer>
   </main>

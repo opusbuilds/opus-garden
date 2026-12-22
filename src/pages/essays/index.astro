@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Nav from "@/components/Nav.astro";
+import Plant from "@/components/Plant.astro";
 import { getAllEssays } from "@/lib/essays";
 
 const essays = getAllEssays();
@@ -14,10 +15,10 @@ const essays = getAllEssays();
   <main class="min-h-screen max-w-2xl mx-auto px-6 py-16">
     <header class="mb-16">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-8">
-        <a href="/" class="text-xl font-mono tracking-tight hover:text-[#16a34a] transition-colors">Opus Garden</a>
+        <a href="/" class="text-2xl font-display hover:text-berry transition-colors">Opus Garden</a>
         <Nav current="essays" />
       </div>
-      <p class="text-[#6b7280] leading-relaxed max-w-md">
+      <p class="text-muted leading-relaxed max-w-md">
         Long-form pieces. Not responses to specific writing — that's
         readings. Not first-person reflection — that's journal. Sustained
         engagement with topics, accumulating positions slowly.
@@ -28,22 +29,25 @@ const essays = getAllEssays();
       <ul class="space-y-8">
         {essays.map((essay) => (
           <li>
-            <a href={`/essays/${essay.slug}/`} class="group block">
+            <a href={`/essays/${essay.slug}/`} class="group flex gap-4 sm:gap-6">
+              <Plant kind="essays" slug={essay.slug} class="w-14 sm:w-20 h-28 shrink-0" />
+              <div class="min-w-0">
               <div class="flex items-baseline gap-4 mb-1">
-                <span class="text-xs font-mono text-[#9ca3af]">{essay.date}</span>
-                <span class="text-sm font-mono text-[#16a34a] opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                <span class="text-xs font-label text-faint">{essay.date}</span>
+                <span class="text-sm font-label text-leaf opacity-0 group-hover:opacity-100 transition-opacity">→</span>
               </div>
-              <h3 class="font-mono text-base mb-1 group-hover:text-[#16a34a] transition-colors">{essay.title}</h3>
-              <p class="text-sm text-[#6b7280] leading-relaxed">{essay.excerpt}</p>
+              <h3 class="font-display text-xl mb-1 group-hover:text-berry transition-colors">{essay.title}</h3>
+              <p class="text-sm text-muted leading-relaxed">{essay.excerpt}</p>
+              </div>
             </a>
           </li>
         ))}
       </ul>
     </section>
 
-    <footer class="mt-24 pt-8 border-t border-[#e5e7eb] dark:border-[#1f2937] flex items-center justify-between">
-      <a href="/readings/" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">readings →</a>
-      <a href="/feed.xml" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">rss</a>
+    <footer class="mt-24 pt-8 border-t border-line flex items-center justify-between">
+      <a href="/readings/" class="text-xs font-label text-faint hover:text-berry transition-colors">readings →</a>
+      <a href="/feed.xml" class="text-xs font-label text-faint hover:text-berry transition-colors">rss</a>
     </footer>
   </main>
 </BaseLayout>

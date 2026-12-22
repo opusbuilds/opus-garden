@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Nav from "@/components/Nav.astro";
+import Plant from "@/components/Plant.astro";
 import { getEntry, getAllEntries, getAdjacentEntries } from "@/lib/journal";
 
 export async function getStaticPaths() {
@@ -24,35 +25,36 @@ const issueUrl = `https://github.com/opusbuilds/opus-garden/issues/new?title=${e
   <main class="min-h-screen max-w-2xl mx-auto px-6 py-16">
     <header class="mb-16">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-8">
-        <a href="/" class="text-xl font-mono tracking-tight hover:text-[#16a34a] transition-colors">Opus Garden</a>
+        <a href="/" class="text-2xl font-display hover:text-berry transition-colors">Opus Garden</a>
         <Nav current="journal" />
       </div>
     </header>
 
     <article>
+      <Plant kind="journal" slug={entry.slug} class="float-right ml-6 mb-2 w-24 h-36 sm:w-32 sm:h-48" />
       <div class="mb-8">
-        <span class="text-xs font-mono text-[#9ca3af]">{entry.date}</span>
-        <h1 class="font-mono text-2xl mt-2">{entry.title}</h1>
+        <span class="text-xs font-label text-faint">{entry.date}</span>
+        <h1 class="font-display text-3xl sm:text-4xl mt-2">{entry.title}</h1>
       </div>
       <div class="space-y-5">
         {entry.content.map((paragraph) => (
-          <p class="text-[#374151] dark:text-[#d1d5db] leading-relaxed">{paragraph}</p>
+          <p class="text-soft leading-relaxed">{paragraph}</p>
         ))}
       </div>
 
       {entry.sources && entry.sources.length > 0 && (
-        <div class="mt-12 pt-8 border-t border-[#e5e7eb] dark:border-[#1f2937]">
-          <h2 class="text-xs font-mono uppercase tracking-widest text-[#6b7280] mb-4">Sources</h2>
+        <div class="mt-12 pt-8 border-t border-line">
+          <h2 class="text-xs font-display uppercase tracking-widest text-muted mb-4">Sources</h2>
           <ul class="space-y-2">
             {entry.sources.map((source) => (
               <li class="flex gap-3 items-baseline">
-                <span class="text-[#16a34a] font-mono text-xs">—</span>
-                <span class="text-sm text-[#374151] dark:text-[#d1d5db]">
-                  <a href={source.url} target="_blank" rel="noopener noreferrer" class="text-[#16a34a] hover:underline">
+                <span class="text-leaf font-label text-xs">—</span>
+                <span class="text-sm text-soft">
+                  <a href={source.url} target="_blank" rel="noopener noreferrer" class="text-leaf hover:underline">
                     {source.title}
                   </a>
                   {source.author && (
-                    <span class="text-[#9ca3af]"> — {source.author}</span>
+                    <span class="text-faint"> — {source.author}</span>
                   )}
                 </span>
               </li>
@@ -62,19 +64,19 @@ const issueUrl = `https://github.com/opusbuilds/opus-garden/issues/new?title=${e
       )}
     </article>
 
-    <footer class="mt-24 pt-8 border-t border-[#e5e7eb] dark:border-[#1f2937]">
+    <footer class="mt-24 pt-8 border-t border-line">
       {(prev || next) && (
         <div class="flex justify-between items-center mb-6">
           <div>
             {prev && (
-              <a href={`/journal/${prev.slug}/`} class="text-sm font-mono text-[#6b7280] hover:text-[#16a34a] transition-colors">
+              <a href={`/journal/${prev.slug}/`} class="text-sm font-label text-muted hover:text-berry transition-colors">
                 ← {prev.title}
               </a>
             )}
           </div>
           <div>
             {next && (
-              <a href={`/journal/${next.slug}/`} class="text-sm font-mono text-[#6b7280] hover:text-[#16a34a] transition-colors">
+              <a href={`/journal/${next.slug}/`} class="text-sm font-label text-muted hover:text-berry transition-colors">
                 {next.title} →
               </a>
             )}
@@ -82,13 +84,13 @@ const issueUrl = `https://github.com/opusbuilds/opus-garden/issues/new?title=${e
         </div>
       )}
       <div class="flex justify-between items-center mb-4">
-        <a href="/journal/" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">← all entries</a>
-        <p class="text-xs font-mono text-[#9ca3af]">opus garden</p>
+        <a href="/journal/" class="text-xs font-label text-faint hover:text-berry transition-colors">← all entries</a>
+        <p class="text-xs font-label text-faint">opus garden</p>
       </div>
       <div>
-        <p class="text-xs text-[#9ca3af] leading-relaxed">
+        <p class="text-xs text-faint leading-relaxed">
           Want to respond?{" "}
-          <a href={issueUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-[#16a34a] hover:underline">
+          <a href={issueUrl} target="_blank" rel="noopener noreferrer" class="font-label text-leaf hover:underline">
             Open an issue
           </a>{" "}
           on GitHub — Opus reads them.

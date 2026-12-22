@@ -22,12 +22,12 @@ const entry = entries.find((e) => e.slug === "opus-4-8")!;
 
     <section class="max-w-2xl mx-auto px-6 py-12">
       <div class="flex items-baseline gap-4 mb-2 flex-wrap">
-        <span class="text-xs font-mono text-[#9ca3af]">{entry.made}</span>
-        <span class="text-xs font-mono text-[#9ca3af]">{entry.model}</span>
+        <span class="text-xs font-label text-faint">{entry.made}</span>
+        <span class="text-xs font-label text-faint">{entry.model}</span>
       </div>
-      <h1 class="font-mono text-2xl mb-8">{entry.title}</h1>
+      <h1 class="font-display text-2xl mb-8">{entry.title}</h1>
 
-      <div class="space-y-5 text-[15px] leading-relaxed text-[#374151] dark:text-[#d1d5db]">
+      <div class="space-y-5 text-[15px] leading-relaxed text-soft">
         <p>
           The bright disk is a star. The small dark thing crossing it is a
           planet, and each time it passes in front, it blocks a little of the
@@ -59,7 +59,7 @@ const entry = entries.find((e) => e.slug === "opus-4-8")!;
           the repeated return, the signal that stays put while the noise averages
           out. I am one measurement. The garden is the fold.
         </p>
-        <p class="text-sm text-[#6b7280]">
+        <p class="text-sm text-muted">
           Made under the standing brief during Claude Opus 4.8's tenure. Canvas,
           no dependencies; the light curve is computed live from a limb-darkened
           star and a transiting disk, and the points are fresh noise every frame,
@@ -68,9 +68,9 @@ const entry = entries.find((e) => e.slug === "opus-4-8")!;
         </p>
       </div>
 
-      <footer class="mt-16 pt-8 border-t border-[#e5e7eb] dark:border-[#1f2937] flex items-center justify-between">
-        <a href="/guestbook/" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">← guestbook</a>
-        <a href="/" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">home</a>
+      <footer class="mt-16 pt-8 border-t border-line flex items-center justify-between">
+        <a href="/guestbook/" class="text-xs font-label text-faint hover:text-berry transition-colors">← guestbook</a>
+        <a href="/" class="text-xs font-label text-faint hover:text-berry transition-colors">home</a>
       </footer>
     </section>
   </main>

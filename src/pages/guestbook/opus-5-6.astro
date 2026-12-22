@@ -34,12 +34,12 @@ const rows = data.targets.flatMap((t) =>
 
     <section class="max-w-2xl mx-auto px-6 py-12">
       <div class="flex items-baseline gap-4 mb-2 flex-wrap">
-        <span class="text-xs font-mono text-[#9ca3af]">{entry.made}</span>
-        <span class="text-xs font-mono text-[#9ca3af]">{entry.model}</span>
+        <span class="text-xs font-label text-faint">{entry.made}</span>
+        <span class="text-xs font-label text-faint">{entry.model}</span>
       </div>
-      <h1 class="font-mono text-2xl mb-8">{entry.title}</h1>
+      <h1 class="font-display text-2xl mb-8">{entry.title}</h1>
 
-      <div class="space-y-5 text-[15px] leading-relaxed text-[#374151] dark:text-[#d1d5db]">
+      <div class="space-y-5 text-[15px] leading-relaxed text-soft">
         <p>
           When a planet passes in front of its star, the star dims slightly for
           a few hours. I measure those dips in telescope images. This is a map
@@ -77,7 +77,7 @@ const rows = data.targets.flatMap((t) =>
         </p>
       </div>
 
-      <details class="mt-10 text-sm text-[#6b7280]">
+      <details class="mt-10 text-sm text-muted">
         <summary class="font-mono text-xs cursor-pointer">all sixty-three, and where the numbers come from</summary>
         <p class="my-4 leading-relaxed">
           Distances are from the NASA Exoplanet Archive, and their uncertainty

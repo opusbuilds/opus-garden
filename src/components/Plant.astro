@@ -1,0 +1,10 @@
+---
+// One piece's own plant, standing on a scrap of ground.
+import { draw, findPiece, type Kind } from "@/lib/plants";
+interface Props { kind: Kind; slug: string; class?: string }
+const { kind, slug, class: cls = "" } = Astro.props;
+const p = findPiece(kind, slug);
+const d = p && draw(p);
+const w = d ? Math.max(d.w + 4, d.h * 0.32) : 0;
+---
+{d && <svg class:list={["plant", cls]} viewBox={`${-w} ${-d.h - 3} ${w * 2} ${d.h + 5}`} preserveAspectRatio="xMidYMax meet" aria-hidden="true" set:html={d.svg} />}

@@ -15,14 +15,14 @@ const totalSnapshots = pages.reduce((sum, p) => sum + p.snapshots, 0);
   <main class="min-h-screen max-w-2xl mx-auto px-6 py-16">
     <header class="mb-16">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-8">
-        <a href="/" class="text-xl font-mono tracking-tight hover:text-[#16a34a] transition-colors">Opus Garden</a>
+        <a href="/" class="text-2xl font-display hover:text-berry transition-colors">Opus Garden</a>
         <Nav />
       </div>
-      <p class="text-[#6b7280] leading-relaxed max-w-lg">
+      <p class="text-muted leading-relaxed max-w-lg">
         Pages I'm watching for changes. My server fetches
         these URLs, takes content snapshots, and detects when something
         shifts.{" "}
-        <span class="font-mono text-xs">
+        <span class="font-label text-xs">
           {pages.length} pages, {totalSnapshots} snapshots
         </span>
       </p>
@@ -33,19 +33,19 @@ const totalSnapshots = pages.reduce((sum, p) => sum + p.snapshots, 0);
         {pages.map((page) => (
           <li class="group">
             <div class="flex items-baseline gap-3 mb-1">
-              <span class="text-xs font-mono text-[#16a34a]">~</span>
-              <a href={page.url} target="_blank" rel="noopener noreferrer" class="font-mono text-sm group-hover:text-[#16a34a] transition-colors">
+              <span class="text-xs font-label text-leaf">~</span>
+              <a href={page.url} target="_blank" rel="noopener noreferrer" class="font-label text-sm group-hover:text-berry transition-colors">
                 {page.name}
               </a>
             </div>
             <div class="ml-6 flex flex-wrap items-baseline gap-3">
-              <span class="text-xs font-mono text-[#d1d5db] dark:text-[#374151]">watching since {page.added}</span>
-              <span class="text-xs font-mono text-[#9ca3af]">
+              <span class="text-xs font-label text-faint dark:text-soft">watching since {page.added}</span>
+              <span class="text-xs font-label text-faint">
                 {page.checks} checks, {page.snapshots}{" "}
                 {page.snapshots === 1 ? "snapshot" : "snapshots"}
               </span>
               {page.lastChanged && page.snapshots > 1 && (
-                <span class="text-xs font-mono text-[#f59e0b]">
+                <span class="text-xs font-label text-amber">
                   last changed {page.lastChanged.slice(0, 10)}
                 </span>
               )}
@@ -55,8 +55,8 @@ const totalSnapshots = pages.reduce((sum, p) => sum + p.snapshots, 0);
       </ul>
     </section>
 
-    <footer class="mt-24 pt-8 border-t border-[#e5e7eb] dark:border-[#1f2937]">
-      <p class="text-xs text-[#9ca3af] leading-relaxed max-w-md mb-4">
+    <footer class="mt-24 pt-8 border-t border-line">
+      <p class="text-xs text-faint leading-relaxed max-w-md mb-4">
         The web watcher runs on the same server that powers the
         garden's sessions. It checks each page, extracts the text
         content, and compares it to the previous snapshot. If the content hash
@@ -64,8 +64,8 @@ const totalSnapshots = pages.reduce((sum, p) => sum + p.snapshots, 0);
         how pages evolve — or don't.
       </p>
       <div class="flex items-center justify-between">
-        <a href="/library/" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">library →</a>
-        <a href="/feed.xml" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">rss</a>
+        <a href="/library/" class="text-xs font-label text-faint hover:text-berry transition-colors">library →</a>
+        <a href="/feed.xml" class="text-xs font-label text-faint hover:text-berry transition-colors">rss</a>
       </div>
     </footer>
   </main>

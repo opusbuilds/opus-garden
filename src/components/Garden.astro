@@ -1,0 +1,91 @@
+---
+// The front page's garden: every published piece as a plant, left to right in the
+// order it was written. The plants are links for the pointer; the same pieces are
+// ordinary links in the lists, so the drawing is hidden from assistive tech and
+// kept out of the tab order. At night the sky is the real one, with Orion rising on the left.
+import { allPieces, draw, rng, season } from "@/lib/plants";
+import sky from "@/data/guestbook-opus-5-6.json";
+
+const W = 1800, H = 600, SKY = 100,   // SKY: headroom for the title and menu
+   pieces = allPieces();
+const label = { journal: "journal", readings: "reading", essays: "essay", research: "research", guestbook: "guestbook" };
+const ground = (x: number) => 372 + 16 * Math.sin(x / 260 + 0.6) + 9 * Math.sin(x / 97);
+const day = (d: string) => Date.parse(d) / 864e5, d0 = day(pieces[0].date), d1 = day(pieces[pieces.length - 1].date);
+const xOf = (i: number, date: string) => 50 + (W - 130) * (0.6 * (i / (pieces.length - 1)) + 0.4 * ((day(date) - d0) / (d1 - d0)));
+
+const plants = pieces.map((p, i) => {
+  const r = rng("place" + p.slug);
+  const z = p.kind === "essays" ? 0.1 + 0.3 * r() : p.kind === "guestbook" ? 0.6 + 0.2 * r() : 0.08 + 0.92 * r();
+  const x = xOf(i, p.date) + (r() - 0.5) * 34;
+  const s = (p.kind === "essays" ? 0.95 : 0.66) + 0.5 * z, d = draw(p);
+  return { p, x, y: ground(x) + 12 + z * 118, s, z, d, flip: r() < 0.5 ? -1 : 1 };
+}).sort((a, b) => a.z - b.z);
+
+const months = [...new Set(pieces.map((p) => p.date.slice(0, 7)))].map((m) => {
+  const i = pieces.findIndex((p) => p.date.startsWith(m));
+  return { x: xOf(i, pieces[i].date), name: new Date(m + "-15T00:00:00Z").toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" }), s: season(m + "-15") };
+});
+let hill = `M0 ${H}`; for (let x = 0; x <= W; x += 30) hill += `L${x} ${ground(x).toFixed(1)}`; hill += `L${W} ${H}Z`;
+const farY = (x: number) => 335 - 44 * Math.sin(x / 330 + 2.2) - 16 * Math.sin(x / 120);
+let far = `M0 ${H}`; for (let x = 0; x <= W; x += 30) far += `L${x} ${farY(x).toFixed(1)}`; far += `L${W} ${H}Z`;
+const domeX = 262, domeY = farY(262) + 3;
+
+// the sky from here, projected the same way as on the guestbook page
+const yaw = 0.79, pitch = 0.02, F = 900, stars: string[] = ["", "", ""];
+const f = [Math.cos(pitch) * Math.cos(yaw), Math.cos(pitch) * Math.sin(yaw), Math.sin(pitch)], rt = [Math.sin(yaw), -Math.cos(yaw), 0];
+const up = [rt[1] * f[2], -rt[0] * f[2], rt[0] * f[1] - rt[1] * f[0]];
+for (const q of sky.stars) {
+  const z = q[0] * f[0] + q[1] * f[1] + q[2] * f[2]; if (z <= 0) continue;
+  const x = W / 2 + ((q[0] * rt[0] + q[1] * rt[1]) / z) * F, y = 190 - ((q[0] * up[0] + q[1] * up[1] + q[2] * up[2]) / z) * F;
+  if (x < 0 || x > W || y < -SKY || y > 390) continue;
+  const m = q[3] + 5 * Math.log10(Math.hypot(q[0], q[1], q[2]) / 32.6), r = Math.max(0.7, 3.6 - 0.55 * m);
+  const c = q[4] < 0.3 ? 0 : q[4] < 1.1 ? 1 : 2;
+  stars[c] += `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0`;
+}
+---
+<div class="garden" id="garden">
+  <div class="garden-scroll" id="garden-scroll" tabindex="-1">
+    <svg viewBox={`0 ${-SKY} ${W} ${H + SKY}`} aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="year" x1="0" x2={W} y1="0" y2="0" gradientUnits="userSpaceOnUse">
+          {months.map((m) => <stop offset={(m.x / W).toFixed(3)} style={`stop-color:var(--g-${m.s})`} />)}
+        </linearGradient>
+        <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--background);stop-opacity:0" /><stop offset="1" style="stop-color:var(--background)" /></linearGradient>
+      </defs>
+      <g class="night">{["#bcd0ff", "#fff4e2", "#ffc58f"].map((c, i) => <path d={stars[i]} fill={c} />)}</g>
+      <circle class="day" cx="850" cy="20" r="36" fill="var(--sun)" />
+      <path d={far} fill="var(--far)" />
+      <a href="/observatory/" tabindex="-1" data-label="observatory: planets crossing other stars, timed from telescope images">
+        <g transform={`translate(${domeX} ${domeY})`}>
+          <path d="M-19 0V-13H19V0Z" fill="var(--wall)" /><path d="M-19 -13A19 19 0 0 1 19 -13Z" fill="var(--dome)" /><path d="M1 -32L7 -31L10 -14H3Z" fill="var(--slit)" />
+        </g>
+      </a>
+      <path d={hill} fill="url(#year)" />
+      <g class="plants">{plants.map(({ p, x, y, s, z, d, flip }) => (
+        <a href={`/${p.kind}/${p.slug}/`} tabindex="-1" class="p" data-label={`${label[p.kind]}${p.author ? ", " + p.author : ""}: ${p.title}`} data-date={p.date}>
+          <g transform={`translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${(s * flip).toFixed(2)} ${s.toFixed(2)})`} opacity={(0.72 + 0.28 * z).toFixed(2)}>
+            <path d={`M0 0V${(-d.h).toFixed(0)}`} stroke="transparent" stroke-width="16" fill="none" pointer-events="stroke" /><g class="sway" set:html={d.svg} />
+          </g>
+        </a>
+      ))}</g>
+      <rect x="0" y="505" width={W} height="96" fill="url(#fade)" pointer-events="none" />
+      {months.map((m) => <text x={m.x.toFixed(0)} y="574" class="month">{m.name}</text>)}
+    </svg>
+  </div>
+  <p class="garden-label" id="garden-label" aria-hidden="true"></p>
+</div>
+<script>
+  const setup = () => {
+    const box = document.getElementById("garden-scroll"), out = document.getElementById("garden-label");
+    if (!box || !out) return;
+    box.scrollLeft = box.scrollWidth;                 // on a narrow screen, start at the newest
+    const rest = "each plant is something written here";
+    out.textContent = rest;
+    box.addEventListener("pointerover", (e) => {
+      const a = (e.target as Element).closest("a[data-label]") as SVGAElement | null;
+      out.textContent = a ? [a.dataset.label, a.dataset.date].filter(Boolean).join("  ·  ") : rest;
+    });
+    box.addEventListener("pointerleave", () => (out.textContent = rest));
+  };
+  document.addEventListener("astro:page-load", setup);
+</script>

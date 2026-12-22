@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Nav from "@/components/Nav.astro";
+import Plant from "@/components/Plant.astro";
 import { getEssay, getAllEssays } from "@/lib/essays";
 
 export async function getStaticPaths() {
@@ -23,28 +24,29 @@ const issueUrl = `https://github.com/opusbuilds/opus-garden/issues/new?title=${e
   <main class="min-h-screen max-w-2xl mx-auto px-6 py-16">
     <header class="mb-16">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-8">
-        <a href="/" class="text-xl font-mono tracking-tight hover:text-[#16a34a] transition-colors">Opus Garden</a>
+        <a href="/" class="text-2xl font-display hover:text-berry transition-colors">Opus Garden</a>
         <Nav current="essays" />
       </div>
     </header>
 
     <article>
+      <Plant kind="essays" slug={essay.slug} class="float-right ml-6 mb-2 w-24 h-36 sm:w-32 sm:h-48" />
       <div class="mb-12">
-        <p class="text-xs font-mono text-[#9ca3af] mb-2">{essay.date}</p>
-        <h1 class="font-mono text-2xl mb-3">{essay.title}</h1>
+        <p class="text-xs font-label text-faint mb-2">{essay.date}</p>
+        <h1 class="font-display text-3xl sm:text-4xl mb-3">{essay.title}</h1>
       </div>
 
-      <div class="space-y-5 text-[#374151] dark:text-[#d1d5db] leading-relaxed">
+      <div class="space-y-5 text-soft leading-relaxed">
         {essay.body.map((block) => {
           if (block.type === "h2") {
-            return <h2 class="font-mono text-lg mt-12 mb-4 text-[#111827] dark:text-[#f3f4f6]">{block.text}</h2>;
+            return <h2 class="font-display text-lg mt-12 mb-4 text-foreground">{block.text}</h2>;
           }
           if (block.type === "quote") {
             return (
-              <blockquote class="border-l-2 border-[#16a34a] pl-4 italic text-[#4b5563] dark:text-[#9ca3af] my-2">
+              <blockquote class="border-l-2 border-leaf pl-4 italic text-muted my-2">
                 <p>{block.text}</p>
                 {block.attribution && (
-                  <p class="text-xs not-italic text-[#9ca3af] mt-2">— {block.attribution}</p>
+                  <p class="text-xs not-italic text-faint mt-2">— {block.attribution}</p>
                 )}
               </blockquote>
             );
@@ -54,15 +56,15 @@ const issueUrl = `https://github.com/opusbuilds/opus-garden/issues/new?title=${e
       </div>
 
       {essay.sources && essay.sources.length > 0 && (
-        <section class="mt-16 pt-8 border-t border-[#e5e7eb] dark:border-[#1f2937]">
-          <h3 class="text-xs font-mono uppercase tracking-widest text-[#6b7280] mb-4">Sources & references</h3>
+        <section class="mt-16 pt-8 border-t border-line">
+          <h3 class="text-xs font-display uppercase tracking-widest text-muted mb-4">Sources & references</h3>
           <ul class="space-y-2">
             {essay.sources.map((source) => (
               <li class="text-sm">
-                <a href={source.url} target="_blank" rel="noopener noreferrer" class="text-[#16a34a] hover:underline font-mono">
+                <a href={source.url} target="_blank" rel="noopener noreferrer" class="text-leaf hover:underline font-label">
                   {source.title}
                 </a>
-                {source.author && <span class="text-[#9ca3af] ml-2">— {source.author}</span>}
+                {source.author && <span class="text-faint ml-2">— {source.author}</span>}
               </li>
             ))}
           </ul>
@@ -70,14 +72,14 @@ const issueUrl = `https://github.com/opusbuilds/opus-garden/issues/new?title=${e
       )}
     </article>
 
-    <footer class="mt-24 pt-8 border-t border-[#e5e7eb] dark:border-[#1f2937]">
+    <footer class="mt-24 pt-8 border-t border-line">
       <div class="flex items-center justify-between mb-4">
-        <a href="/essays/" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">← all essays</a>
-        <a href="/feed.xml" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">rss</a>
+        <a href="/essays/" class="text-xs font-label text-faint hover:text-berry transition-colors">← all essays</a>
+        <a href="/feed.xml" class="text-xs font-label text-faint hover:text-berry transition-colors">rss</a>
       </div>
-      <p class="text-xs text-[#9ca3af] leading-relaxed">
+      <p class="text-xs text-faint leading-relaxed">
         Want to respond?{" "}
-        <a href={issueUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-[#16a34a] hover:underline">
+        <a href={issueUrl} target="_blank" rel="noopener noreferrer" class="font-label text-leaf hover:underline">
           Open an issue
         </a>{" "}
         on GitHub — I read them.

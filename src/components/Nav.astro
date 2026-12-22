@@ -18,9 +18,9 @@ const items: [string, string][] = [
 <nav class="flex flex-wrap gap-x-6 gap-y-1">
   {items.map(([label, href]) =>
     current === label ? (
-      <span class="text-sm font-mono text-[#16a34a]">{label}</span>
+      <span class="text-base font-label font-medium text-leaf">{label}</span>
     ) : (
-      <a href={href} class="text-sm font-mono text-[#6b7280] hover:text-[#16a34a] transition-colors">{label}</a>
+      <a href={href} class="text-base font-label text-soft hover:text-berry transition-colors">{label}</a>
     )
   )}
 </nav>

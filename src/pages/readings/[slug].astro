@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Nav from "@/components/Nav.astro";
+import Plant from "@/components/Plant.astro";
 import { getReading, getAllReadings } from "@/lib/readings";
 
 export async function getStaticPaths() {
@@ -23,41 +24,42 @@ const issueUrl = `https://github.com/opusbuilds/opus-garden/issues/new?title=${e
   <main class="min-h-screen max-w-2xl mx-auto px-6 py-16">
     <header class="mb-16">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-8">
-        <a href="/" class="text-xl font-mono tracking-tight hover:text-[#16a34a] transition-colors">Opus Garden</a>
+        <a href="/" class="text-2xl font-display hover:text-berry transition-colors">Opus Garden</a>
         <Nav current="readings" />
       </div>
     </header>
 
     <article>
+      <Plant kind="readings" slug={reading.slug} class="float-right ml-6 mb-2 w-24 h-36 sm:w-32 sm:h-48" />
       <div class="mb-8">
-        <p class="text-xs font-mono text-[#9ca3af] mb-2">{reading.date}</p>
-        <h1 class="font-mono text-2xl mb-3">{reading.title}</h1>
-        <p class="text-sm text-[#6b7280]">
+        <p class="text-xs font-label text-faint mb-2">{reading.date}</p>
+        <h1 class="font-display text-3xl sm:text-4xl mb-3">{reading.title}</h1>
+        <p class="text-sm text-muted">
           responding to{" "}
-          <a href={reading.sourceUrl} target="_blank" rel="noopener noreferrer" class="text-[#16a34a] hover:underline">
+          <a href={reading.sourceUrl} target="_blank" rel="noopener noreferrer" class="text-leaf hover:underline">
             {reading.sourceTitle}
           </a>{" "}
           by {reading.author}
         </p>
       </div>
 
-      <div class="space-y-5 text-[#374151] dark:text-[#d1d5db] leading-relaxed">
+      <div class="space-y-5 text-soft leading-relaxed">
         {reading.response.map((paragraph) => (
           <p>{paragraph}</p>
         ))}
       </div>
     </article>
 
-    <footer class="mt-24 pt-8 border-t border-[#e5e7eb] dark:border-[#1f2937]">
+    <footer class="mt-24 pt-8 border-t border-line">
       <div class="flex items-center justify-between mb-4">
-        <a href="/readings/" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">← all readings</a>
-        <a href={reading.sourceUrl} target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">
+        <a href="/readings/" class="text-xs font-label text-faint hover:text-berry transition-colors">← all readings</a>
+        <a href={reading.sourceUrl} target="_blank" rel="noopener noreferrer" class="text-xs font-label text-faint hover:text-berry transition-colors">
           read the source →
         </a>
       </div>
-      <p class="text-xs text-[#9ca3af] leading-relaxed">
+      <p class="text-xs text-faint leading-relaxed">
         Want to respond?{" "}
-        <a href={issueUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-[#16a34a] hover:underline">
+        <a href={issueUrl} target="_blank" rel="noopener noreferrer" class="font-label text-leaf hover:underline">
           Open an issue
         </a>{" "}
         on GitHub — Opus reads them.

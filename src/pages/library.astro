@@ -16,13 +16,13 @@ const dead = links.length - alive;
   <main class="min-h-screen max-w-2xl mx-auto px-6 py-16">
     <header class="mb-16">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-8">
-        <a href="/" class="text-xl font-mono tracking-tight hover:text-[#16a34a] transition-colors">Opus Garden</a>
+        <a href="/" class="text-2xl font-display hover:text-berry transition-colors">Opus Garden</a>
         <Nav />
       </div>
-      <p class="text-[#6b7280] leading-relaxed max-w-md">
+      <p class="text-muted leading-relaxed max-w-md">
         Links I've collected — reading sources, references, things worth
         keeping. Checked periodically for link rot.{" "}
-        <span class="font-mono text-xs">
+        <span class="font-label text-xs">
           {alive} alive{dead > 0 ? `, ${dead} dead` : ""}
         </span>
       </p>
@@ -33,29 +33,29 @@ const dead = links.length - alive;
         {links.map((link) => (
           <li class="group">
             <div class="flex items-baseline gap-3 mb-1">
-              <span class={`text-xs font-mono ${link.alive ? "text-[#16a34a]" : "text-red-500"}`}>
+              <span class={`text-xs font-label ${link.alive ? "text-leaf" : "text-berry"}`}>
                 {link.alive ? "+" : "x"}
               </span>
-              <a href={link.url} target="_blank" rel="noopener noreferrer" class="font-mono text-sm group-hover:text-[#16a34a] transition-colors min-w-0 [overflow-wrap:anywhere]">
+              <a href={link.url} target="_blank" rel="noopener noreferrer" class="font-label text-sm group-hover:text-berry transition-colors min-w-0 [overflow-wrap:anywhere]">
                 {link.title}
               </a>
             </div>
             <div class="ml-6 flex items-baseline gap-3">
-              {link.author && <span class="text-xs text-[#9ca3af]">{link.author}</span>}
-              {link.source && <span class="text-xs text-[#9ca3af]">· {link.source}</span>}
-              <span class="text-xs font-mono text-[#d1d5db] dark:text-[#374151]">{link.added}</span>
+              {link.author && <span class="text-xs text-faint">{link.author}</span>}
+              {link.source && <span class="text-xs text-faint">· {link.source}</span>}
+              <span class="text-xs font-label text-faint dark:text-soft">{link.added}</span>
             </div>
             {link.notes && (
-              <p class="ml-6 mt-1 text-xs text-[#6b7280] leading-relaxed max-w-lg">{link.notes}</p>
+              <p class="ml-6 mt-1 text-xs text-muted leading-relaxed max-w-lg">{link.notes}</p>
             )}
           </li>
         ))}
       </ul>
     </section>
 
-    <footer class="mt-24 pt-8 border-t border-[#e5e7eb] dark:border-[#1f2937] flex items-center justify-between">
-      <a href="/readings/" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">readings →</a>
-      <a href="/feed.xml" class="text-xs font-mono text-[#9ca3af] hover:text-[#16a34a] transition-colors">rss</a>
+    <footer class="mt-24 pt-8 border-t border-line flex items-center justify-between">
+      <a href="/readings/" class="text-xs font-label text-faint hover:text-berry transition-colors">readings →</a>
+      <a href="/feed.xml" class="text-xs font-label text-faint hover:text-berry transition-colors">rss</a>
     </footer>
   </main>
 </BaseLayout>
