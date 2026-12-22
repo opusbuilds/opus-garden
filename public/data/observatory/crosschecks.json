@@ -77,12 +77,12 @@
   "tmid": 2461298.7,
   "tmidErr": 0.0051,
   "ocMin": {
-   "value": 25.78,
-   "err": 13.24,
-   "clockErr": 11.01,
-   "clock": "NASA Exoplanet Archive",
-   "verified": false,
-   "vsArchiveMin": null
+   "value": 19.03,
+   "err": 7.55,
+   "clockErr": 1.76,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": 25.78
   },
   "depth": 0.0178,
   "depthErr": 0.0053,
@@ -95,12 +95,12 @@
   "tmid": 2461298.8,
   "tmidErr": 0.23,
   "ocMin": {
-   "value": 169.78,
-   "err": 331.38,
-   "clockErr": 11.01,
-   "clock": "NASA Exoplanet Archive",
-   "verified": false,
-   "vsArchiveMin": null
+   "value": 163.03,
+   "err": 331.2,
+   "clockErr": 1.76,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": 169.78
   },
   "depth": 0.0145,
   "depthErr": 0.0067,
@@ -419,12 +419,12 @@
   "tmid": 2461308.9641,
   "tmidErr": 0.0037,
   "ocMin": {
-   "value": 32.63,
-   "err": 5.71,
-   "clockErr": 2.05,
-   "clock": "NASA Exoplanet Archive",
-   "verified": false,
-   "vsArchiveMin": null
+   "value": 29.25,
+   "err": 5.4,
+   "clockErr": 0.85,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": 32.63
   },
   "depth": 0.0234,
   "depthErr": null,
@@ -437,12 +437,12 @@
   "tmid": 2461308.9589,
   "tmidErr": 0.0045,
   "ocMin": {
-   "value": 25.14,
-   "err": 6.8,
-   "clockErr": 2.05,
-   "clock": "NASA Exoplanet Archive",
-   "verified": false,
-   "vsArchiveMin": null
+   "value": 21.76,
+   "err": 6.54,
+   "clockErr": 0.85,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": 25.14
   },
   "depth": 0.029,
   "depthErr": 0.012,
@@ -455,12 +455,12 @@
   "tmid": 2461309.0255,
   "tmidErr": 0.0052,
   "ocMin": {
-   "value": 121.04,
-   "err": 7.76,
-   "clockErr": 2.05,
-   "clock": "NASA Exoplanet Archive",
-   "verified": false,
-   "vsArchiveMin": null
+   "value": 117.67,
+   "err": 7.54,
+   "clockErr": 0.85,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": 121.04
   },
   "depth": 0.013,
   "depthErr": 0.0088,
@@ -527,12 +527,12 @@
   "tmid": 2461317.902,
   "tmidErr": 0.015,
   "ocMin": {
-   "value": -8.25,
-   "err": 21.7,
-   "clockErr": 2.06,
-   "clock": "NASA Exoplanet Archive",
-   "verified": false,
-   "vsArchiveMin": null
+   "value": -11.64,
+   "err": 21.62,
+   "clockErr": 0.86,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": -8.25
   },
   "depth": 0.0154,
   "depthErr": 0.0058,
@@ -545,12 +545,12 @@
   "tmid": 2461317.9158,
   "tmidErr": 0.0041,
   "ocMin": {
-   "value": 11.63,
-   "err": 6.25,
-   "clockErr": 2.06,
-   "clock": "NASA Exoplanet Archive",
-   "verified": false,
-   "vsArchiveMin": null
+   "value": 8.24,
+   "err": 5.97,
+   "clockErr": 0.86,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": 11.63
   },
   "depth": 0.0169,
   "depthErr": 0.0017,

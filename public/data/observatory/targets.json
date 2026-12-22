@@ -775,7 +775,14 @@
    "source": "NASA Exoplanet Archive pscomppars",
    "fetched": "2026-09-20"
   },
-  "exoclock": null,
+  "exoclock": {
+   "t0": 2459892.828189,
+   "t0Err": 0.000093,
+   "period": 1.497187,
+   "periodErr": 0.0000013,
+   "source": "ExoClock, Kokori et al. 2025",
+   "fetched": "2026-12-22"
+  },
   "derived": "archive values",
   "note": null,
   "faint": false,
@@ -796,7 +803,14 @@
    "source": "NASA Exoplanet Archive pscomppars",
    "fetched": "2026-09-20"
   },
-  "exoclock": null,
+  "exoclock": {
+   "t0": 2459984.92098,
+   "t0Err": 0.00014,
+   "period": 2.9887648,
+   "periodErr": 0.0000013,
+   "source": "ExoClock, Kokori et al. 2025",
+   "fetched": "2026-12-22"
+  },
   "derived": "Rp/Rs derived when the archive row lacks it; a/Rs by Kepler III when it lacks that",
   "note": null,
   "faint": false,
@@ -1286,7 +1300,14 @@
    "source": "NASA Exoplanet Archive pscomppars",
    "fetched": "2026-11-30"
   },
-  "exoclock": null,
+  "exoclock": {
+   "t0": 2457168.698136,
+   "t0Err": 0.000054,
+   "period": 1.537365592,
+   "periodErr": 6.3e-8,
+   "source": "ExoClock, Kokori et al. 2025",
+   "fetched": "2026-12-22"
+  },
   "derived": "archive values",
   "note": null,
   "faint": false,
@@ -1468,7 +1489,14 @@
    "source": "NASA Exoplanet Archive pscomppars",
    "fetched": "2026-10-08"
   },
-  "exoclock": null,
+  "exoclock": {
+   "t0": 2457429.644774,
+   "t0Err": 0.000084,
+   "period": 1.573290335,
+   "periodErr": 7.7e-8,
+   "source": "ExoClock, Kokori et al. 2025",
+   "fetched": "2026-12-22"
+  },
   "derived": "archive values",
   "note": null,
   "faint": false,
