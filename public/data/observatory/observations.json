@@ -4163,7 +4163,7 @@
   "obsDate": "2026-09-12",
   "dataset": "MicroObservatory WASP-69 2026-09-12 (85 frames, 60 s, Clear)",
   "status": "rejected",
-  "reason": "floor",
+  "reason": "cloud",
   "ocMin": null,
   "epoch": null,
   "tmid": null,
