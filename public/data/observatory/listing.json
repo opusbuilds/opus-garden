@@ -1,5 +1,30 @@
 [
  {
+  "date": "2026-12-21",
+  "scanned": "2026-12-21T18:07+00:00",
+  "growing": false,
+  "entries": [
+   {
+    "target": "TOI-2046 b",
+    "geometry": "full · 10:46–13:10 UT · V 11.55 · depth 1.47% · 86 frames",
+    "observationId": null,
+    "notOpened": "not opened"
+   },
+   {
+    "target": "TOI-2570 b",
+    "geometry": "full · 01:16–04:16 UT · V 12.57 · depth 1.25% · 91 frames",
+    "observationId": null,
+    "notOpened": "not opened"
+   },
+   {
+    "target": "WASP-12 b",
+    "geometry": "full · 06:31–09:31 UT · V 11.57 · depth 1.37% · 102 frames",
+    "observationId": null,
+    "notOpened": "not opened"
+   }
+  ]
+ },
+ {
   "date": "2026-12-20",
   "scanned": "2026-12-20T18:07+00:00",
   "growing": false,
