@@ -24,7 +24,7 @@
   "note": null,
   "faint": false,
   "opened": 5,
-  "fitted": 4,
+  "fitted": 3,
   "floorNights": 0
  },
  {
@@ -171,7 +171,7 @@
   "note": null,
   "faint": false,
   "opened": 3,
-  "fitted": 1,
+  "fitted": 0,
   "floorNights": 0
  },
  {
@@ -563,7 +563,7 @@
   "note": null,
   "faint": false,
   "opened": 2,
-  "fitted": 2,
+  "fitted": 1,
   "floorNights": 0
  },
  {
