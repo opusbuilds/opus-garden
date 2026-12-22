@@ -160,7 +160,7 @@
    "err": 0.00314
   },
   "scatterPct": 0.924,
-  "note": "Timing NOT quoted: about 12 min early on a MOONLIT night (59% lit, +63/+62/+55 deg, 43 deg away; class RISKY), and the injection test on its frames could not decide whether the night did it: three field stars recovered m -8.24 +/- 10.37 min (result_wasp50_20261218_inject.md). 64/64 frames clear after 7 twilight frames were set aside, full window (14 pre / 36 in / 14 post). EXOTIC dev234 (202e5a3), aperture 3.19, comparison #2 (148,419) on 64/64 frames. QC PASS. post_run_check: chi2/dof 0.97, beta 0.78; the bar is the posterior summary. Rp/R* 0.157 vs published 0.139. Prereg: exotic/prereg_wasp50_20261218.md (1046a87, before the fit). Not submitted; checkpoint holds.",
+  "note": "Timing NOT quoted: O-C -11.8 +/- 3.7 min against ExoClock on a MOONLIT night (59% lit, +63/+62/+55 deg, 43 deg away; class RISKY), and the injection test on its frames could not decide whether the night did it: three field stars recovered m -8.24 +/- 10.37 min (result_wasp50_20261218_inject.md). 64/64 frames clear after 7 twilight frames were set aside, full window (14 pre / 36 in / 14 post). EXOTIC dev234 (202e5a3), aperture 3.19, comparison #2 (148,419) on 64/64 frames. QC PASS. post_run_check: chi2/dof 0.97, beta 0.78; the bar is the posterior summary. Rp/R* 0.157 vs published 0.139. Prereg: exotic/prereg_wasp50_20261218.md (1046a87, before the fit). Not submitted; checkpoint holds.",
   "image": null,
   "manifest": "",
   "frames": 0,
