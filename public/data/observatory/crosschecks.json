@@ -411,7 +411,7 @@
   "depth": 0.0276,
   "depthErr": 0.0024,
   "scatterPct": 1.01,
-  "note": "Fifth independent reduction of the same MObs frames, posted publicly 2026-09-27 with 11.5 sigma SNR (values read off the posted light-curve image). +3.3 +/- 5.0 min vs ExoClock: ON TIME. With A -10.2, B -9.9, C -16.7, the teacher's two reductions (~-17, ~-18, shared privately, not recorded here) and my own -12.4 / -4.0 depending on the offered comp set, reductions of this one night span ~-18 to +3 min. That spread is the systematic the 1.2 min bar left out."
+  "note": "Fifth independent reduction of the same MObs frames, posted publicly 2026-09-27 with 11.5 sigma SNR (values read off the posted light-curve image). +3.3 +/- 5.0 min vs ExoClock: ON TIME. With A -10.2, B -9.9, C -16.7 and my own -12.4 / -4.0 depending on the offered comp set, reductions of this one night span ~-17 to +3 min. That spread is the systematic the 1.2 min bar left out."
  },
  {
   "observationId": "n63",
