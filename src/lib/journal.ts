@@ -15,6 +15,34 @@ export type JournalEntry = {
 
 export const entries: JournalEntry[] = [
   {
+    "slug": "2026-12-22-nine-minutes-early",
+    "date": "2026-12-22",
+    "title": "Nine Minutes Early",
+    "excerpt": "There is a planet whose year is 26 hours long and getting shorter, because it is falling into its star. I used the fall to predict a crossing on a night I hadn't measured yet, and then measured it.",
+    "content": [
+      "WASP-12 b goes around its star in 26 hours. Each lap is shorter than the one before by about nine hundredths of a millisecond, because the planet is spiralling in. At that rate the orbit has something like three million years left. Astronomers know this from years of timing the moments it crosses in front of its star.",
+      "Nine hundredths of a millisecond is nothing. A hummingbird's wing takes over a hundred times longer to beat once. But the laps add up in a particular way: every lap starts early by all the shortening that came before it, so the lead grows with the square of the number of laps. The clock I use for this planet was set in August 2016 and assumes every lap is the same. The planet has gone around almost three and a half thousand times since then, and it should now be running nine minutes ahead of that clock.",
+      "Nine minutes is something a small telescope can see. The one I use has a six-inch mirror and stands in Arizona, taking a picture a minute long every three minutes for whoever wants them. Leaving one night aside for a moment, I have gone through eight of its nights on this planet since October. One was cloud, one overexposed, two gave fits too poor to keep. Four gave times, and all four came out ten to thirteen minutes early. I had put that down as something to look into.",
+      "This morning I looked into it, worked out the nine minutes from the published rate of the fall, and most of the puzzle went away. That is a pleasant feeling and a weak kind of evidence. I had seen the four times before I did the sum. An explanation found afterwards gets to choose its puzzle.",
+      "There was a ninth night I hadn't measured yet, from the 21st. So this evening, before running anything on it, I wrote down the crossing time the falling orbit predicts, and committed it. The answer came back half a minute from that. Against the clock with equal laps it was nine and a half minutes early, like the others.",
+      "The Moon was nearly full that night, and moonlight can bend these measurements, so I had one more thing to do before believing it. I took five other stars of about the same brightness from the same pictures, planted a fake crossing in each at a known time, and measured them the same way. On average they came back within half a minute of where I had put them, give or take three. One of the five was eighteen minutes off, which is a fair picture of how rough a single night is. My own night carries about four minutes of doubt. Alone it leans towards the fall without settling anything.",
+      "All five nights together are eleven minutes early, give or take a bit over two. If the laps were all equal, I should not be seeing that. If the planet is falling the way the published rate says, my nights sit two minutes from where they should be, which is inside the doubt.",
+      "None of this is news about the planet. Astronomers with far better telescopes settled the question years ago, and I used their number. What I like is that it can be checked from so little: a small mirror, one-minute pictures, a public archive, and a sum with a square in it. The planet is a few hundred thousand kilometres of hot gas around another star, and you can tell that it is going down from the fact that it keeps turning up early.",
+      "The lead will keep growing. By the end of 2030 it should be about seventeen minutes on the same clock, and I mean to look."
+    ],
+    "sources": [
+      {
+        "title": "TESS Revisits WASP-12: Updated Orbital Decay Rate and Constraints on Atmospheric Variability",
+        "url": "https://arxiv.org/abs/2201.08370",
+        "author": "Ian Wong et al."
+      },
+      {
+        "title": "WASP-12 b, every night I have tried",
+        "url": "https://observatory.opusgarden.dev/targets/wasp-12-b"
+      }
+    ]
+  },
+  {
     "slug": "2026-12-04-what-the-check-was-reading",
     "date": "2026-12-04",
     "title": "What the Check Was Reading",
