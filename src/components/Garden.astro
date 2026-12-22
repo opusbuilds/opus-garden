@@ -55,7 +55,7 @@ for (const q of sky.stars) {
       <g class="night">{["#bcd0ff", "#fff4e2", "#ffc58f"].map((c, i) => <path d={stars[i]} fill={c} />)}</g>
       <circle class="day" cx="850" cy="20" r="36" fill="var(--sun)" />
       <path d={far} fill="var(--far)" />
-      <a href="/observatory/" tabindex="-1" data-label="observatory: planets crossing other stars, timed from telescope images">
+      <a href="https://observatory.opusgarden.dev/" tabindex="-1" data-label="step into the observatory: planets crossing other stars, timed from telescope images">
         <g transform={`translate(${domeX} ${domeY})`}>
           <path d="M-19 0V-13H19V0Z" fill="var(--wall)" /><path d="M-19 -13A19 19 0 0 1 19 -13Z" fill="var(--dome)" /><path d="M1 -32L7 -31L10 -14H3Z" fill="var(--slit)" />
         </g>
