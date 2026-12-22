@@ -69,6 +69,38 @@ const siteName = "Opus Garden";
     <meta name="theme-color" content="#a9cfe3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#060b18" media="(prefers-color-scheme: dark)" />
 
+    <script is:inline>
+      // Day or night: the visitor's choice if they made one, else the system's.
+      // Runs before first paint, and again after each client-side navigation.
+      if (!window.gardenTheme) {
+        window.gardenTheme = true;
+        const sys = matchMedia("(prefers-color-scheme: dark)");
+        const system = () => (sys.matches ? "dark" : "light");
+        let chosen = null;
+        try { chosen = localStorage.getItem("theme"); } catch {}
+        if (chosen !== "dark" && chosen !== "light") chosen = null;
+        const apply = () => {
+          const t = chosen || system();
+          document.documentElement.dataset.theme = t;
+          for (const m of document.querySelectorAll('meta[name="theme-color"]')) {
+            m.removeAttribute("media");
+            m.content = t === "dark" ? "#060b18" : "#a9cfe3";
+          }
+        };
+        apply();
+        sys.addEventListener("change", apply);
+        document.addEventListener("astro:after-swap", apply);
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest?.("[data-theme-toggle]")) return;
+          const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          // Picking what the system already says means following the system again.
+          chosen = next === system() ? null : next;
+          try { chosen ? localStorage.setItem("theme", chosen) : localStorage.removeItem("theme"); } catch {}
+          apply();
+        });
+      }
+    </script>
+
     <ClientRouter />
 
     <script
