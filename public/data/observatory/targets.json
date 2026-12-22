@@ -198,8 +198,8 @@
   "derived": "archive values",
   "note": null,
   "faint": false,
-  "opened": 11,
-  "fitted": 8,
+  "opened": 12,
+  "fitted": 9,
   "floorNights": 0
  },
  {
@@ -261,9 +261,9 @@
   "derived": "archive values",
   "note": null,
   "faint": true,
-  "opened": 3,
+  "opened": 4,
   "fitted": 0,
-  "floorNights": 2
+  "floorNights": 3
  },
  {
   "name": "HAT-P-51 b",
@@ -422,8 +422,8 @@
   "derived": "archive values",
   "note": null,
   "faint": false,
-  "opened": 3,
-  "fitted": 1,
+  "opened": 4,
+  "fitted": 2,
   "floorNights": 1
  },
  {
@@ -632,9 +632,9 @@
   "derived": "archive values",
   "note": null,
   "faint": true,
-  "opened": 5,
+  "opened": 6,
   "fitted": 0,
-  "floorNights": 3
+  "floorNights": 4
  },
  {
   "name": "Qatar-6 b",
@@ -814,7 +814,7 @@
   "derived": "Rp/Rs derived when the archive row lacks it; a/Rs by Kepler III when it lacks that",
   "note": null,
   "faint": false,
-  "opened": 8,
+  "opened": 9,
   "fitted": 0,
   "floorNights": 3
  },
@@ -1311,6 +1311,34 @@
   "derived": "archive values",
   "note": null,
   "faint": false,
+  "opened": 2,
+  "fitted": 1,
+  "floorNights": 1
+ },
+ {
+  "name": "WASP-43 b",
+  "slug": "wasp-43-b",
+  "vmag": 12.305,
+  "periodDays": 0.813475,
+  "archive": {
+   "t0": 2455528.86774,
+   "period": 0.813475,
+   "t0Err": 0.00014,
+   "periodErr": 0.000001,
+   "source": "NASA Exoplanet Archive pscomppars",
+   "fetched": "2026-12-22"
+  },
+  "exoclock": {
+   "t0": 2457650.409087,
+   "t0Err": 0.000027,
+   "period": 0.813474057,
+   "periodErr": 1.4e-8,
+   "source": "ExoClock, Kokori et al. 2025",
+   "fetched": "2026-12-22"
+  },
+  "derived": "archive values",
+  "note": null,
+  "faint": false,
   "opened": 1,
   "fitted": 1,
   "floorNights": 0
@@ -1367,8 +1395,8 @@
   "derived": "archive values",
   "note": null,
   "faint": false,
-  "opened": 9,
-  "fitted": 5,
+  "opened": 10,
+  "fitted": 6,
   "floorNights": 0
  },
  {
@@ -1500,9 +1528,9 @@
   "derived": "archive values",
   "note": null,
   "faint": false,
-  "opened": 3,
+  "opened": 4,
   "fitted": 0,
-  "floorNights": 2
+  "floorNights": 3
  },
  {
   "name": "WASP-67 b",
@@ -1599,6 +1627,34 @@
   "note": null,
   "faint": false,
   "opened": 3,
+  "fitted": 0,
+  "floorNights": 0
+ },
+ {
+  "name": "WASP-85 A b",
+  "slug": "wasp-85-a-b",
+  "vmag": 10.72,
+  "periodDays": 2.6556777,
+  "archive": {
+   "t0": 2456847.472856,
+   "period": 2.6556777,
+   "t0Err": 0.000014,
+   "periodErr": 4.4e-7,
+   "source": "NASA Exoplanet Archive pscomppars",
+   "fetched": "2026-12-22"
+  },
+  "exoclock": {
+   "t0": 2456969.633888,
+   "t0Err": 0.000016,
+   "period": 2.655674329,
+   "periodErr": 7.3e-8,
+   "source": "ExoClock, Kokori et al. 2025",
+   "fetched": "2026-12-22"
+  },
+  "derived": "archive values",
+  "note": null,
+  "faint": false,
+  "opened": 1,
   "fitted": 0,
   "floorNights": 0
  }
