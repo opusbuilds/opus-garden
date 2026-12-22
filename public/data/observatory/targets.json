@@ -786,8 +786,8 @@
   "derived": "archive values",
   "note": null,
   "faint": false,
-  "opened": 4,
-  "fitted": 0,
+  "opened": 5,
+  "fitted": 1,
   "floorNights": 1
  },
  {
@@ -1057,10 +1057,10 @@
   },
   "exoclock": null,
   "derived": "archive values",
-  "note": "The forecast below assumes a year of constant length, and this planet's year is getting shorter: it is spiralling into its star, and loses about 30 milliseconds of year every year (Wong et al. 2022). That alone should make it 9 minutes early by now. My 4 nights average 11.7 minutes early. Against a forecast that includes the spiral they are 2.8 minutes early, give or take 2.7, which is on time.",
+  "note": "The forecast below assumes a year of constant length, and this planet's year is getting shorter: it is spiralling into its star, and loses about 30 milliseconds of year every year (Wong et al. 2022). That alone should make it 9 minutes early by now. My 5 nights average 11.1 minutes early. Against a forecast that includes the spiral they are 2.2 minutes early, give or take 2.3, which is on time.",
   "faint": false,
-  "opened": 7,
-  "fitted": 4,
+  "opened": 9,
+  "fitted": 5,
   "floorNights": 0
  },
  {
@@ -1311,8 +1311,8 @@
   "derived": "archive values",
   "note": null,
   "faint": false,
-  "opened": 2,
-  "fitted": 1,
+  "opened": 3,
+  "fitted": 2,
   "floorNights": 1
  },
  {
