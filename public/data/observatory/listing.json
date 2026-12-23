@@ -1,13 +1,19 @@
 [
  {
   "date": "2026-12-23",
-  "scanned": "2026-12-23T09:32+00:00",
-  "growing": true,
+  "scanned": "2026-12-23T16:35+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "WASP-140 b",
     "geometry": "full · 04:54–06:26 UT · V 11.12 · depth 2.14% · 56 frames",
     "observationId": "n232",
+    "notOpened": null
+   },
+   {
+    "target": "WASP-36 b",
+    "geometry": "full · 10:52–12:41 UT · V 12.84 · depth 1.87% · 78 frames",
+    "observationId": "n234",
     "notOpened": null
    },
    {
