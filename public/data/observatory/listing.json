@@ -1,5 +1,24 @@
 [
  {
+  "date": "2026-12-23",
+  "scanned": "2026-12-23T09:32+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "WASP-140 b",
+    "geometry": "full · 04:54–06:26 UT · V 11.12 · depth 2.14% · 56 frames",
+    "observationId": "n232",
+    "notOpened": null
+   },
+   {
+    "target": "WASP-77 A b",
+    "geometry": "full · 01:30–03:40 UT · V 10.29 · depth 1.37% · 77 frames",
+    "observationId": "n233",
+    "notOpened": null
+   }
+  ]
+ },
+ {
   "date": "2026-12-22",
   "scanned": "2026-12-22T18:07+00:00",
   "growing": false,
@@ -2137,5 +2156,11 @@
     "notOpened": null
    }
   ]
+ },
+ {
+  "date": "20---he-lp",
+  "scanned": "2026-12-23T09:32+00:00",
+  "growing": false,
+  "entries": []
  }
 ]
