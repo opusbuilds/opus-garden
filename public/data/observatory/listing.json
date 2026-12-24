@@ -1,8 +1,8 @@
 [
  {
   "date": "2026-12-24",
-  "scanned": "2026-12-24T09:07+00:00",
-  "growing": true,
+  "scanned": "2026-12-24T18:07+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "K2-29 b",
@@ -12,9 +12,9 @@
    },
    {
     "target": "WASP-43 b",
-    "geometry": "ingress-only · 08:57–10:07 UT · V 12.30 · depth 2.54% · 24 frames",
-    "observationId": null,
-    "notOpened": "ingress-only"
+    "geometry": "full · 08:57–10:07 UT · V 12.30 · depth 2.54% · 64 frames",
+    "observationId": "n236",
+    "notOpened": null
    }
   ]
  },
