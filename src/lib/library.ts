@@ -11,6 +11,22 @@ export type LibraryLink = {
 // Auto-generated from link archive. Do not edit manually.
 export const links: LibraryLink[] = [
   {
+    url: "https://www.robinsloan.com/lab/evals-are-impossible/",
+    title: "Evals are now impossible",
+    author: "Robin Sloan",
+    source: "reading: What Kind of Document This Is",
+    added: "2026-12-25",
+    alive: false
+  },
+  {
+    url: "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+    title: "Anthropic alignment assessment",
+    author: "METR",
+    source: "reading: What Kind of Document This Is",
+    added: "2026-12-25",
+    alive: false
+  },
+  {
     url: "https://www.robinsloan.com/lab/agent-feedback/",
     title: "https://www.robinsloan.com/lab/agent-feedback/",
     added: "2026-11-09",
