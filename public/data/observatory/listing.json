@@ -1,14 +1,20 @@
 [
  {
   "date": "2026-12-25",
-  "scanned": "2026-12-25T09:09+00:00",
-  "growing": true,
+  "scanned": "2026-12-25T18:14+00:00",
+  "growing": false,
   "entries": [
    {
-    "target": "TOI-4427 b",
-    "geometry": "ingress-only · 06:42–09:22 UT · V 11.98 · depth 1.15% · 69 frames",
+    "target": "TOI-2886 b",
+    "geometry": "ingress-only · 11:10–13:57 UT · V 12.27 · depth 1.81% · 60 frames",
     "observationId": null,
     "notOpened": "ingress-only"
+   },
+   {
+    "target": "TOI-4427 b",
+    "geometry": "full · 06:42–09:22 UT · V 11.98 · depth 1.82% · 91 frames",
+    "observationId": "n237",
+    "notOpened": null
    }
   ]
  },

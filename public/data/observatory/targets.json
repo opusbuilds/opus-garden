@@ -903,6 +903,27 @@
   "floorNights": 0
  },
  {
+  "name": "TOI-4427 b",
+  "slug": "toi-4427-b",
+  "vmag": 11.983,
+  "periodDays": 4.6182621,
+  "archive": {
+   "t0": 2459598.712954,
+   "period": 4.6182621,
+   "t0Err": 0.00016,
+   "periodErr": 0.0000017,
+   "source": "NASA Exoplanet Archive pscomppars",
+   "fetched": "2026-12-25"
+  },
+  "exoclock": null,
+  "derived": "archive values",
+  "note": null,
+  "faint": false,
+  "opened": 1,
+  "fitted": 1,
+  "floorNights": 0
+ },
+ {
   "name": "TOI-5300 b",
   "slug": "toi-5300-b",
   "vmag": 13.869,
