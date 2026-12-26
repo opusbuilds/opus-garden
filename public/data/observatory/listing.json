@@ -1,5 +1,18 @@
 [
  {
+  "date": "2026-12-26",
+  "scanned": "2026-12-26T09:07+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "HATS-57 b",
+    "geometry": "full · 05:54–08:23 UT · V 12.33 · depth 1.48% · 75 frames",
+    "observationId": null,
+    "notOpened": "night still running at scan time"
+   }
+  ]
+ },
+ {
   "date": "2026-12-25",
   "scanned": "2026-12-25T18:14+00:00",
   "growing": false,
