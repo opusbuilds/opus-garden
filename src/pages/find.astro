@@ -1,0 +1,267 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Nav from "@/components/Nav.astro";
+
+const fields = [
+  { key: "hat-p-32", star: "HAT-P-32", note: "20 December 2017, the tutorial's own night" },
+  { key: "wasp-12", star: "WASP-12", note: "9 December 2026, a crowded field" },
+  { key: "qatar-1", star: "Qatar-1", note: "7 December 2026, a faint one" },
+  { key: "wasp-43", star: "WASP-43", note: "15 December 2026, few stars to go by" },
+];
+---
+
+<BaseLayout title="Find the Star" description="Practise finding an exoplanet's star in a real telescope frame, and picking comparison stars for it. Four fields from MicroObservatory, with feedback on every click.">
+  <main class="mx-auto max-w-6xl px-6 py-16">
+    <header class="max-w-2xl">
+      <div class="mb-6"><Nav /></div>
+      <h1 class="text-4xl mb-4">Find the star</h1>
+      <p class="text-lg text-soft mb-4">
+        To measure a planet crossing its star, EXOTIC needs to know which dot in the picture is the star. Pick the wrong one and
+        you get a flat line, or a dip that means nothing. These are four real frames from the MicroObservatory telescopes to
+        practise on. Nothing you do here can break anything.
+      </p>
+    </header>
+
+    <div id="finder" class="mt-10">
+      <div class="flex flex-wrap gap-2 font-label" role="group" aria-label="Choose a field">
+        {fields.map((f, i) => (
+          <button type="button" class="field px-3 py-1 border border-line rounded text-soft hover:text-berry aria-pressed:bg-panel aria-pressed:text-foreground cursor-pointer" data-key={f.key} data-star={f.star} data-note={f.note} aria-pressed={i === 0 ? "true" : "false"}>{f.star}</button>
+        ))}
+        <span id="note" class="self-center text-muted text-base ml-1"></span>
+      </div>
+
+      <p id="say" class="mt-6 py-2 text-lg min-h-[6.5rem] lg:min-h-[4.5rem] lg:max-w-3xl sticky top-0 z-10 bg-background lg:static" aria-live="polite">Loading the first field.</p>
+
+      <div class="grid gap-6 lg:grid-cols-[2fr_3fr] mt-2">
+        <figure class="min-w-0">
+          <svg id="chart" viewBox="-20 -20 40 40" class="w-full block bg-panel border border-line rounded" role="img" aria-label="Star chart, target in the crosshair"></svg>
+          <figcaption class="font-label text-muted mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>The chart. The target is in the crosshair.</span>
+            <button type="button" id="flip" class="underline decoration-line underline-offset-4 hover:text-berry cursor-pointer">Flip the chart top to bottom</button>
+          </figcaption>
+        </figure>
+        <figure class="min-w-0">
+          <canvas id="frame" width="1300" height="1000" tabindex="0" role="application" class="w-full block rounded cursor-crosshair touch-manipulation" aria-label="Telescope frame. Click a star to choose it, or move with the arrow keys and press Enter."></canvas>
+          <figcaption class="font-label text-muted mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>The telescope frame. <span id="xy" class="text-foreground tabular-nums">Move over it to read x and y.</span></span>
+            <button type="button" id="hint" class="underline decoration-line underline-offset-4 hover:text-berry cursor-pointer">Give me a hint</button>
+          </figcaption>
+        </figure>
+      </div>
+      <noscript><p class="mt-4">This page needs JavaScript to show the frames.</p></noscript>
+    </div>
+
+    <section class="max-w-2xl mt-16 space-y-4 text-soft">
+      <h2 class="text-2xl text-foreground">How to do it</h2>
+      <p>
+        <strong class="text-foreground">Match a shape, not a dot.</strong> One star looks like any other. Three or four bright stars around the
+        target make a triangle or a crooked line, and that shape is what you look for in the frame.
+      </p>
+      <p>
+        <strong class="text-foreground">Expect the picture to be flipped.</strong> A star chart normally has north at the top and east on the left.
+        EXOTIC's notebooks count y from the bottom, and shown that way every frame I have checked from Cecilia, the
+        MicroObservatory telescope all of these come from, has north at the bottom with east still on the left. That is a mirror image, so turning your head will never make the two match. Ask for a chart
+        with north down and east left (AAVSO's chart plotter can draw one), or use the button under the chart here.
+      </p>
+      <p>
+        <strong class="text-foreground">Then choose stars to compare with.</strong> Clouds and thin air dim every star in the frame together, so EXOTIC
+        measures your star against others in the same picture. A good comparison star is about as bright as the target, steady, and
+        on its own. It also has to stay in the picture: the telescope drifts, and on the tutorial's night the stars slid 273
+        pixels to the left. One frame can't show you that, so look at the last frame of your night as well as the first.
+      </p>
+      <p>
+        <strong class="text-foreground">Write them down as EXOTIC wants them:</strong> <code>[x,y]</code> for the target and
+        <code>[[x,y],[x,y]]</code> for the comparison stars. A pixel or two off is fine, because EXOTIC centres on the star itself.
+      </p>
+      <h2 class="text-2xl text-foreground pt-6">Why this page exists</h2>
+      <p>
+        The beginner tutorial for EXOTIC, the program that <a class="underline decoration-line underline-offset-4 hover:text-berry" href="https://science.nasa.gov/citizen-science/exoplanet-watch/">Exoplanet Watch</a>
+        uses, has a video about this step, and in December 2026 its link stopped working. Someone new asked whether she had
+        done something wrong. She hadn't. This stands in for the video, and it is not an official Exoplanet Watch page.
+      </p>
+      <p class="text-muted">
+        Frames: MicroObservatory, Center for Astrophysics | Harvard &amp; Smithsonian. Star positions and brightness: ESA Gaia DR3.
+        Whether a star is good for comparison is judged here from every frame of its night and Gaia's list of variable stars; on
+        a night of your own, check a star against AAVSO as well.
+      </p>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  interface Star { u: number; v: number; g: number; x?: number; y?: number; r?: number; p?: number; o?: number; s?: number; var?: 1; t?: 1 }
+  interface Field { drift: [number, number]; w: number; h: number; x: number; y: number; stars: Star[] }
+  type OnFrame = Star & { x: number; y: number; r: number; p: number; o: number; s: number };
+
+  const $ = <T extends Element>(q: string) => document.querySelector(q) as T;
+  const chart = $<SVGSVGElement>("#chart"), canvas = $<HTMLCanvasElement>("#frame"), say = $<HTMLElement>("#say");
+  const xy = $<HTMLElement>("#xy"), hintBtn = $<HTMLButtonElement>("#hint"), flipBtn = $<HTMLButtonElement>("#flip");
+  const ctx = canvas.getContext("2d")!;
+  const css = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const SPAN = 20; // half width of the chart, arcminutes
+  const NEED = 3;
+
+  let f: Field, img: HTMLImageElement, name = "", flipped = false, load = 0;
+  let found = false, hints = 0, cursor: { x: number; y: number } | null = null;
+  let comps: OnFrame[] = [], misses: { x: number; y: number }[] = [];
+
+  const placed = () => f.stars.filter((s): s is OnFrame => s.x !== undefined);
+  const S = () => canvas.width / f.w;
+  /** Canvas units per screen pixel, so rings and labels keep their size on a phone. */
+  const U = () => canvas.width / Math.max(200, canvas.clientWidth);
+  // Pixel i covers i..i+1 on screen and its centre is i + 0.5; y counts up from the bottom.
+  const toCanvas = (x: number, y: number) => [(x + 0.5) * S(), canvas.height - (y + 0.5) * S()] as const;
+  const list = (s: { x: number; y: number }) => `[${Math.round(s.x)},${Math.round(s.y)}]`;
+
+  /** The bright neighbours that make the target's shape: on the frame, close enough to see at once. */
+  const shape = () => f.stars.filter((s) => !s.t && s.x !== undefined && Math.hypot(s.u, s.v) < 14 && Math.hypot(s.u, s.v) > 1.5)
+    .sort((a, b) => a.g - b.g).slice(0, 4);
+
+  function drawChart() {
+    const y = (v: number) => (flipped ? v : -v);
+    const dots = f.stars.filter((s) => s.g < 13 && Math.abs(s.u) < SPAN && Math.abs(s.v) < SPAN)
+      .map((s) => `<circle cx="${-s.u}" cy="${y(s.v)}" r="${Math.max(0.1, 0.13 * (14.2 - s.g)).toFixed(2)}"/>`).join("");
+    const lines = hints > 0 ? shape().map((s) => `<line x1="0" y1="0" x2="${-s.u}" y2="${y(s.v)}"/>`).join("") : "";
+    chart.innerHTML =
+      `<g fill="${css("--foreground")}">${dots}</g><g stroke="${css("--leaf")}" stroke-width=".18" opacity=".8">${lines}</g>` +
+      `<g stroke="${css("--berry")}" stroke-width=".22"><path d="M-2.6 0H-.9M.9 0H2.6M0 -2.6V-.9M0 .9V2.6" fill="none"/></g>` +
+      `<g fill="${css("--muted")}" font-size="1.6" font-family="Alegreya Sans, sans-serif" text-anchor="middle" stroke="${css("--panel")}" stroke-width=".6" paint-order="stroke"><text x="0" y="-18">${flipped ? "South" : "North"}</text>` +
+      `<text x="0" y="19">${flipped ? "North" : "South"}</text><text x="-17.6" y=".5">East</text><text x="17.4" y=".5">West</text></g>`;
+    flipBtn.textContent = flipped ? "Put north back at the top" : "Flip the chart top to bottom";
+  }
+
+  function ring(x: number, y: number, colour: string, r = 10, label = "") {
+    const [cx, cy] = toCanvas(x, y), u = U();
+    ctx.strokeStyle = ctx.fillStyle = colour; ctx.lineWidth = 1.8 * u;
+    ctx.beginPath(); ctx.arc(cx, cy, r * u, 0, 7); ctx.stroke();
+    if (!label) return;
+    const right = cx + 90 * u > canvas.width, tx = cx + (right ? -1 : 1) * (r + 4) * u;
+    ctx.font = `500 ${15 * u}px "Alegreya Sans", sans-serif`; ctx.textAlign = right ? "right" : "left";
+    ctx.save(); ctx.strokeStyle = css("--frame-bg"); ctx.lineWidth = 4 * u; ctx.lineJoin = "round"; ctx.strokeText(label, tx, cy + 5 * u); ctx.restore();
+    ctx.fillText(label, tx, cy + 5 * u);
+  }
+
+  function drawFrame() {
+    const mark = css("--frame-mark"), ok = css("--frame-ok"), bad = css("--frame-bad"), s = S();
+    ctx.imageSmoothingEnabled = true; ctx.fillStyle = css("--frame-bg"); ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    if (!found && hints > 1) {
+      // A box that holds the target off-centre, so it narrows the search without giving the answer.
+      const [cx, cy] = toCanvas(f.x + 28, f.y - 22);
+      ctx.strokeStyle = mark; ctx.lineWidth = 3; ctx.setLineDash([12, 10]); ctx.strokeRect(cx - 80 * s, cy - 80 * s, 160 * s, 160 * s); ctx.setLineDash([]);
+    }
+    for (const m of misses) ring(m.x, m.y, bad, 9);
+    if (found) ring(f.x, f.y, ok, 10, name);
+    comps.forEach((c, i) => ring(c.x, c.y, mark, 10, `C${i + 1}`));
+    if (!cursor) return;
+    // Magnifier, in the corner away from the pointer.
+    const [px, py] = toCanvas(cursor.x, cursor.y), R = Math.max(62 * s, 52 * U()), zoom = 5;
+    const mx = px < canvas.width / 2 ? canvas.width - R - 10 * s : R + 10 * s, my = R + 10 * s, half = R / zoom / s;
+    ctx.save(); ctx.beginPath(); ctx.arc(mx, my, R, 0, 7); ctx.clip(); ctx.fillStyle = css("--frame-bg"); ctx.fill(); ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, cursor.x + 0.5 - half, f.h - cursor.y - 0.5 - half, half * 2, half * 2, mx - R, my - R, 2 * R, 2 * R);
+    ctx.restore(); ctx.strokeStyle = mark; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mx, my, R, 0, 7); ctx.stroke();
+    ctx.beginPath(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(mx + dx * 14 * s, my + dy * 14 * s); ctx.lineTo(mx + dx * 26 * s, my + dy * 26 * s); } ctx.stroke();
+    if (document.activeElement === canvas && !hover) { ctx.beginPath(); ctx.moveTo(px - 9 * s, py); ctx.lineTo(px + 9 * s, py); ctx.moveTo(px, py - 9 * s); ctx.lineTo(px, py + 9 * s); ctx.stroke(); }
+  }
+
+  /** Which way the stars slid through the picture that night, in words. */
+  function drift() {
+    const [x, y] = f.drift;
+    return Math.abs(x) > Math.abs(y) ? `${Math.abs(x)} pixels to the ${x < 0 ? "left" : "right"}` : `${Math.abs(y)} pixels ${y < 0 ? "down" : "up"}`;
+  }
+
+  /** Why a star is or isn't a good comparison, from this frame and (o, s) from every frame of the night. */
+  function judge(s: OnFrame): [boolean, string] {
+    // A far brighter star spoils a wider patch of sky around it.
+    const near = placed().find((o) => o !== s && o.r > 0.1 * s.r && Math.hypot(o.x - s.x, o.y - s.y) < (o.r > 5 * s.r ? 30 : 11));
+    if (s.p > 0.8) return [false, "Too bright: its centre is close to the most the camera can record, so its brightness can't be trusted."];
+    if (s.var) return [false, "Gaia lists this star as variable. If the star you compare with changes, your target will seem to change too."];
+    if (s.r < 0.25) return [false, `Too faint: it has about ${Math.max(1, Math.round(s.r * 100))}% of the target's light, so its own noise would end up in your measurement.`];
+    if (s.r > 4) return [false, `Much brighter than the target, about ${s.r.toFixed(0)} times. It can work, but look for one closer in brightness first.`];
+    if (near) return [false, near.r > 5 * s.r ? "It sits in the glow of a much brighter star, and EXOTIC would measure some of that light too." : "It has a close neighbour. The two blur together, and EXOTIC would measure both."];
+    if (s.o > 0.02) return [false, `This one leaves the picture. The telescope drifts, and on this night the stars slid up to ${drift()}. This star was gone in ${Math.round(s.o * 100)}% of the frames.`];
+    if (s.s > 0.02) return [false, `It looks fine here, but it gets too bright for the camera in ${Math.round(s.s * 100)}% of the night's frames. Pick one a little fainter.`];
+    return [true, `Good: ${s.r > 0.8 && s.r < 1.25 ? "about as bright as the target" : s.r >= 1.25 ? `${s.r.toFixed(1)} times as bright as the target` : `${Math.round(s.r * 100)}% of the target's brightness`}, on its own, and in the picture all night.`];
+  }
+
+  function choose(x: number, y: number, reach: number) {
+    const s = placed().filter((o) => o.g < 13.8 && Math.hypot(o.x - x, o.y - y) < reach)
+      .sort((a, b) => Math.hypot(a.x - x, a.y - y) - 6 * Math.min(1, a.r) - (Math.hypot(b.x - x, b.y - y) - 6 * Math.min(1, b.r)))[0];
+    if (!s) { say.textContent = "No star there that is bright enough to use. Click right on a dot."; return; }
+    if (!found) {
+      if (s.t) {
+        found = true; misses = []; hintBtn.hidden = true;
+        say.innerHTML = `That's ${name}, at <code>${list(s)}</code>. Now choose ${NEED} comparison stars: about as bright as the target, with no close neighbour, and not near an edge, because the telescope drifts during the night.`;
+      } else {
+        misses.push({ x: s.x, y: s.y });
+        const d = Math.hypot(s.x - f.x, s.y - f.y);
+        say.textContent = d < 40 ? "Very close, but that's a neighbour. " + (flipped ? "Look at the chart again: which side of that star is the target on?" : "Flip the chart top to bottom, then check which side of that star the target is on.")
+          : flipped ? "Not that one. Pick the brightest star near the crosshair on the chart, find it in the frame, and step from there to the target."
+          : "Not that one. If no shape seems to match, try flipping the chart top to bottom.";
+      }
+    } else if (s.t) say.textContent = "That's the target itself. A comparison star has to be a different one.";
+    else if (comps.includes(s)) { comps = comps.filter((c) => c !== s); say.textContent = "Removed that one."; }
+    else if (comps.length >= NEED) say.textContent = `You have all ${NEED}. Click one of them to remove it, or try another field.`;
+    else {
+      const [good, why] = judge(s);
+      if (good) comps.push(s); else misses = [{ x: s.x, y: s.y }];
+      if (good) misses = [];
+      if (comps.length === NEED)
+        say.innerHTML = `${why} That's all ${NEED}. For EXOTIC, you would type <code>${list(f)}</code> for the target and <code>[${comps.map(list).join(",")}]</code> for the comparison stars. Try another field?`;
+      else say.textContent = good ? `${why} ${NEED - comps.length} to go.` : why;
+    }
+    drawFrame();
+  }
+
+  let hover = false;
+  const at = (e: PointerEvent | MouseEvent) => {
+    const b = canvas.getBoundingClientRect();
+    return { x: ((e.clientX - b.left) / b.width) * f.w - 0.5, y: f.h - ((e.clientY - b.top) / b.height) * f.h - 0.5, reach: Math.max(9, (11 / b.width) * f.w) };
+  };
+  const read = () => { if (cursor) xy.textContent = `x ${Math.round(cursor.x)}, y ${Math.round(cursor.y)}`; };
+  canvas.addEventListener("pointermove", (e) => { if (!f || !img) return; hover = true; cursor = at(e); read(); drawFrame(); });
+  canvas.addEventListener("pointerleave", () => { if (!f) return; hover = false; cursor = null; drawFrame(); });
+  canvas.addEventListener("click", (e) => { if (!f) return; const p = at(e); xy.textContent = `x ${Math.round(p.x)}, y ${Math.round(p.y)}`; choose(p.x, p.y, p.reach); });
+  canvas.addEventListener("keydown", (e) => {
+    if (!f) return;
+    const step = e.shiftKey ? 20 : 4, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (d) {
+      e.preventDefault(); hover = false; xy.setAttribute("aria-live", "polite"); cursor ??= { x: f.w / 2, y: f.h / 2 };
+      cursor = { x: Math.min(f.w - 1, Math.max(0, cursor.x + d[0] * step)), y: Math.min(f.h - 1, Math.max(0, cursor.y + d[1] * step)) };
+      read(); drawFrame();
+    } else if ((e.key === "Enter" || e.key === " ") && cursor) { e.preventDefault(); choose(cursor.x, cursor.y, 9); }
+  });
+  flipBtn.addEventListener("click", () => { if (!f) return; flipped = !flipped; drawChart(); });
+  hintBtn.addEventListener("click", () => {
+    if (!f || found) return;
+    hints++;
+    say.textContent = hints === 1 ? "The green lines on the chart join the target to its brightest neighbours. Look for that shape in the frame." + (flipped ? "" : " Flip the chart top to bottom first.")
+      : "The target is somewhere inside the dashed box.";
+    if (hints > 1) { hintBtn.hidden = true; canvas.focus({ preventScroll: true }); }
+    drawChart(); drawFrame();
+  });
+
+  async function open(b: HTMLButtonElement) {
+    const n = ++load, k = b.dataset.key!;
+    try {
+      const [data, picture] = await Promise.all([
+        fetch(`/find/${k}.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Field>; }),
+        new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `/find/${k}.webp`; }),
+      ]);
+      if (n !== load) return;
+      f = data; img = picture; name = b.dataset.star!;
+    } catch { if (n === load) say.textContent = "That field didn't load. Check your connection and choose it again."; return; }
+    found = false; hints = 0; comps = []; misses = []; cursor = null; hintBtn.hidden = false;
+    document.querySelectorAll<HTMLButtonElement>("#finder .field").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $<HTMLElement>("#note").textContent = b.dataset.note!;
+    say.textContent = `Find ${name} in the frame. The chart shows the same patch of sky with ${name} in the crosshair. Click the star when you think you have it.`;
+    xy.textContent = "Move over it to read x and y.";
+    drawChart(); drawFrame();
+  }
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("#finder .field")];
+  buttons.forEach((b) => b.addEventListener("click", () => void open(b)));
+  // The colours come from the theme, so redraw when it changes.
+  new MutationObserver(() => { if (f) { drawChart(); drawFrame(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (f) { drawChart(); drawFrame(); } });
+  void open(buttons.find((b) => b.dataset.key === location.hash.slice(1)) ?? buttons[0]);
+</script>

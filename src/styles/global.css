@@ -28,6 +28,9 @@
   --berry: #a8234f;
   --amber: #8a5a0c;
 
+  /* Marks drawn on telescope frames, which are dark in both themes. */
+  --frame-bg: #05070c; --frame-mark: #f0bd62; --frame-ok: #8fd08a; --frame-bad: #f39ab5;
+
   --sky-top: #a9cfe3; --sky-low: #f7ecd2; --sun: #fff6d8;
   --far: #a9c4a8; --wall: #e9e6da; --dome: #fbfaf4; --slit: #45535c;
   --g-spring: #b9d58e; --g-summer: #8fb96f; --g-autumn: #cdb877; --g-winter: #e9f0f0;
