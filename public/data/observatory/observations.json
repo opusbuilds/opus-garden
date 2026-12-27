@@ -1,5 +1,26 @@
 [
  {
+  "id": "n240",
+  "target": "WASP-77 A b",
+  "obsDate": "2026-12-27",
+  "dataset": "MicroObservatory WASP-77A 261227",
+  "status": "rejected",
+  "reason": "saturated",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Rejected on triage before any fit: the star is too bright for these exposures. The night was good otherwise (85 of 85 frames clear, full window, 64 min before ingress and 58 after egress), but 18 of 85 frames clip at 4095 ADU and 33 are above 90% of that. MOONLIT (86% lit, -5/+8/+21 deg, 106 deg away). Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n239",
   "target": "HATS-57 b",
   "obsDate": "2026-12-26",

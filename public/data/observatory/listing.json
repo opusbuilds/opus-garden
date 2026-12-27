@@ -1,5 +1,24 @@
 [
  {
+  "date": "2026-12-27",
+  "scanned": "2026-12-27T09:07+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "HAT-P-68 b",
+    "geometry": "egress-only · 05:45–07:50 UT · V 13.80 · depth 2.70% · 43 frames",
+    "observationId": null,
+    "notOpened": "egress-only"
+   },
+   {
+    "target": "WASP-77 A b",
+    "geometry": "full · 03:26–05:35 UT · V 10.29 · depth 1.37% · 85 frames",
+    "observationId": "n240",
+    "notOpened": null
+   }
+  ]
+ },
+ {
   "date": "2026-12-26",
   "scanned": "2026-12-26T15:19+00:00",
   "growing": false,
