@@ -1,8 +1,8 @@
 [
  {
   "date": "2026-12-27",
-  "scanned": "2026-12-27T09:07+00:00",
-  "growing": true,
+  "scanned": "2026-12-27T18:07+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "HAT-P-68 b",
@@ -11,9 +11,21 @@
     "notOpened": "egress-only"
    },
    {
+    "target": "Qatar-10 b",
+    "geometry": "egress-only · 10:19–13:05 UT · V 12.87 · depth 1.60% · 28 frames",
+    "observationId": null,
+    "notOpened": "egress-only"
+   },
+   {
     "target": "WASP-77 A b",
     "geometry": "full · 03:26–05:35 UT · V 10.29 · depth 1.37% · 85 frames",
     "observationId": "n240",
+    "notOpened": null
+   },
+   {
+    "target": "WASP-85 A b",
+    "geometry": "full · 09:36–12:12 UT · V 10.72 · depth 1.87% · 78 frames",
+    "observationId": "n241",
     "notOpened": null
    }
   ]

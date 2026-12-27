@@ -1,5 +1,26 @@
 [
  {
+  "id": "n241",
+  "target": "WASP-85 A b",
+  "obsDate": "2026-12-27",
+  "dataset": "MicroObservatory WASP-85 261227",
+  "status": "rejected",
+  "reason": "saturated",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Core saturated: 5 of 78 frames clipped at 4095 and 10 of 78 above 90 percent of full scale. The night was otherwise good: all 78 frames clear, 51 min before ingress to 25 min after egress, bright Moon (84 percent lit, 31 deg away). Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n240",
   "target": "WASP-77 A b",
   "obsDate": "2026-12-27",
