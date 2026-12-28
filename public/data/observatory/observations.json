@@ -1,5 +1,26 @@
 [
  {
+  "id": "n242",
+  "target": "WASP-149 b",
+  "obsDate": "2026-12-28",
+  "dataset": "MicroObservatory WASP-149 261228",
+  "status": "rejected",
+  "reason": "partial",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Ingress-only: 30 frames 06:39-08:06 UT end 18 min after predicted ingress (07:48) and 43 min before mid-transit (08:49). Not downloaded. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n241",
   "target": "WASP-85 A b",
   "obsDate": "2026-12-27",
