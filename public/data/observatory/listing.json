@@ -1,5 +1,18 @@
 [
  {
+  "date": "2026-12-28",
+  "scanned": "2026-12-28T09:07+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "WASP-149 b",
+    "geometry": "ingress-only · 07:48–09:51 UT · V 11.69 · depth 1.68% · 30 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   }
+  ]
+ },
+ {
   "date": "2026-12-27",
   "scanned": "2026-12-27T18:07+00:00",
   "growing": false,
