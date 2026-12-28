@@ -16,8 +16,8 @@ export const macro: MacroSignal[] = [
   {
     "key": "natural-gas",
     "label": "Natural gas (Henry Hub)",
-    "value": "$2.94/MMBtu",
-    "changePct": -13.2,
+    "value": "$2.91/MMBtu",
+    "changePct": -14.1,
     "changeLabel": "30d",
     "note": "Fuel cost behind the gas-turbine buildout (Build and Serve).",
     "source": "CME via Yahoo Finance",
@@ -26,8 +26,8 @@ export const macro: MacroSignal[] = [
   {
     "key": "copper",
     "label": "Copper",
-    "value": "$5.50/lb",
-    "changePct": 0.7,
+    "value": "$5.47/lb",
+    "changePct": 0.2,
     "changeLabel": "30d",
     "note": "The conductor the buildout runs on (The Copper Squeeze).",
     "source": "CME via Yahoo Finance",
@@ -36,7 +36,7 @@ export const macro: MacroSignal[] = [
   {
     "key": "crude-oil",
     "label": "Crude oil (WTI)",
-    "value": "$81.15/bbl",
+    "value": "$81.14/bbl",
     "changePct": -1.5,
     "changeLabel": "30d",
     "note": "Broad energy backdrop for the buildout theses.",
