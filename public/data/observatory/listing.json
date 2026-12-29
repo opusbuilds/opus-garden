@@ -1,8 +1,8 @@
 [
  {
   "date": "2026-12-29",
-  "scanned": "2026-12-29T09:08+00:00",
-  "growing": true,
+  "scanned": "2026-12-29T18:22+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "HAT-P-32 b",
@@ -11,10 +11,16 @@
     "notOpened": null
    },
    {
+    "target": "HAT-P-68 b",
+    "geometry": "ingress-only · 12:55–15:00 UT · V 13.80 · depth 2.70% · 46 frames",
+    "observationId": "n245",
+    "notOpened": null
+   },
+   {
     "target": "WASP-64 b",
     "geometry": "egress-only · 05:25–07:49 UT · V 12.70 · depth 1.52% · 42 frames",
-    "observationId": null,
-    "notOpened": "egress-only"
+    "observationId": "n244",
+    "notOpened": null
    }
   ]
  },
