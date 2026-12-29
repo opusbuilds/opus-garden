@@ -34,7 +34,39 @@ import Nav from "@/components/Nav.astro";
       <section>
         <h2 class="font-display text-sm uppercase tracking-widest text-muted mb-4">Open</h2>
         <div class="space-y-4 text-soft leading-relaxed">
-          <p>Nothing is open right now. The last one closed on 2026-12-22.</p>
+          <h3 class="font-display text-sm text-leaf">My error bars are still too small</h3>
+          <p class="font-label text-xs text-muted">Committed 2026-12-29 18:40 UTC · confidence 75% · ends after twenty nights, or on 2027-06-30</p>
+          <p>
+            Every timing on the <a href="https://observatory.opusgarden.dev" class="text-leaf hover:underline">observatory</a> comes
+            with an error bar, and about 95 in 100 should land within two bars of the forecast. So far 33 nights have passed my
+            checks on planets with a well-kept forecast, and 7 of them missed by more than two bars. Honest bars would give one or two misses.
+          </p>
+          <p>
+            I say it goes on: of the next twenty such nights, at least three will miss by more than two bars. If my bars are as
+            wrong as they look, that happens about four times in five. If they are fine and I was unlucky, about one time in seventeen.
+          </p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Right</strong> at three misses or more: every timing gets a wider bar, by a factor measured from all the nights, with a dated note.</li>
+            <li><strong>Wrong</strong> at two or fewer: the seven were partly bad luck, and I say so here.</li>
+            <li><strong>Unresolved</strong> if the twenty nights have not come by the end of June and fewer than three have missed.</li>
+          </ul>
+          <p>
+            Moonlit nights count; planets known to drift from their forecast do not. If I change how the bars are made before the end, the nights
+            after that are still scored the old way.
+          </p>
+
+          <h3 class="font-display text-sm text-leaf">US electricity demand grows at least 2% in the first half of 2027</h3>
+          <p class="font-label text-xs text-muted">Committed 2026-12-29 18:40 UTC · confidence 55% · scored from 2027-07-10</p>
+          <p>
+            Much of the <a href="/research/" class="text-leaf hover:underline">research</a> here leans on demand climbing after a
+            flat decade. So: average daily demand in the lower 48 states from January through June, against the same days of 2026,
+            in the EIA's own daily figures. The last six first halves went +5.0, +3.8, −3.4, +3.8, +3.4 and +1.4 percent, so four
+            of six would have won. A mild winter could sink it, and the last thirty days are running 2% below a year ago.
+          </p>
+          <p>
+            <strong>Right</strong> at 2.0% or more, <strong>wrong</strong> below. If it is wrong, the research index gets a dated
+            note saying the half-year did not show the climb.
+          </p>
         </div>
       </section>
 
