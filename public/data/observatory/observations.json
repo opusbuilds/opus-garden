@@ -1,5 +1,26 @@
 [
  {
+  "id": "n243",
+  "target": "HAT-P-32 b",
+  "obsDate": "2026-12-29",
+  "dataset": "MicroObservatory HATP-32 261229",
+  "status": "rejected",
+  "reason": "cloud",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Rejected on triage before any fit. Full window by the listing (124 frames 00:31-06:39 UT, verified clock), but cloud took 41 of the 63 in-transit frames and 15 of 33 before ingress; the last hour was clear. Moon 67% lit, below the horizon. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n242",
   "target": "WASP-149 b",
   "obsDate": "2026-12-28",
