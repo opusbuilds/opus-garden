@@ -1,7 +1,26 @@
 [
  {
+  "date": "2026-12-30",
+  "scanned": "2026-12-30T09:07+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "TOI-2886 b",
+    "geometry": "ingress-only · 06:31–09:18 UT · V 12.27 · depth 1.81% · 74 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   },
+   {
+    "target": "TOI-5300 b",
+    "geometry": "full · 01:05–03:27 UT · V 13.87 · depth 1.93% · 76 frames",
+    "observationId": null,
+    "notOpened": "under the floor by magnitude"
+   }
+  ]
+ },
+ {
   "date": "2026-12-29",
-  "scanned": "2026-12-29T18:36+00:00",
+  "scanned": "2026-12-30T09:07+00:00",
   "growing": false,
   "entries": [
    {
@@ -14,6 +33,12 @@
     "target": "HAT-P-68 b",
     "geometry": "ingress-only · 12:55–15:00 UT · V 13.80 · depth 2.70% · 46 frames",
     "observationId": "n245",
+    "notOpened": null
+   },
+   {
+    "target": "TOI-2989 b",
+    "geometry": "egress-only · 08:01–10:42 UT · V 13.86 · depth 2.31% · 58 frames",
+    "observationId": "n246",
     "notOpened": null
    },
    {

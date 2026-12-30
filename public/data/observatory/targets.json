@@ -763,8 +763,8 @@
   "floorNights": 0
  },
  {
-  "name": "TOI-2040.01",
-  "slug": "toi-2040-01",
+  "name": "TOI-2040 b",
+  "slug": "toi-2040-b",
   "vmag": null,
   "periodDays": null,
   "archive": {
@@ -882,10 +882,10 @@
   "floorNights": 0
  },
  {
-  "name": "TOI-2989.01",
-  "slug": "toi-2989-01",
-  "vmag": null,
-  "periodDays": null,
+  "name": "TOI-2989 b",
+  "slug": "toi-2989-b",
+  "vmag": 13.859,
+  "periodDays": 3.122832,
   "archive": {
    "t0": null,
    "period": null,
@@ -897,7 +897,7 @@
   "exoclock": null,
   "derived": "Rp/Rs derived when the archive row lacks it; a/Rs by Kepler III when it lacks that",
   "note": null,
-  "faint": false,
+  "faint": true,
   "opened": 1,
   "fitted": 0,
   "floorNights": 0

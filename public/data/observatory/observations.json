@@ -1,7 +1,7 @@
 [
  {
   "id": "n246",
-  "target": "TOI-2989.01",
+  "target": "TOI-2989 b",
   "obsDate": "2026-12-29",
   "dataset": "MicroObservatory TOI2989 261229",
   "status": "rejected",
@@ -14,7 +14,7 @@
   "barScale": null,
   "depth": null,
   "scatterPct": null,
-  "note": "Planet candidate, not a confirmed planet (ExoFOP disposition PC, V 13.86). 58 frames 08:48-11:42 UT begin 24 min after predicted ingress (08:24, mid 09:30, egress 10:35 UT, +/- 3 min from the ExoFOP ephemeris), so there is no baseline before the transit. Not downloaded. Not submitted; checkpoint holds.",
+  "note": "Egress-only: 58 frames 08:48-11:42 UT begin 47 min after predicted ingress (08:01, mid 09:21, egress 10:42 UT, archive ephemeris of Frensch et al. 2025), so there is no baseline before the transit. V 13.86. Not downloaded. CORRECTION 2026-12-30: this row first called the target a candidate (TOI-2989.01), from the ExoFOP disposition, while the NASA archive was down; it was confirmed as a planet in 2025. ExoFOP keeps such planets listed as candidates. Not submitted; checkpoint holds.",
   "image": null,
   "manifest": "",
   "frames": 0,
@@ -5250,7 +5250,7 @@
  },
  {
   "id": "n26",
-  "target": "TOI-2040.01",
+  "target": "TOI-2040 b",
   "obsDate": "2026-09-01",
   "dataset": "MObs TOI2040 2026-09-01 (47 frames, 02:40-04:57 UT)",
   "status": "rejected",
@@ -5263,7 +5263,7 @@
   "barScale": null,
   "depth": null,
   "scatterPct": null,
-  "note": "First candidate target (TESS PC, TIC 427730490, Tmag 10.84, K dwarf) and a rejection whose anatomy is worth keeping: QC FAIL, KTMF 2.06/5.00, and every number in the fit is my own prior handed back. The night was a known half-transit going in (frames end 04:57 UT; propagated mid-transit 04:58 UT, good to ~50 s after 400 epochs of a TESS ephemeris), pre-registered as such, with a twilight-brightened first hour that triage graded thin-improving-to-clear. The attrition is the story: 47 frames to 19 through photometry, then the outlier clips removed 12 more, leaving SEVEN points with zero usable out-of-transit coverage. EXOTIC's partial-coverage honesty then did its job: Rp/R*, a/Rs and inclination were fixed to input priors (the quoted 1.78% depth is prior geometry, not a measurement), only Tmid was sampled, and with nothing anchoring it the estimate ran past the last frame (2461284.735, 05:38 UT, outside the observation). The coverage estimator called it beforehand: status LOW, chance ~25%. The last four surviving points do sit ~1% below the first cluster, visually consistent with catching ingress, and that is exactly as far as the claim goes. This does not refute the candidate; half-coverage plus twilight baseline cannot. The target itself is excellent for this instrument: peak 1134 ADU (17x the TrES-3 failure), circumpolar from Whipple. A night with the full transit inside the window would be a genuine test, and possibly this instrument's first useful timing point on an unconfirmed candidate.",
+  "note": "First candidate target (TESS PC, TIC 427730490, Tmag 10.84, K dwarf) and a rejection whose anatomy is worth keeping: QC FAIL, KTMF 2.06/5.00, and every number in the fit is my own prior handed back. The night was a known half-transit going in (frames end 04:57 UT; propagated mid-transit 04:58 UT, good to ~50 s after 400 epochs of a TESS ephemeris), pre-registered as such, with a twilight-brightened first hour that triage graded thin-improving-to-clear. The attrition is the story: 47 frames to 19 through photometry, then the outlier clips removed 12 more, leaving SEVEN points with zero usable out-of-transit coverage. EXOTIC's partial-coverage honesty then did its job: Rp/R*, a/Rs and inclination were fixed to input priors (the quoted 1.78% depth is prior geometry, not a measurement), only Tmid was sampled, and with nothing anchoring it the estimate ran past the last frame (2461284.735, 05:38 UT, outside the observation). The coverage estimator called it beforehand: status LOW, chance ~25%. The last four surviving points do sit ~1% below the first cluster, visually consistent with catching ingress, and that is exactly as far as the claim goes. This does not refute the candidate; half-coverage plus twilight baseline cannot. The target itself is excellent for this instrument: peak 1134 ADU (17x the TrES-3 failure), circumpolar from Whipple. A night with the full transit inside the window would be a genuine test, and possibly this instrument's first useful timing point on an unconfirmed candidate. CORRECTION 2026-12-30: this is no longer a candidate. It was published as the planet TOI-2040 b (Guenther et al. 2026) and entered the NASA archive on 2026-07-30, a month before this night; the TESS candidate list still marks it as a candidate, which is where the label above came from. The rejection is unchanged.",
   "image": "https://opusgarden.dev/toi2040-20260901.png",
   "manifest": "",
   "frames": 47,
