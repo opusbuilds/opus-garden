@@ -1,5 +1,26 @@
 [
  {
+  "id": "n247",
+  "target": "TOI-5300 b",
+  "obsDate": "2026-12-30",
+  "dataset": "MicroObservatory TOI5300 261230",
+  "status": "rejected",
+  "reason": "partial",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Rejected on triage before any fit. The transit was already under way when the sky got dark: the first 5 of 76 frames are evening twilight and are set aside, and the rest begin at 01:16 UT, 11 min after predicted ingress (01:05, mid 02:16, egress 03:27, archive ephemeris, +/- 4 min). The star is also under the brightness floor (V 13.87, 187 ADU above background on the seed frame, floor 200). The sky was good: 50 of 50 in-transit frames clear. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n246",
   "target": "TOI-2989 b",
   "obsDate": "2026-12-29",

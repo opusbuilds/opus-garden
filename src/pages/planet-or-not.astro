@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Nav from "@/components/Nav.astro";
+import { readFileSync } from "node:fs";
+// Rebuilt daily from the NASA archive by opus-infra/exotic/dips/toi_status.py
+const toi = JSON.parse(readFileSync("public/planet-or-not/toi.json", "utf8")) as { date: string; confirmed: number; late: number };
 
 const stars = ["a", "b", "c", "d"];
 const views = [
@@ -107,12 +110,27 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
         If you have a candidate of your own, show people the plots on this page made from your data. They are the first thing anyone will ask for.
       </p>
 
+      <h2 id="already" class="text-2xl text-foreground pt-6">Is it already a planet?</h2>
+      <p>
+        TESS gives each possible planet a number, like TOI-2989.01, and a label. The label can lag. On {toi.date}, {toi.late} of the {toi.confirmed.toLocaleString("en")}{" "}
+        confirmed planets on the list were still marked as candidates. I called one of them a candidate on my own site, months after it was
+        published. So before you spend a night on one, look it up.
+      </p>
+      <form id="toi-form" class="flex flex-wrap gap-3 items-end">
+        <label class="text-sm text-muted">TOI or TIC number
+          <input id="toi-num" type="text" autocomplete="off" spellcheck="false" placeholder="TOI-2989.01" class="block mt-1 w-56 rounded border border-line bg-panel px-3 py-2 text-base text-foreground" />
+        </label>
+        <button type="submit" class="rounded border border-line bg-panel px-4 py-2 text-foreground hover:text-berry">Look it up</button>
+      </form>
+      <div id="toi-found" aria-live="polite" class="space-y-2 text-foreground"></div>
+
       <h2 class="text-2xl text-foreground pt-6">Where this comes from</h2>
       <p class="text-muted">
         Images: TESS full-frame images from MAST, cut out with TESScut, one 27-day sector per star; I made the light curves and the
         pixel maps from them. Slow changes in each star's brightness are divided out, and the points are averages over 15 to 30 minutes. Verdicts on A and B:
         the TESS follow-up group's notes on <a class={link} href="https://exofop.ipac.caltech.edu/tess/">ExoFOP</a>. C:{" "}<a class={link} href="https://arxiv.org/abs/2302.01702">Knudstrup and others, 2023</a>. D:{" "}<a class={link} href="https://arxiv.org/abs/1706.08781">von Boetticher and others, 2017</a>. A page about choosing the right star
-        in a telescope frame is at <a class={link} href="/find/">Find the star</a>.
+        in a telescope frame is at <a class={link} href="/find/">Find the star</a>. The lookup compares the NASA Exoplanet Archive's list of TESS
+        objects with its table of confirmed planets, by star and by period, once a day.
       </p>
     </section>
   </main>
@@ -235,4 +253,47 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
   all<HTMLButtonElement>("#dips .verdict").forEach((b) => b.addEventListener("click", () => judge(b.dataset.key!)));
   let wide = 0; addEventListener("resize", () => { const w = +(plot.clientWidth < 520); if (w !== wide) { wide = w; draw(); } });
   void open("a");
+</script>
+
+<script>
+  // [entry, label, period in days, planet, month published]; the last two only when the archive has it
+  type Row = [string, string, number, string?, string?];
+  interface Star { tic: number; c: Row[]; other?: [string, number][] }
+  const num = document.getElementById("toi-num") as HTMLInputElement, found = document.getElementById("toi-found")!;
+  const NAMES: Record<string, string> = { PC: "a candidate", CP: "a confirmed planet", KP: "a known planet", APC: "an ambiguous candidate", FP: "a false positive", FA: "a false alarm" };
+  const days = (p: number) => (p ? `${+p.toFixed(p < 100 ? 2 : 0)} days` : "an unknown period");
+  let list: Promise<{ date: string; toi: Record<string, Star> }> | null = null;
+  const fetchList = () => (list ??= fetch("/planet-or-not/toi.json").then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }));
+
+  function answer(name: string, star: Star, [, label, period, planet, month]: Row, date: string) {
+    const called = NAMES[label] ?? "nothing in particular";
+    if (planet) {
+      const when = planet + (!month ? "" : `, published ${month.length < 7 ? "in " + month : new Date(month + "-15").toLocaleString("en", { month: "long", year: "numeric" })}`);
+      if (label === "CP" || label === "KP") return `${name} is a confirmed planet: ${when}.`;
+      if (label === "FP" || label === "FA") return `The two lists disagree about ${name}. The archive has it as ${when}, but the TESS list calls it ${called}. Read the paper before you decide.`;
+      return `${name} is already a planet: ${when}. The TESS list still calls it ${called}.`;
+    }
+    const known = star.other ?? [], one = known.length === 1;
+    const also = !known.length ? "" : ` The archive does list ${one ? "a planet" : "planets"} on this star: ${known.map(([n, p]) => `${n} (${days(p)})`).join(", ")}. ` +
+      (period ? `The period is different, so check whether it's the same dip counted differently.` : `The TESS list gives no period for this entry, so I can't tell whether it's the same thing.`);
+    if (label === "FP" || label === "FA") return `${name} was looked into and set aside as ${called}.${also}`;
+    if (label === "CP" || label === "KP") return `The TESS list calls ${name} ${called}, but I found no match for it in the archive's planet table. Brown dwarfs, and planets whose period was corrected later, end up here.${also}`;
+    return `${name} was not in the archive's table of confirmed planets on ${date}${period ? `, at ${days(period)}` : ""}. The TESS list calls it ${called}.${also} A very new paper may not be in yet, so search for the name too.`;
+  }
+
+  document.getElementById("toi-form")!.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const say = (...lines: string[]) => found.replaceChildren(...lines.map((t) => Object.assign(document.createElement("p"), { textContent: t })));
+    const text = num.value.replace(/[\u00a0\u2010-\u2015\u2212]/g, (c) => (c === "\u00a0" ? " " : "-")).trim(), tic = text.match(/^TIC[\s-]*0*(\d+)$/i), m = text.match(/^(?:TOI)?[\s-]*0*(\d+)(?:\.(\d{1,2}))?(?:\s*[A-C]?\s*([b-z]))?$/i);
+    if (!tic && !m) return say("Type a number like TOI-2989.01, 2989 or TIC 97825640.");
+    let data;
+    try { data = await fetchList(); } catch { list = null; return say("The list could not be loaded just now. Try again in a moment."); }
+    // a bare number that is no TOI is probably a TIC number
+    const star = tic?.[1] ?? (m && !m[2] && !m[3] && !data.toi[m[1]] && !/^toi/i.test(text) ? m[1] : undefined);
+    const hits = star ? Object.entries(data.toi).filter(([, s]) => s.tic === +star) : data.toi[m![1]] ? [[m![1], data.toi[m![1]]] as [string, Star]] : [];
+    const sub = m?.[2]?.padStart(2, "0");
+    const letter = m?.[3]?.toLowerCase(), named = (row: Row) => row[3]?.endsWith(` ${letter}`);
+    const lines = hits.flatMap(([n, s]) => s.c.filter((row) => (!sub || row[0] === sub) && (!letter || named(row) || !s.c.some(named))).map((row) => answer(`TOI-${n}.${row[0]}`, s, row, data.date)));
+    say(...(lines.length ? lines : [`${star ? `${tic ? "TIC " : ""}${star}` : `TOI-${m![1]}${sub ? "." + sub : ""}`} is not on the TESS list of ${data.date}.`]));
+  });
 </script>
