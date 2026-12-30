@@ -5,44 +5,51 @@ import { readFileSync } from "node:fs";
 // Rebuilt daily from the NASA archive by opus-infra/exotic/dips/toi_status.py
 const toi = JSON.parse(readFileSync("public/planet-or-not/toi.json", "utf8")) as { date: string; confirmed: number; late: number };
 
-const stars = ["a", "b", "c", "d"];
+const rounds = [{ name: "Start here", stars: ["a", "b", "c", "d"] }, { name: "Six more", stars: ["e", "f", "g", "h", "i", "j"] }];
 const views = [
   { key: "curve", label: "The whole month" },
   { key: "all", label: "All dips together" },
   { key: "odd", label: "Odd against even" },
   { key: "half", label: "Halfway round" },
   { key: "pix", label: "Where the light went" },
+  { key: "big", label: "How big, how hot" },
 ];
 const verdicts = [
   { key: "planet", label: "It's a planet" },
   { key: "pair", label: "Two stars, eclipsing" },
   { key: "near", label: "The dip is on another star" },
+  { key: "none", label: "No star got fainter" },
   { key: "open", label: "Passes everything here" },
 ];
 const link = "underline decoration-line underline-offset-4 hover:text-berry";
 ---
 
-<BaseLayout title="Planet or Not?" description="Four real dips from NASA's TESS telescope, each about the size a planet would make. Run the standard checks on them and decide which are planets.">
+<BaseLayout title="Planet or Not?" description="Ten real dips from NASA's TESS telescope, all once flagged as possible planets. Run the standard checks on them and decide which are planets.">
   <main class="mx-auto max-w-6xl px-6 py-16">
     <header class="max-w-2xl">
       <div class="mb-6"><Nav /></div>
       <h1 class="text-4xl mb-4">Planet or not?</h1>
       <p class="text-lg text-soft mb-4">
         A star gets a little fainter, then recovers, and does it again a few days later. That is what a planet passing in front of
-        its star looks like. Other things look like it too. Here are four real stars seen by NASA's TESS telescope. All four
+        its star looks like. Other things look like it too. Here are ten real stars seen by NASA's TESS telescope. All ten
         were flagged as possible planets. Look at each one, run the checks, and give your verdict.
       </p>
     </header>
 
     <div id="dips" class="mt-8">
       <div class="flex flex-wrap items-center gap-2 font-label" role="group" aria-label="Choose a star">
-        {stars.map((s, i) => (
-          <button type="button" class="star px-3 py-1 border border-line rounded text-soft hover:text-berry aria-pressed:bg-panel aria-pressed:text-foreground cursor-pointer" data-key={s} aria-pressed={i === 0 ? "true" : "false"}>Star {s.toUpperCase()}</button>
+        {rounds.map((r) => (
+          <div class="flex flex-wrap items-center gap-2 mr-4">
+            <span class="text-muted">{r.name}</span>
+            {r.stars.map((s) => (
+              <button type="button" class="star px-3 py-1 border border-line rounded text-soft hover:text-berry aria-pressed:bg-panel aria-pressed:text-foreground cursor-pointer" data-key={s} aria-label={`Star ${s.toUpperCase()}`} aria-pressed={s === "a" ? "true" : "false"}>{s.toUpperCase()}</button>
+            ))}
+          </div>
         ))}
-        <span id="facts" class="text-muted text-base ml-1"></span>
       </div>
+      <p id="facts" class="font-label text-muted mt-4 min-h-[1.5rem]"></p>
 
-      <div class="flex flex-wrap gap-x-5 gap-y-2 mt-6 font-label" role="group" aria-label="Choose a check">
+      <div class="flex flex-wrap gap-x-5 gap-y-2 mt-2 font-label" role="group" aria-label="Choose a check">
         {views.map((v) => (
           <button type="button" class="view py-1 border-b-2 border-transparent text-muted hover:text-berry aria-pressed:border-leaf aria-pressed:text-foreground cursor-pointer" data-key={v.key} aria-pressed={v.key === "curve" ? "true" : "false"}>{v.label}</button>
         ))}
@@ -101,7 +108,14 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
       <p>
         <strong class="text-foreground">Where the light went.</strong> A TESS pixel covers 21 arcseconds of sky, enough for several stars.
         Subtract the pictures taken during the dips from the ones taken just before and after, and what is left is
-        the light that disappeared, in the place it disappeared from.
+        the light that disappeared, in the place it disappeared from. If the picture only blurred for a while, the middle pixels lose
+        light and the ones around them gain it. Then the dip fades when you add up a wider patch, and no star did anything.
+      </p>
+      <p>
+        <strong class="text-foreground">How big, how hot.</strong> The depth of the dip and the size of the star give the size of whatever crosses it.
+        The widest planets known are about twice as wide as Jupiter. The dip halfway round gives its heat: the deeper it is next to the main
+        one, the brighter the thing's own surface. A planet very close to its star does glow, so a small dip halfway round doesn't
+        rule one out. What rules it out is glowing hotter than its star could ever make it.
       </p>
       <p>
         <strong class="text-foreground">What comes after.</strong> A dip that passes everything here is a candidate, which is a real thing to have
@@ -126,9 +140,12 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
 
       <h2 class="text-2xl text-foreground pt-6">Where this comes from</h2>
       <p class="text-muted">
-        Images: TESS full-frame images from MAST, cut out with TESScut, one 27-day sector per star; I made the light curves and the
-        pixel maps from them. Slow changes in each star's brightness are divided out, and the points are averages over 15 to 30 minutes. Verdicts on A and B:
-        the TESS follow-up group's notes on <a class={link} href="https://exofop.ipac.caltech.edu/tess/">ExoFOP</a>. C:{" "}<a class={link} href="https://arxiv.org/abs/2302.01702">Knudstrup and others, 2023</a>. D:{" "}<a class={link} href="https://arxiv.org/abs/1706.08781">von Boetticher and others, 2017</a>. A page about choosing the right star
+        Images: TESS full-frame images from MAST, cut out with TESScut, one sector of about 27 days per star; I made the light curves and the
+        pixel maps from them. Slow changes in each star's brightness are divided out, and the points are averages over 15 to 30 minutes. Sizes
+        and temperatures are rough: star sizes from the TESS list, both surfaces treated as perfect black bodies, and the most a star could
+        heat something to assumes a black day side that passes no heat round to the night. Verdicts on A, B, E, F, H and I:
+        the TESS follow-up group's notes on <a class={link} href="https://exofop.ipac.caltech.edu/tess/">ExoFOP</a>. C:{" "}<a class={link} href="https://arxiv.org/abs/2302.01702">Knudstrup and others, 2023</a>. D:{" "}<a class={link} href="https://arxiv.org/abs/1706.08781">von Boetticher and others, 2017</a>. G: the
+        halfway dip in TESS data, <a class={link} href="https://arxiv.org/abs/1811.06020">Shporer and others, 2018</a>, and the planet's heat, <a class={link} href="https://arxiv.org/abs/1005.1017">Nymeyer and others, 2010</a>. J:{" "}<a class={link} href="https://arxiv.org/abs/2104.12078">Addison and others, 2021</a>. A page about choosing the right star
         in a telescope frame is at <a class={link} href="/find/">Find the star</a>. The lookup compares the NASA Exoplanet Archive's list of TESS
         objects with its table of confirmed planets, by star and by period, once a day.
       </p>
@@ -138,7 +155,7 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
 
 <script>
   type P = [number, number, number];
-  interface Dip { period: number; hours: number; sector: number; dips: number; curve: [number, number][]; all: P[]; odd: P[]; even: P[]; half: P[]; img: number[]; diff: number[]; target: [number, number]; stars: P[] }
+  interface Dip { period: number; hours: number; sector: number; dips: number; curve: [number, number][]; all: P[]; odd: P[]; even: P[]; half: P[]; img: number[]; diff: number[]; wide: [number, number]; big: { size: number; rstar: number; teff: number; hot: number; need: number | null }; target: [number, number]; stars: P[] }
   const all = <T extends Element>(q: string) => [...document.querySelectorAll<T>(q)];
   const el = (id: string) => document.getElementById(id)!;
   const plot = el("plot"), look = el("look"), say = el("say"), N = 11;
@@ -147,8 +164,9 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
     curve: "Each dot is half an hour of starlight. Do the dips come at a steady beat, and are they all the same? Is anything else going on between them?",
     all: "Every dip laid on top of the others. A planet's dip usually has steep sides and a flat or gently rounded floor. A sharp V can be two stars grazing each other, but a planet can graze too.",
     odd: "Dips 1, 3, 5 against dips 2, 4, 6. For a planet they should match within the error bars.",
-    half: "The same star half a turn later, on the same scale as the dips. For a planet on a round orbit this should be flat, or very nearly.",
-    pix: "Left: how bright each pixel is. Right: how much light each pixel lost during the dips. Rings are stars, bigger for brighter, and the cross is the star being tested. Is the loss on the cross?",
+    half: "The same star half a turn later, on the same scale as the dips. For a planet on a round orbit this should be flat, or very nearly. A small dip is easy to miss at this scale; the last check measures it.",
+    pix: "Left: how bright each pixel is. Right: how much light each pixel lost during the dips. Rings are stars, bigger for brighter, and the cross is the star being tested. Is the loss on the cross? Blue pixels gained light instead.",
+    big: "What the numbers say, if the dip belongs to the star being tested. Could a planet be that wide? Could its star make it that hot?",
   };
   const ANSWER: Record<string, { right: string; good: string; truth: string; hint: string; view: string }> = {
     a: { right: "pair", view: "half", good: "Yes.",
@@ -161,7 +179,25 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
       truth: "The rest took a spectrograph. Star C is TOI-640, and it is a planet: the star swings at 50 metres a second, which makes the companion 0.57 of Jupiter's mass.",
       hint: "Which check does it fail?" },
     d: { right: "open", view: "", good: "Right again, it passes.",
-      truth: "And it is not a planet. Star D is EBLM J0555-57, and what crosses it is one of the smallest stars ever measured, about as wide as Saturn. Nothing in these plots gives that away.",
+      truth: "And it is not a planet. Star D is EBLM J0555-57, and what crosses it is one of the smallest stars ever measured, about as wide as Saturn. (The size check says 1.2 Jupiters, because the TESS list has the big star nearly twice its real width.) Nothing in these plots gives that away.",
+      hint: "Which check does it fail?" },
+    e: { right: "pair", view: "odd", good: "Yes.",
+      truth: "Star E is TOI-1142. The even dips are about a quarter deeper than the odd ones, so two different dips are taking turns: star one in front of star two, then the other way round. The real orbit is twice as long as it looked. With more months of TESS data the difference became unmistakable, and the follow-up group retired it as an eclipsing pair.",
+      hint: "Compare the dips with each other, two by two." },
+    f: { right: "pair", view: "big", good: "Yes.",
+      truth: "Star F is TOI-1341. The dip halfway round is small, but it asks for something at about 3,400 kelvin, and nothing that far from this star gets much above 1,900 from starlight. So it makes its own light, and that makes it a star. The follow-up group retired it as an eclipsing pair.",
+      hint: "There is a small dip halfway round. How hot would something have to be to make it?" },
+    g: { right: "open", view: "", good: "Yes, even with the dip halfway round.",
+      truth: "Star G is WASP-18, and the thing crossing it is a planet. The small dip is the planet's own glow going out as it passes behind the star. It goes round in 23 hours, so close that starlight alone can heat it to a little over 3,000 kelvin, and that is just enough. (The size and heat check says 3,200, because the TESS list has the star slightly too wide.) The Spitzer telescope measured about 3,100. That it weighs ten Jupiters took a spectrograph, as always.",
+      hint: "There is a dip halfway round, and it's real. Could a planet glow that much, this close to its star?" },
+    h: { right: "none", view: "pix", good: "Yes.",
+      truth: "Star H is TOI-230, and nothing happened to it. The middle pixels lost light and the pixels around them gained it: the picture blurred. Add up 9 pixels and the dip is 0.22% deep, add up 49 and it is 0.03%. Stray light was flooding into the camera the first time and starting to the second. The follow-up group calls it a false alarm.",
+      hint: "The two dips don't look much alike. Look closely at the pixels, all of them." },
+    i: { right: "pair", view: "big", good: "Yes.",
+      truth: "Star I is TOI-1141. A dip of 15% needs something about four times as wide as Jupiter, and planets don't come that big. There is a second giveaway in the whole month: a shallower dip near day 12, a little before halfway. That is the other star going behind, off the halfway point because the orbit is stretched. My own program first threw that dip away as noise. The follow-up group retired it as an eclipsing pair.",
+      hint: "Look at how deep the dips are, and look along the whole month." },
+    j: { right: "open", view: "", good: "Right, it passes.",
+      truth: "Star J is TOI-1431, and this one is a planet: 1.5 times as wide as Jupiter and 3 times as heavy, going round every 2.65 days. Five spectrographs measured the star's swing before it was called one.",
       hint: "Which check does it fail?" },
   };
 
@@ -171,7 +207,7 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
   function scatter(sets: { pts: (P | [number, number])[]; cls: string; ring?: boolean; name?: string }[], x0: number, x1: number, xlab: string, step: number, y0: number, y1: number) {
     const W = 800, narrow = plot.clientWidth < 520, H = narrow ? 620 : 380, fs = narrow ? 27 : 15, L = narrow ? 104 : 66, B = narrow ? 76 : 48, T = sets.length > 1 ? fs * 2.2 : 14, R = 14;
     const X = (x: number) => L + ((x - x0) / (x1 - x0)) * (W - L - R), Y = (y: number) => T + ((y1 - y) / (y1 - y0)) * (H - T - B);
-    const ys = [0.1, 0.2, 0.25, 0.5].find((s) => (y1 - y0) / s <= 6) ?? 1;
+    const ys = [0.1, 0.2, 0.25, 0.5, 1, 2, 5].find((s) => (y1 - y0) / s <= 6) ?? 10;
     let g = "";
     for (let y = Math.ceil(y0 / ys) * ys; y <= y1 + 1e-9; y += ys)
       g += `<line x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)" /><text x="${L - 8}" y="${Y(y) + fs / 3}" text-anchor="end">${(100 + y).toFixed(ys < 0.1 || ys === 0.25 ? 2 : 1)}%</text>`;
@@ -186,13 +222,14 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
     const key = sets.length > 1 ? sets.map((s, i) => `<circle cx="${L + 10 + i * fs * 12}" cy="${fs}" r="${r * 1.4}" ${s.ring ? `fill="var(--panel)" stroke="${s.cls}" stroke-width="${r / 2}"` : `fill="${s.cls}"`} /><text x="${L + 22 + i * fs * 12}" y="${fs * 1.35}">${s.name}</text>`).join("") : "";
     plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full block" role="img" aria-label="${LABEL[view]}" font-family="Alegreya Sans, sans-serif" font-size="${fs}" fill="var(--muted)">${g}${dots}${key}</svg>`;
   }
+  const NAME: Record<string, string> = { odd: "odd against even", half: "halfway round", pix: "where the light went", big: "how big, how hot" }, views = Object.keys(NAME);
   const LABEL: Record<string, string> = { curve: "Light curve over the month", all: "All dips folded together", odd: "Odd dips against even dips", half: "Brightness half a turn after the dips" };
 
   function pixels() {
     const map = (v: number[], name: string, what: string) => {
       const hi = Math.max(...v), c = v.map((x, i) => {
-        const a = Math.max(0, x / hi) ** (what === "loss" ? 1 : 0.5);
-        return `<rect x="${i % N}" y="${N - 1 - Math.floor(i / N)}" width="1.02" height="1.02" fill="var(--frame-mark)" fill-opacity="${a.toFixed(2)}" />`;
+        const gain = what === "loss" && x < -0.1 * hi, a = gain ? Math.min(1, (-x / hi) * 1.6) : Math.max(0, x / hi) ** (what === "loss" ? 1 : 0.5);
+        return `<rect x="${i % N}" y="${N - 1 - Math.floor(i / N)}" width="1.02" height="1.02" fill="${gain ? "#5aa9ff" : "var(--frame-mark)"}" fill-opacity="${a.toFixed(2)}" />`;
       }).join("");
       const at = (x: number, y: number) => [x + 0.5, N - 0.5 - y];
       const rings = d.stars.filter((s) => Math.hypot(s[0] - d.target[0], s[1] - d.target[1]) > 0.3).map((s) => { const [x, y] = at(s[0], s[1]); return `<circle cx="${x}" cy="${y}" r="${Math.max(0.13, 0.13 + (13.5 - s[2]) * 0.09).toFixed(2)}" fill="none" stroke="#fff" stroke-width=".07" />`; }).join("");
@@ -200,17 +237,36 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
       const cross = (w: number, col: string) => `<path d="M${tx - 0.45} ${ty}h.9M${tx} ${ty - 0.45}v.9" stroke="${col}" stroke-width="${w}" />`;
       return `<div><svg viewBox="0 0 ${N} ${N}" class="w-full block rounded" role="img" aria-label="${name}" style="background:var(--frame-bg)">${c}${rings}${cross(0.24, "#05070c")}${cross(0.11, "#fff")}</svg><p class="font-label text-muted mt-1">${name}</p></div>`;
     };
-    plot.innerHTML = `<div class="grid grid-cols-2 gap-3 sm:gap-6 p-3 sm:p-6 max-w-2xl mx-auto">${map(d.img, "Starlight", "img")}${map(d.diff, "Light lost in the dips", "loss")}</div>`;
+    plot.innerHTML = `<div class="grid grid-cols-2 gap-3 sm:gap-6 p-3 sm:p-6 max-w-2xl mx-auto">${map(d.img, "Starlight", "img")}${map(d.diff, "Light lost in the dips", "loss")}</div>
+      <p class="font-label text-soft px-3 sm:px-6 pb-4 max-w-2xl mx-auto">Depth of the dip, adding up the 9 pixels on the star: ${d.wide[0].toFixed(2)}%. Adding up 49: ${d.wide[1].toFixed(2)}%.</p>`;
+  }
+
+  // the size of the thing beside Jupiter and the widest planets, and its heat beside what its star could give it
+  function sizes() {
+    const { size, rstar, teff, hot, need } = d.big, narrow = plot.clientWidth < 520, k = Math.max(16, Math.min(narrow ? 68 : 92, (plot.clientWidth - 110) / (3 + size))), num = (v: number) => (Math.round(v / 100) * 100).toLocaleString("en");
+    const fs = narrow ? 17 : 16, H = Math.max(2, size) * k + fs * 3.4, base = H - fs * 2.6;
+    const things: [number, string, string, string][] = [[1, "Jupiter", "", "var(--muted)"], [2, narrow ? "Widest planets" : "The widest planets", "about 2", "var(--muted)"], [size, "This thing", `about ${size.toFixed(1)}`, "var(--leaf)"]];
+    let x = 10, g = "";
+    for (const [w, a, b, col] of things) {
+      const half = Math.max((w * k) / 2, a.length * fs * 0.27); x += half;
+      g += `<circle cx="${x}" cy="${base - (w * k) / 2}" r="${(w * k) / 2}" fill="${col}" ${col === "var(--leaf)" ? "" : 'fill-opacity=".45"'} /><text x="${x}" y="${base + fs * 1.3}" text-anchor="middle">${a}</text><text x="${x}" y="${base + fs * 2.4}" text-anchor="middle">${b}</text>`;
+      x += half + (narrow ? 14 : 34);
+    }
+    const top = Math.max(hot, need ?? 0, teff), bar = (v: number, name: string, col: string) => `<div class="mt-3"><div class="flex justify-between gap-4"><span>${name}</span><span class="text-foreground whitespace-nowrap">${num(v)} K</span></div><div class="h-3 rounded mt-1" style="width:${((100 * v) / top).toFixed(1)}%;background:${col}"></div></div>`;
+    plot.innerHTML = `<div class="p-4 sm:p-6 font-label text-soft"><p class="mb-3">Width, in Jupiters, for a star ${rstar.toFixed(1)} times as wide as the Sun</p>
+      <svg viewBox="0 0 ${x.toFixed(0)} ${H.toFixed(0)}" class="block max-w-full" style="width:${x.toFixed(0)}px" role="img" aria-label="Whatever crosses the star is about ${size.toFixed(1)} times as wide as Jupiter" font-family="Alegreya Sans, sans-serif" font-size="${fs}" fill="var(--muted)">${g}</svg>
+      <p class="mt-6">Heat, in kelvin</p>${bar(teff, "The star", "var(--line)")}${bar(hot, "The most its star could heat it to", "var(--leaf)")}${need ? bar(need, "What the dip halfway round needs", "var(--berry)") : `<p class="mt-3">The dip halfway round: none clear enough to measure, so nothing to explain.</p>`}</div>`;
   }
 
   function draw() {
     if (!d) return;
     const lo = Math.min(...d.all.map((p) => p[1])), y0 = lo * 1.3, y1 = -lo * 0.45, leaf = "var(--leaf)", berry = "var(--berry)";
-    if (view === "curve") scatter([{ pts: d.curve, cls: leaf }], 0, 27, "days", 3, Math.min(y0 * 1.15, ...d.curve.map((p) => p[1]).filter((v) => v > lo * 2)), Math.max(y1, -lo * 0.6));
+    if (view === "curve") scatter([{ pts: d.curve, cls: leaf }], 0, Math.max(27, d.curve[d.curve.length - 1][0] + 0.2), "days", 3, Math.min(y0 * 1.15, ...d.curve.map((p) => p[1]).filter((v) => v > lo * 2)), Math.max(y1, -lo * 0.6));
     else if (view === "all") scatter([{ pts: d.all, cls: leaf }], -6, 6, "hours from the middle of the dip", 2, y0, y1);
     else if (view === "odd") scatter([{ pts: d.odd, cls: leaf, name: "odd dips" }, { pts: d.even, cls: berry, ring: true, name: "even dips" }], -6, 6, "hours from the middle of the dip", 2, y0, y1);
     else if (view === "half") scatter([{ pts: d.half, cls: leaf }], -6, 6, "hours from the halfway point", 2, y0, y1);
-    else pixels();
+    else if (view === "pix") pixels();
+    else sizes();
     look.textContent = LOOK[view];
     all<HTMLButtonElement>("#dips .view").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === view)));
   }
@@ -218,17 +274,15 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
 
   function judge(pick: string) {
     if (!d) return;
-    const a = ANSWER[key], checks = ["odd", "half", "pix"].filter((c) => !seen[key]?.has(c)).length;
+    const a = ANSWER[key], unseen = views.filter((c) => !seen[key]?.has(c));
     let html: string;
-    if (pick === a.right) {
-      if (a.right === "open" && checks && !done.has(key)) html = `You haven't run ${checks === 3 ? "the checks" : checks === 2 ? "two of the checks" : "one of the checks"} yet: odd against even, halfway round, and where the light went.`;
-      else {
-        done.add(key); if (a.view) show(a.view);
-        html = `<strong>${a.good}</strong> ${a.truth}`;
-        if (key === "c" && !done.has("d")) html += " Now try star D.";
-        if (done.has("c") && done.has("d")) el("end").hidden = false;
-      }
-    } else if (a.right === "open") html = pick === "planet" ? "Nothing here rules a planet out. But is there anything here that only a planet could do?" : `${a.hint} Two stars should show in the odd and even dips or halfway round, and a neighbour in the pixels.`;
+    if (unseen.length && !done.has(key) && (pick !== a.right || a.right === "open")) html = `You haven't looked at everything yet. Left to check: ${unseen.map((c) => NAME[c]).join(", ")}.`;
+    else if (pick === a.right) {
+      done.add(key); if (a.view) show(a.view);
+      html = `<strong>${a.good}</strong> ${a.truth}`;
+      if (key === "c" && !done.has("d")) html += " Now try star D.";
+      if (done.has("c") && done.has("d")) el("end").hidden = false;
+    } else if (a.right === "open") html = pick === "planet" ? "Nothing here rules a planet out. But is there anything here that only a planet could do?" : key === "g" ? a.hint : `${a.hint} Go through them once more. If the answer is none, say so.`;
     else html = pick === "open" ? `Not quite everything. ${a.hint}` : `One of the checks says otherwise. ${a.hint}`;
     say.innerHTML = html; last[key] = { html, pick };
     all<HTMLButtonElement>("#dips .verdict").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === pick)));
