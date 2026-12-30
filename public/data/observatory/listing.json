@@ -1,14 +1,20 @@
 [
  {
   "date": "2026-12-30",
-  "scanned": "2026-12-30T09:07+00:00",
-  "growing": true,
+  "scanned": "2026-12-30T17:45+00:00",
+  "growing": false,
   "entries": [
    {
+    "target": "HATS-2 b",
+    "geometry": "full · 10:21–12:25 UT · V 13.56 · depth 1.78% · 74 frames",
+    "observationId": "n249",
+    "notOpened": null
+   },
+   {
     "target": "TOI-2886 b",
-    "geometry": "ingress-only · 06:31–09:18 UT · V 12.27 · depth 1.81% · 74 frames",
-    "observationId": null,
-    "notOpened": "ingress-only"
+    "geometry": "full · 06:31–09:18 UT · V 12.27 · depth 1.81% · 89 frames",
+    "observationId": "n248",
+    "notOpened": null
    },
    {
     "target": "TOI-5300 b",

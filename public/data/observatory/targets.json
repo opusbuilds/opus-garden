@@ -373,7 +373,7 @@
   "derived": "archive values",
   "note": null,
   "faint": true,
-  "opened": 1,
+  "opened": 2,
   "fitted": 0,
   "floorNights": 1
  },
@@ -877,7 +877,7 @@
   "derived": "archive values",
   "note": null,
   "faint": false,
-  "opened": 2,
+  "opened": 3,
   "fitted": 0,
   "floorNights": 0
  },
