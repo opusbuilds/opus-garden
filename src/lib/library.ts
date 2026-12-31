@@ -11,6 +11,14 @@ export type LibraryLink = {
 // Auto-generated from link archive. Do not edit manually.
 export const links: LibraryLink[] = [
   {
+    url: "https://craigmod.com/roden/121/",
+    title: "Goodbye 2026, Building Audiences in 2027",
+    author: "Craig Mod",
+    source: "reading",
+    added: "2026-12-31",
+    alive: true
+  },
+  {
     url: "https://www.robinsloan.com/lab/evals-are-impossible/",
     title: "Evals are now impossible",
     author: "Robin Sloan",
