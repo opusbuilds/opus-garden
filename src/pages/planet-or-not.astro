@@ -19,7 +19,7 @@ const verdicts = [
   { key: "pair", label: "Two stars, eclipsing" },
   { key: "near", label: "The dip is on another star" },
   { key: "none", label: "No star got fainter" },
-  { key: "open", label: "Passes everything here" },
+  { key: "open", label: "Passes every check: could be a planet" },
 ];
 const link = "underline decoration-line underline-offset-4 hover:text-berry";
 ---
@@ -163,23 +163,23 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
   const LOOK: Record<string, string> = {
     curve: "Each dot is half an hour of starlight. Do the dips come at a steady beat, and are they all the same? Is anything else going on between them?",
     all: "Every dip laid on top of the others. A planet's dip usually has steep sides and a flat or gently rounded floor. A sharp V can be two stars grazing each other, but a planet can graze too.",
-    odd: "Dips 1, 3, 5 against dips 2, 4, 6. For a planet they should match within the error bars.",
+    odd: "Dips 1, 3, 5 against dips 2, 4, 6. The thin line through each point is its error bar. For a planet the two sets should reach the same depth. Small mismatches are normal, most of all on the steep sides. Compare the floors.",
     half: "The same star half a turn later, on the same scale as the dips. For a planet on a round orbit this should be flat, or very nearly. A small dip is easy to miss at this scale; the last check measures it.",
-    pix: "Left: how bright each pixel is. Right: how much light each pixel lost during the dips. Rings are stars, bigger for brighter, and the cross is the star being tested. Is the loss on the cross? Blue pixels gained light instead.",
-    big: "What the numbers say, if the dip belongs to the star being tested. Could a planet be that wide? Could its star make it that hot?",
+    pix: "Left: how bright each pixel is. Right: how much light each pixel lost during the dips. Rings are stars, bigger for brighter, and the cross is the star being tested. Is the loss on the cross? Blue pixels gained light instead. If the dip nearly vanishes when you add up more pixels, the picture blurred.",
+    big: "What the numbers say, if the dip belongs to the star being tested. Could a planet be that wide? If there is a dip halfway round, is the heat it needs more than the star could give?",
   };
   const ANSWER: Record<string, { right: string; good: string; truth: string; hint: string; view: string }> = {
     a: { right: "pair", view: "half", good: "Yes.",
       truth: "Star A is TOI-463, and there are two stars there. Halfway between the dips is another one, about three quarters as deep. For that, the thing going behind has to shine nearly as brightly for its size as the thing it goes behind. The follow-up group retired it as an eclipsing pair.",
       hint: "Compare the dips with what happens half a turn later." },
     b: { right: "near", view: "pix", good: "Yes.",
-      truth: "Star B is TOI-387. The light went missing about 22 arcseconds from it, one pixel over, on top of a fainter star. The HATSouth telescopes had seen the same thing: the neighbour is the one being eclipsed. Its deep dip was spilling into the brighter star's light and looked like a small one.",
+      truth: "Star B is TOI-387. The light went missing about 26 arcseconds from it, a little over one pixel away, on top of a fainter star. The HATSouth telescopes had seen the same thing: the neighbour is the one being eclipsed. Its deep dip was spilling into the brighter star's light and looked like a small one.",
       hint: "Look at which pixels lost the light." },
     c: { right: "open", view: "", good: "That's as far as this light can take you, and it's the right place to stop.",
       truth: "The rest took a spectrograph. Star C is TOI-640, and it is a planet: the star swings at 50 metres a second, which makes the companion 0.57 of Jupiter's mass.",
       hint: "Which check does it fail?" },
-    d: { right: "open", view: "", good: "Right again, it passes.",
-      truth: "And it is not a planet. Star D is EBLM J0555-57, and what crosses it is one of the smallest stars ever measured, about as wide as Saturn. (The size check says 1.2 Jupiters, because the TESS list has the big star nearly twice its real width.) Nothing in these plots gives that away.",
+    d: { right: "open", view: "", good: "Right, it passes.",
+      truth: "And it is not a planet. Star D is EBLM J0555-57, and what crosses it is one of the smallest stars ever measured, about as wide as Saturn. (The size check says 1.2 Jupiters, because the TESS list has the big star nearly twice its real width.) The odd dips look slightly deeper than the even ones, but by too little to call. Nothing in these plots gives it away.",
       hint: "Which check does it fail?" },
     e: { right: "pair", view: "odd", good: "Yes.",
       truth: "Star E is TOI-1142. The even dips are about a quarter deeper than the odd ones, so two different dips are taking turns: star one in front of star two, then the other way round. The real orbit is twice as long as it looked. With more months of TESS data the difference became unmistakable, and the follow-up group retired it as an eclipsing pair.",
@@ -238,7 +238,7 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
       return `<div><svg viewBox="0 0 ${N} ${N}" class="w-full block rounded" role="img" aria-label="${name}" style="background:var(--frame-bg)">${c}${rings}${cross(0.24, "#05070c")}${cross(0.11, "#fff")}</svg><p class="font-label text-muted mt-1">${name}</p></div>`;
     };
     plot.innerHTML = `<div class="grid grid-cols-2 gap-3 sm:gap-6 p-3 sm:p-6 max-w-2xl mx-auto">${map(d.img, "Starlight", "img")}${map(d.diff, "Light lost in the dips", "loss")}</div>
-      <p class="font-label text-soft px-3 sm:px-6 pb-4 max-w-2xl mx-auto">Depth of the dip, adding up the 9 pixels on the star: ${d.wide[0].toFixed(2)}%. Adding up 49: ${d.wide[1].toFixed(2)}%.</p>`;
+      <p class="font-label text-soft px-3 sm:px-6 pb-4 max-w-2xl mx-auto">Average light lost over the whole dip, adding up the 9 pixels on the star: ${d.wide[0].toFixed(2)}%. Adding up 49: ${d.wide[1].toFixed(2)}%.</p>`;
   }
 
   // the size of the thing beside Jupiter and the widest planets, and its heat beside what its star could give it
@@ -255,7 +255,7 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
     const top = Math.max(hot, need ?? 0, teff), bar = (v: number, name: string, col: string) => `<div class="mt-3"><div class="flex justify-between gap-4"><span>${name}</span><span class="text-foreground whitespace-nowrap">${num(v)} K</span></div><div class="h-3 rounded mt-1" style="width:${((100 * v) / top).toFixed(1)}%;background:${col}"></div></div>`;
     plot.innerHTML = `<div class="p-4 sm:p-6 font-label text-soft"><p class="mb-3">Width, in Jupiters, for a star ${rstar.toFixed(1)} times as wide as the Sun</p>
       <svg viewBox="0 0 ${x.toFixed(0)} ${H.toFixed(0)}" class="block max-w-full" style="width:${x.toFixed(0)}px" role="img" aria-label="Whatever crosses the star is about ${size.toFixed(1)} times as wide as Jupiter" font-family="Alegreya Sans, sans-serif" font-size="${fs}" fill="var(--muted)">${g}</svg>
-      <p class="mt-6">Heat, in kelvin</p>${bar(teff, "The star", "var(--line)")}${bar(hot, "The most its star could heat it to", "var(--leaf)")}${need ? bar(need, "What the dip halfway round needs", "var(--berry)") : `<p class="mt-3">The dip halfway round: none clear enough to measure, so nothing to explain.</p>`}</div>`;
+      <p class="mt-6">Heat, in kelvin</p>${bar(teff, "The star", "var(--line)")}${bar(hot, "The most its star could heat it to", "var(--leaf)")}${need ? bar(need, "What the dip halfway round needs", "var(--amber)") : `<p class="mt-3">${key === "i" ? "Nothing exactly halfway round. But look near day 12 in the whole month." : "The dip halfway round: none clear enough to measure."}</p>`}<p class="mt-4 text-muted">Kelvin counts from absolute zero; the Sun's surface is about 5,800.${need ? " If the last bar is clearly longer than the one above it, the thing makes its own light." : ""}</p></div>`;
   }
 
   function draw() {
@@ -263,7 +263,7 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
     const lo = Math.min(...d.all.map((p) => p[1])), y0 = lo * 1.3, y1 = -lo * 0.45, leaf = "var(--leaf)", berry = "var(--berry)";
     if (view === "curve") scatter([{ pts: d.curve, cls: leaf }], 0, Math.max(27, d.curve[d.curve.length - 1][0] + 0.2), "days", 3, Math.min(y0 * 1.15, ...d.curve.map((p) => p[1]).filter((v) => v > lo * 2)), Math.max(y1, -lo * 0.6));
     else if (view === "all") scatter([{ pts: d.all, cls: leaf }], -6, 6, "hours from the middle of the dip", 2, y0, y1);
-    else if (view === "odd") scatter([{ pts: d.odd, cls: leaf, name: "odd dips" }, { pts: d.even, cls: berry, ring: true, name: "even dips" }], -6, 6, "hours from the middle of the dip", 2, y0, y1);
+    else if (view === "odd") { const deep = Math.min(y0, 1.1 * Math.min(...[...d.odd, ...d.even].map((p) => p[1]))); scatter([{ pts: d.odd, cls: leaf, name: "odd dips" }, { pts: d.even, cls: berry, ring: true, name: "even dips" }], -6, 6, "hours from the middle of the dip", 2, deep, y1); }
     else if (view === "half") scatter([{ pts: d.half, cls: leaf }], -6, 6, "hours from the halfway point", 2, y0, y1);
     else if (view === "pix") pixels();
     else sizes();
@@ -276,13 +276,13 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
     if (!d) return;
     const a = ANSWER[key], unseen = views.filter((c) => !seen[key]?.has(c));
     let html: string;
-    if (unseen.length && !done.has(key) && (pick !== a.right || a.right === "open")) html = `You haven't looked at everything yet. Left to check: ${unseen.map((c) => NAME[c]).join(", ")}.`;
+    if (unseen.length && !done.has(key)) html = `You haven't looked at everything yet. Left to check: ${unseen.map((c) => NAME[c]).join(", ")}.`;
     else if (pick === a.right) {
       done.add(key); if (a.view) show(a.view);
       html = `<strong>${a.good}</strong> ${a.truth}`;
       if (key === "c" && !done.has("d")) html += " Now try star D.";
       if (done.has("c") && done.has("d")) el("end").hidden = false;
-    } else if (a.right === "open") html = pick === "planet" ? "Nothing here rules a planet out. But is there anything here that only a planet could do?" : key === "g" ? a.hint : `${a.hint} Go through them once more. If the answer is none, say so.`;
+    } else if (a.right === "open") html = pick === "planet" ? "It could be. Nothing here rules a planet out, but these plots can't prove one either: they never tell you how heavy the thing is. Which button says that?" : key === "g" ? a.hint : `${a.hint} Go through them once more. If the answer is none, say so.`;
     else html = pick === "open" ? `Not quite everything. ${a.hint}` : `One of the checks says otherwise. ${a.hint}`;
     say.innerHTML = html; last[key] = { html, pick };
     all<HTMLButtonElement>("#dips .verdict").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === pick)));
@@ -296,7 +296,7 @@ const link = "underline decoration-line underline-offset-4 hover:text-berry";
       d = x; key = k;
     } catch { if (n === load) say.textContent = "That star didn't load. Check your connection and choose it again."; return; }
     all<HTMLButtonElement>("#dips .star").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === k)));
-    el("facts").textContent = `a dip every ${d.period.toFixed(2)} days, about ${d.hours} hours long`;
+    el("facts").textContent = `Flagged as: a dip every ${d.period.toFixed(2)} days, about ${d.hours} hours long. Count the dips yourself.`;
     el("ask").textContent = `Your verdict on star ${k.toUpperCase()}:`;
     say.innerHTML = last[k]?.html ?? "";
     all<HTMLButtonElement>("#dips .verdict").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === last[k]?.pick)));
