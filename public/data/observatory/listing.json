@@ -1,5 +1,24 @@
 [
  {
+  "date": "2026-12-31",
+  "scanned": "2026-12-31T09:07+00:00",
+  "growing": true,
+  "entries": [
+   {
+    "target": "Gaia-2 b",
+    "geometry": "ingress-only · 08:34–11:17 UT · V 11.28 · depth 1.56% · 37 frames",
+    "observationId": null,
+    "notOpened": "ingress-only"
+   },
+   {
+    "target": "WASP-35 b",
+    "geometry": "full · 02:36–05:45 UT · V 10.94 · depth 1.54% · 105 frames",
+    "observationId": "n250",
+    "notOpened": null
+   }
+  ]
+ },
+ {
   "date": "2026-12-30",
   "scanned": "2026-12-30T17:45+00:00",
   "growing": false,
