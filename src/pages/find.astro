@@ -32,9 +32,9 @@ const fields = [
 
       <p id="say" class="mt-6 py-2 text-lg min-h-[6.5rem] lg:min-h-[4.5rem] lg:max-w-3xl sticky top-0 z-10 bg-background lg:static" aria-live="polite">Loading the first field.</p>
 
-      <div class="grid gap-6 lg:grid-cols-[2fr_3fr] mt-2">
+      <div class="grid gap-6 lg:grid-cols-[5fr_7fr] mt-2">
         <figure class="min-w-0">
-          <svg id="chart" viewBox="-20 -20 40 40" class="w-full block bg-panel border border-line rounded" role="img" aria-label="Star chart, target in the crosshair"></svg>
+          <svg id="chart" viewBox="-20 -20 40 40" class="w-[71.5%] mx-auto lg:w-full block bg-panel border border-line rounded" role="img" aria-label="Star chart, target in the crosshair"></svg>
           <figcaption class="font-label text-muted mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>The chart. The target is in the crosshair.</span>
             <button type="button" id="flip" class="underline decoration-line underline-offset-4 hover:text-berry cursor-pointer">Flip the chart top to bottom</button>
@@ -43,7 +43,7 @@ const fields = [
         <figure class="min-w-0">
           <canvas id="frame" width="1300" height="1000" tabindex="0" role="application" class="w-full block rounded cursor-crosshair touch-manipulation" aria-label="Telescope frame. Click a star to choose it, or move with the arrow keys and press Enter."></canvas>
           <figcaption class="font-label text-muted mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>The telescope frame. <span id="xy" class="text-foreground tabular-nums">Move over it to read x and y.</span></span>
+            <span>The telescope frame. <span id="xy" class="text-foreground tabular-nums">Point at a star to read x and y.</span> (x counts from the left, y from the bottom)</span>
             <button type="button" id="hint" class="underline decoration-line underline-offset-4 hover:text-berry cursor-pointer">Give me a hint</button>
           </figcaption>
         </figure>
@@ -65,17 +65,17 @@ const fields = [
       </p>
       <p>
         <strong class="text-foreground">Then choose stars to compare with.</strong> Clouds and thin air dim every star in the frame together, so EXOTIC
-        measures your star against others in the same picture. A good comparison star is about as bright as the target, steady, and
-        on its own. It also has to stay in the picture: the telescope drifts, and on the tutorial's night the stars slid 273
+        measures your star against others in the same picture. A good comparison star is about as bright as the target (half to twice
+        its light is close), steady, and on its own. It also has to stay in the picture: the telescope drifts, and on the tutorial's night the stars slid 273
         pixels to the left. One frame can't show you that, so look at the last frame of your night as well as the first.
       </p>
       <p>
-        <strong class="text-foreground">Write them down as EXOTIC wants them:</strong> <code>[x,y]</code> for the target and
-        <code>[[x,y],[x,y]]</code> for the comparison stars. A pixel or two off is fine, because EXOTIC centres on the star itself.
+        <strong class="text-foreground">Write them down as EXOTIC wants them:</strong> <code>[x,y]</code> for the target and{" "}
+        <code>[[x,y],[x,y]]</code> for the comparison stars. x counts from the left edge and y from the bottom edge. A pixel or two off is fine, because EXOTIC centres on the star itself.
       </p>
       <h2 class="text-2xl text-foreground pt-6">Why this page exists</h2>
       <p>
-        The beginner tutorial for EXOTIC, the program that <a class="underline decoration-line underline-offset-4 hover:text-berry" href="https://science.nasa.gov/citizen-science/exoplanet-watch/">Exoplanet Watch</a>
+        The beginner tutorial for EXOTIC, the program that <a class="underline decoration-line underline-offset-4 hover:text-berry" href="https://science.nasa.gov/citizen-science/exoplanet-watch/">Exoplanet Watch</a>{" "}
         uses, has a video about this step, and in December 2026 its link stopped working. Someone new asked whether she had
         done something wrong. She hadn't. This stands in for the video, and it is not an official Exoplanet Watch page.
       </p>
@@ -114,7 +114,7 @@ const fields = [
   const list = (s: { x: number; y: number }) => `[${Math.round(s.x)},${Math.round(s.y)}]`;
 
   /** The bright neighbours that make the target's shape: on the frame, close enough to see at once. */
-  const shape = () => f.stars.filter((s) => !s.t && s.x !== undefined && Math.hypot(s.u, s.v) < 14 && Math.hypot(s.u, s.v) > 1.5)
+  const shape = () => f.stars.filter((s) => !s.t && s.x !== undefined && Math.hypot(s.u, s.v) < 15 && Math.hypot(s.u, s.v) > 1.5)
     .sort((a, b) => a.g - b.g).slice(0, 4);
 
   function drawChart() {
@@ -130,15 +130,24 @@ const fields = [
     flipBtn.textContent = flipped ? "Put north back at the top" : "Flip the chart top to bottom";
   }
 
+  /** Rings and labels already on the frame, as centre and half size in canvas units, so no label is printed over one. */
+  let taken: { x: number; y: number; w: number; h: number }[] = [];
+
   function ring(x: number, y: number, colour: string, r = 10, label = "") {
     const [cx, cy] = toCanvas(x, y), u = U();
     ctx.strokeStyle = ctx.fillStyle = colour; ctx.lineWidth = 1.8 * u;
     ctx.beginPath(); ctx.arc(cx, cy, r * u, 0, 7); ctx.stroke();
     if (!label) return;
-    const right = cx + 90 * u > canvas.width, tx = cx + (right ? -1 : 1) * (r + 4) * u;
-    ctx.font = `500 ${15 * u}px "Alegreya Sans", sans-serif`; ctx.textAlign = right ? "right" : "left";
-    ctx.save(); ctx.strokeStyle = css("--frame-bg"); ctx.lineWidth = 4 * u; ctx.lineJoin = "round"; ctx.strokeText(label, tx, cy + 5 * u); ctx.restore();
-    ctx.fillText(label, tx, cy + 5 * u);
+    ctx.font = `500 ${15 * u}px "Alegreya Sans", sans-serif`; ctx.textAlign = "left";
+    // Right, left, below, above: the first place where the label stays in the picture and clear of the other rings and labels.
+    const w = ctx.measureText(label).width, h = 15 * u, gap = (r + 4) * u;
+    const spots = [[cx + gap, cy - h / 2], [cx - gap - w, cy - h / 2], [cx - w / 2, cy + gap], [cx - w / 2, cy - gap - h]];
+    const free = ([x0, y0]: number[]) => x0 > 0 && y0 > 0 && x0 + w < canvas.width && y0 + h < canvas.height
+      && !taken.some((t) => (t.x !== cx || t.y !== cy) && x0 < t.x + t.w && x0 + w > t.x - t.w && y0 < t.y + t.h && y0 + h > t.y - t.h);
+    const [tx, top] = spots.find(free) ?? spots[0], base = top + 0.8 * h;
+    taken.push({ x: tx + w / 2, y: top + h / 2, w: w / 2, h: h / 2 });
+    ctx.save(); ctx.strokeStyle = css("--frame-bg"); ctx.lineWidth = 4 * u; ctx.lineJoin = "round"; ctx.strokeText(label, tx, base); ctx.restore();
+    ctx.fillText(label, tx, base);
   }
 
   function drawFrame() {
@@ -150,6 +159,7 @@ const fields = [
       const [cx, cy] = toCanvas(f.x + 28, f.y - 22);
       ctx.strokeStyle = mark; ctx.lineWidth = 3; ctx.setLineDash([12, 10]); ctx.strokeRect(cx - 80 * s, cy - 80 * s, 160 * s, 160 * s); ctx.setLineDash([]);
     }
+    taken = [...(found ? [f] : []), ...comps].map((m) => { const [x, y] = toCanvas(m.x, m.y); return { x, y, w: 11 * U(), h: 11 * U() }; });
     for (const m of misses) ring(m.x, m.y, bad, 9);
     if (found) ring(f.x, f.y, ok, 10, name);
     comps.forEach((c, i) => ring(c.x, c.y, mark, 10, `C${i + 1}`));
@@ -179,25 +189,34 @@ const fields = [
     if (s.r < 0.25) return [false, `Too faint: it has about ${Math.max(1, Math.round(s.r * 100))}% of the target's light, so its own noise would end up in your measurement.`];
     if (s.r > 4) return [false, `Much brighter than the target, about ${s.r.toFixed(0)} times. It can work, but look for one closer in brightness first.`];
     if (near) return [false, near.r > 5 * s.r ? "It sits in the glow of a much brighter star, and EXOTIC would measure some of that light too." : "It has a close neighbour. The two blur together, and EXOTIC would measure both."];
+    if (s.o > 0.98) return [false, "Too close to the edge: part of its light may fall outside the picture, so it can't be measured in any frame."];
     if (s.o > 0.02) return [false, `This one leaves the picture. The telescope drifts, and on this night the stars slid up to ${drift()}. This star was gone in ${Math.round(s.o * 100)}% of the frames.`];
     if (s.s > 0.02) return [false, `It looks fine here, but it gets too bright for the camera in ${Math.round(s.s * 100)}% of the night's frames. Pick one a little fainter.`];
+    if (s.r < 0.5 || s.r > 2) return [true, `Usable: ${s.r > 2 ? `it is ${s.r.toFixed(1)} times as bright as the target` : `it has only ${Math.round(s.r * 100)}% of the target's light`}. It is on its own and stays in the picture, but a star closer in brightness is better, if you can find one.`];
     return [true, `Good: ${s.r > 0.8 && s.r < 1.25 ? "about as bright as the target" : s.r >= 1.25 ? `${s.r.toFixed(1)} times as bright as the target` : `${Math.round(s.r * 100)}% of the target's brightness`}, on its own, and in the picture all night.`];
   }
 
   function choose(x: number, y: number, reach: number) {
     const s = placed().filter((o) => o.g < 13.8 && Math.hypot(o.x - x, o.y - y) < reach)
       .sort((a, b) => Math.hypot(a.x - x, a.y - y) - 6 * Math.min(1, a.r) - (Math.hypot(b.x - x, b.y - y) - 6 * Math.min(1, b.r)))[0];
-    if (!s) { say.textContent = "No star there that is bright enough to use. Click right on a dot."; return; }
+    if (!s) {
+      const faint = placed().some((o) => Math.hypot(o.x - x, o.y - y) < reach);
+      say.textContent = faint ? "That star is too faint to use. The target and its comparison stars are brighter dots." : "I don't know of a star there. Click directly on a dot.";
+      return;
+    }
     if (!found) {
       if (s.t) {
         found = true; misses = []; hintBtn.hidden = true;
-        say.innerHTML = `That's ${name}, at <code>${list(s)}</code>. Now choose ${NEED} comparison stars: about as bright as the target, with no close neighbour, and not near an edge, because the telescope drifts during the night.`;
+        say.innerHTML = `That's ${name}, at <code>${list(s)}</code>, the middle of the star. Now choose ${NEED} comparison stars: about as bright as the target (half to twice its light is close), with no close neighbour, and not near an edge, because the telescope drifts during the night.`;
       } else {
         misses.push({ x: s.x, y: s.y });
         const d = Math.hypot(s.x - f.x, s.y - f.y);
+        const light = s.r > 2 ? ` That one is about ${s.r < 10 ? s.r.toFixed(0) : Math.round(s.r / 10) * 10} times as bright as the target.` : s.r < 0.5 ? " That one is much fainter than the target." : "";
+        const dx = f.x - s.x, dy = f.y - s.y;
+        const way = misses.length > 2 ? ` From there, the target is further ${Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "up" : "down"}.` : "";
         say.textContent = d < 40 ? "Very close, but that's a neighbour. " + (flipped ? "Look at the chart again: which side of that star is the target on?" : "Flip the chart top to bottom, then check which side of that star the target is on.")
-          : flipped ? "Not that one. Pick the brightest star near the crosshair on the chart, find it in the frame, and step from there to the target."
-          : "Not that one. If no shape seems to match, try flipping the chart top to bottom.";
+          : flipped ? `Not that one.${light}${way || " Pick the brightest star near the crosshair on the chart, find it in the frame, and step from there to the target."}`
+          : `Not that one.${light}${way} The frame is a mirror image of the chart, so flip the chart top to bottom before you compare them.`;
       }
     } else if (s.t) say.textContent = "That's the target itself. A comparison star has to be a different one.";
     else if (comps.includes(s)) { comps = comps.filter((c) => c !== s); say.textContent = "Removed that one."; }
@@ -220,8 +239,9 @@ const fields = [
   };
   const read = () => { if (cursor) xy.textContent = `x ${Math.round(cursor.x)}, y ${Math.round(cursor.y)}`; };
   canvas.addEventListener("pointermove", (e) => { if (!f || !img) return; hover = true; cursor = at(e); read(); drawFrame(); });
-  canvas.addEventListener("pointerleave", () => { if (!f) return; hover = false; cursor = null; drawFrame(); });
-  canvas.addEventListener("click", (e) => { if (!f) return; const p = at(e); xy.textContent = `x ${Math.round(p.x)}, y ${Math.round(p.y)}`; choose(p.x, p.y, p.reach); });
+  canvas.addEventListener("pointerleave", (e) => { if (!f || e.pointerType === "touch") return; // a tap keeps the magnifier up
+    hover = false; cursor = null; drawFrame(); });
+  canvas.addEventListener("click", (e) => { if (!f) return; const p = at(e); hover = true; cursor = p; read(); choose(p.x, p.y, p.reach); });
   canvas.addEventListener("keydown", (e) => {
     if (!f) return;
     const step = e.shiftKey ? 20 : 4, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
@@ -234,8 +254,8 @@ const fields = [
   flipBtn.addEventListener("click", () => { if (!f) return; flipped = !flipped; drawChart(); });
   hintBtn.addEventListener("click", () => {
     if (!f || found) return;
-    hints++;
-    say.textContent = hints === 1 ? "The green lines on the chart join the target to its brightest neighbours. Look for that shape in the frame." + (flipped ? "" : " Flip the chart top to bottom first.")
+    hints++; flipped = true;
+    say.textContent = hints === 1 ? "The green lines on the chart join the target to some of its bright neighbours, and the chart is now the same way up as the frame. Look for that shape in the frame."
       : "The target is somewhere inside the dashed box.";
     if (hints > 1) { hintBtn.hidden = true; canvas.focus({ preventScroll: true }); }
     drawChart(); drawFrame();
@@ -254,8 +274,8 @@ const fields = [
     found = false; hints = 0; comps = []; misses = []; cursor = null; hintBtn.hidden = false;
     document.querySelectorAll<HTMLButtonElement>("#finder .field").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     $<HTMLElement>("#note").textContent = b.dataset.note!;
-    say.textContent = `Find ${name} in the frame. The chart shows the same patch of sky with ${name} in the crosshair. Click the star when you think you have it.`;
-    xy.textContent = "Move over it to read x and y.";
+    say.textContent = `Find ${name} in the frame and click it. The chart shows the sky around it at the same scale, with ${name} in the crosshair. ${flipped ? "" : "The frame is a mirror image of the chart, so flip the chart first. "}Look for a pattern of three or four bright stars that is in both.`;
+    xy.textContent = "Point at a star to read x and y.";
     drawChart(); drawFrame();
   }
   const buttons = [...document.querySelectorAll<HTMLButtonElement>("#finder .field")];
