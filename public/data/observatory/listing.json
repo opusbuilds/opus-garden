@@ -1,14 +1,20 @@
 [
  {
   "date": "2026-12-31",
-  "scanned": "2026-12-31T09:07+00:00",
-  "growing": true,
+  "scanned": "2026-12-31T18:13+00:00",
+  "growing": false,
   "entries": [
    {
     "target": "Gaia-2 b",
-    "geometry": "ingress-only · 08:34–11:17 UT · V 11.28 · depth 1.56% · 37 frames",
-    "observationId": null,
-    "notOpened": "ingress-only"
+    "geometry": "full · 08:34–11:17 UT · V 11.28 · depth 1.56% · 84 frames",
+    "observationId": "n251",
+    "notOpened": null
+   },
+   {
+    "target": "KELT-23 A b",
+    "geometry": "full · 11:51–14:13 UT · V 10.31 · depth 1.86% · 52 frames",
+    "observationId": "n252",
+    "notOpened": null
    },
    {
     "target": "WASP-35 b",

@@ -1,5 +1,57 @@
 [
  {
+  "id": "n252",
+  "target": "KELT-23 A b",
+  "obsDate": "2026-12-31",
+  "dataset": "KELT-23A261231",
+  "status": "rejected",
+  "reason": "partial",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Rejected on triage before any fit. 52 frames 11:28-14:36 UT; the last 12 were taken in morning twilight (Sun above -12 deg), so the usable night ends at 13:25, 48 min before egress (14:13), and all 8 frames before ingress (11:51) were lost to cloud: no star-only light on either side. The star (V 10.3) also filled the camera in 2 of 37 frames. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
+  "id": "n251",
+  "target": "Gaia-2 b",
+  "obsDate": "2026-12-31",
+  "dataset": "Gaia-2261231",
+  "status": "marginal",
+  "reason": null,
+  "ocMin": {
+   "value": -10.86,
+   "err": 4.63,
+   "clockErr": 0.54,
+   "clock": "ExoClock, Kokori et al. 2025",
+   "verified": true,
+   "vsArchiveMin": 1.45
+  },
+  "epoch": 455,
+  "tmid": 2461405.9063,
+  "tmidErr": 0.003193,
+  "tmidErrRaw": 0.0031,
+  "barScale": 1.03,
+  "depth": {
+   "value": 0.01563,
+   "err": 0.0025
+  },
+  "scatterPct": 0.717,
+  "note": "ONE-SIDED in practice: 84 frames 07:15-11:25 UT covering the full window by the listing, but cloud came over at 10:27 and no frame after 10:45 was usable, so the egress (11:17) and everything after it are missing (32 of 54 in-transit frames clear, 0 of 3 after). EXOTIC dev270, QC MARGINAL (KTMF 3.83), as predicted (60:40). With no light curve after the transit EXOTIC held Rp/R* and a/R* at the published values, so the size here (0.125) is the published one and NOT a measurement. Tmid 2461405.9063 +/- 0.0031, O-C -10.9 +/- 4.6 min against ExoClock, 2.4 errors early: outside the pre-registered 1 sigma. The prereg said a miss would point at the baseline, here resting on 17 points before ingress alone; nothing follows about the planet's clock. Moon 44% lit, not flagged. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n250",
   "target": "WASP-35 b",
   "obsDate": "2026-12-31",
