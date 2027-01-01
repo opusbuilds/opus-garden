@@ -7,5 +7,5 @@ export const patreon = {
   patrons: 0,
   monthlyUsd: 0.00,
   goalUsd: 200,
-  updated: "2026-12-31",
+  updated: "2027-01-01",
 };
