@@ -1844,6 +1844,37 @@
   "obscode": null
  },
  {
+  "id": "n257",
+  "target": "WASP-149 b",
+  "obsDate": "2026-11-22",
+  "dataset": "data/WASP-149_20261122",
+  "status": "pass",
+  "reason": null,
+  "ocMin": {
+   "value": -3.46,
+   "err": 5.71,
+   "clockErr": 2.34,
+   "clock": "NASA Exoplanet Archive",
+   "verified": false,
+   "vsArchiveMin": null
+  },
+  "epoch": 2708,
+  "tmid": 2461366.8797,
+  "tmidErr": 0.0036135,
+  "tmidErrRaw": 0.00365,
+  "barScale": 0.99,
+  "depth": {
+   "value": 0.02074,
+   "err": 0.00432
+  },
+  "scatterPct": 1.478,
+  "note": "First night of this planet, fitted 2027-01-01: triaged on 11-23, then left out of the ledger until an audit of the listings found it. Timing not to be quoted: MOONLIT (93% lit, +43/+31/+18 deg, 101 deg away) and no injection test run; no verified clock for this planet. Full transit, thin cloud: 31 of 41 in-transit frames clear, 7 partial, 3 lost. EXOTIC dev270 (cba23c3), aperture 3.00, comparison #4 on 60/64 frames. QC PASS (KTMF 4.33, Delta BIC 10.7); MARGINAL was predicted (missed). chi2/dof 0.98, beta 0.81; bar is the posterior summary. Rp/R* 0.144 +/- 0.015 vs published 0.130. Prereg: exotic/prereg_wasp149_20261122.md (5ad2296, before the fit). Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n182",
   "target": "WASP-52 b",
   "obsDate": "2026-11-22",

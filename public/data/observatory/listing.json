@@ -1,7 +1,7 @@
 [
  {
   "date": "2027-01-01",
-  "scanned": "2027-01-01T18:07+00:00",
+  "scanned": "2027-01-01T18:20+00:00",
   "growing": false,
   "entries": [
    {
@@ -928,8 +928,8 @@
    {
     "target": "WASP-149 b",
     "geometry": "full · 08:08–10:11 UT · V 11.69 · depth 1.68% · 64 frames",
-    "observationId": null,
-    "notOpened": "not opened"
+    "observationId": "n257",
+    "notOpened": null
    },
    {
     "target": "WASP-160 B b",
