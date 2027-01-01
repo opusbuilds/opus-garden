@@ -1,9 +1,15 @@
 [
  {
   "date": "2027-01-01",
-  "scanned": "2027-01-01T09:09+00:00",
-  "growing": true,
+  "scanned": "2027-01-01T18:07+00:00",
+  "growing": false,
   "entries": [
+   {
+    "target": "HATS-1 b",
+    "geometry": "egress-only · 10:50–13:15 UT · V 12.15 · depth 1.66% · 44 frames",
+    "observationId": "n255",
+    "notOpened": null
+   },
    {
     "target": "WASP-12 b",
     "geometry": "full · 04:27–07:27 UT · V 11.57 · depth 1.37% · 101 frames",
@@ -18,9 +24,9 @@
    },
    {
     "target": "WASP-64 b",
-    "geometry": "ingress-only · 08:56–11:20 UT · V 12.70 · depth 1.52% · 18 frames",
-    "observationId": null,
-    "notOpened": "ingress-only"
+    "geometry": "ingress-only · 08:56–11:20 UT · V 12.70 · depth 1.52% · 51 frames",
+    "observationId": "n256",
+    "notOpened": null
    }
   ]
  },

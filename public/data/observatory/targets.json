@@ -357,6 +357,27 @@
   "floorNights": 3
  },
  {
+  "name": "HATS-1 b",
+  "slug": "hats-1-b",
+  "vmag": 12.155,
+  "periodDays": 3.446459,
+  "archive": {
+   "t0": 2455241.28722,
+   "period": 3.446459,
+   "t0Err": 0.00071,
+   "periodErr": 0.000004,
+   "source": "NASA Exoplanet Archive pscomppars",
+   "fetched": "2027-01-01"
+  },
+  "exoclock": null,
+  "derived": "archive values",
+  "note": null,
+  "faint": false,
+  "opened": 1,
+  "fitted": 0,
+  "floorNights": 0
+ },
+ {
   "name": "HATS-2 b",
   "slug": "hats-2-b",
   "vmag": 13.565,
@@ -1591,7 +1612,7 @@
   "derived": "archive values",
   "note": null,
   "faint": false,
-  "opened": 5,
+  "opened": 6,
   "fitted": 0,
   "floorNights": 3
  },
