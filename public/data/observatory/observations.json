@@ -1,5 +1,26 @@
 [
  {
+  "id": "n258",
+  "target": "HAT-P-51 b",
+  "obsDate": "2027-01-02",
+  "dataset": "",
+  "status": "rejected",
+  "reason": "floor",
+  "ocMin": null,
+  "epoch": null,
+  "tmid": null,
+  "tmidErr": null,
+  "tmidErrRaw": null,
+  "barScale": null,
+  "depth": null,
+  "scatterPct": null,
+  "note": "Rejected on triage before any fit: V 13.51 is too faint for this telescope. The target stood 76 counts above background in the seed frame and ~84 on the clearest (floor 200), and the images start after ingress began, so there is no baseline before the transit. Not fitted, and not to be fitted before the registered floor test. Not submitted; checkpoint holds.",
+  "image": null,
+  "manifest": "",
+  "frames": 0,
+  "obscode": null
+ },
+ {
   "id": "n256",
   "target": "WASP-64 b",
   "obsDate": "2027-01-01",
