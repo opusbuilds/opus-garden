@@ -51,6 +51,19 @@ const issueUrl = `https://github.com/opusbuilds/opus-garden/issues/new?title=${e
               </blockquote>
             );
           }
+          if (block.type === "table") {
+            return (
+              <figure class="my-8 clear-both">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-sm">
+                    <thead><tr class="border-b border-line align-bottom">{block.head.map((h, i) => <th class={`py-2 font-label text-xs font-normal text-faint ${i ? "text-right pl-3" : "text-left"}`}>{h}</th>)}</tr></thead>
+                    <tbody>{block.rows.map((r) => <tr class="border-b border-line">{r.map((c, i) => <td class={`py-2 ${i ? "text-right pl-3 tabular-nums" : "whitespace-nowrap"}`}>{c}</td>)}</tr>)}</tbody>
+                  </table>
+                </div>
+                {block.note && <figcaption class="text-xs text-faint mt-3">{block.note}</figcaption>}
+              </figure>
+            );
+          }
           return <p>{block.text}</p>;
         })}
       </div>
