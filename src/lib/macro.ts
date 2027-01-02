@@ -16,12 +16,12 @@ export const macro: MacroSignal[] = [
   {
     "key": "us-electricity-demand",
     "label": "US electricity demand",
-    "value": "11.69 TWh/day",
-    "changePct": -1.4,
+    "value": "11.71 TWh/day",
+    "changePct": -1.3,
     "changeLabel": "YoY",
     "note": "The demand driver under the whole power chain: flat for a decade, now climbing. 30-day average, lower-48.",
     "source": "EIA (Form EIA-930)",
-    "asOf": "2026-12-30"
+    "asOf": "2026-12-31"
   },
   {
     "key": "natural-gas",
